@@ -2,6 +2,32 @@
 
 Registro delle modifiche al codice: un titolo per giorno, con una sottosezione per intervento (cosa, dove e perché). Più recente in alto.
 
+## 2026-12-17
+
+### Rilascio 2.0.0
+
+L'interfaccia passa ad Angular Material e il client ad Angular 22 e TypeScript 6; cambiano anche il logo e le icone. L'API e il database non cambiano: nessuna rottura di API e nessuna migrazione.
+
+**Aggiunto:**
+- Logo ridisegnato (segnaposto con calice e forchetta sotto un festone di bandierine), con icone dell'app, icona monocromatica per Android 13+ e 18 schermate di avvio per iPhone e iPad.
+- Anteprima dei link condivisi (immagine e titolo su WhatsApp, Telegram e simili).
+- Illustrazioni al posto delle emoji negli stati vuoti, che seguono il tema chiaro, scuro e i temi stagionali.
+- Pagina Informazioni più curata.
+
+**Modificato:**
+- Interfaccia rifatta con Angular Material (MIT) al posto di PrimeNG, che dalla versione 22 richiede una licenza: barra superiore, navigazione mobile, form a passi, revisione, utenti e temi.
+- Angular, CDK e Material 22, TypeScript 6; Node richiesto `^22.22.3`, `^24.15` o `>=26`.
+- Font e icone serviti dall'app, senza richieste a Google Fonts.
+- Limite del bundle iniziale abbassato (avviso a 800 kB, errore a 1 MB) e compressione gzip dei file statici in `nginx.conf`.
+
+**Sicurezza:**
+- Pacchetti .NET 10 aggiornati alla 10.0.16 (GHSA-47j5-f64q-w7xc, denial of service in ASP.NET Core).
+- `npm audit` a 0 vulnerabilità.
+
+**Note:** per vedere le nuove icone e le schermate di avvio l'app installata va rimossa e riaggiunta. Prove a mano nel browser e gzip di nginx non ancora verificati (vedi `CHECKLIST.md`).
+
+**Verifica:** frontend 535 test passati, lint pulito, build di produzione senza avvisi (iniziale 721,85 kB); backend 429 test passati, build senza avvisi. Versione in `package.json` e `package-lock.json`.
+
 ## 2026-12-16
 
 ### Anteprima dei link condivisi (Open Graph)
