@@ -1,0 +1,12 @@
+.form {
+    display: grid;
+    gap: 1rem;
+}
+.campo {
+    display: grid;
+    gap: 0.35rem;
+}
+.campo label,
+.campo .etichetta {
+    font-weight: 600;
+}

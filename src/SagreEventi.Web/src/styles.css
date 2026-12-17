@@ -392,7 +392,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 /* ---------- Form ---------- */
 .form { display: grid; gap: 1.35rem; }
 .campo { display: grid; gap: 0.4rem; align-content: start; }
-.campo label { font-weight: 600; }
+.campo label, .campo .etichetta { font-weight: 600; }
 .campo input, .campo textarea { width: 100%; }
 .campo textarea { resize: vertical; min-height: 9rem; }
 .coordinate-pulsante { justify-self: start; }
@@ -499,19 +499,5 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 }
 .mat-mdc-dialog-container .mdc-dialog__surface { border: 1px solid var(--app-content-border); }
 
-/* Buttons inside dialogs: same shape and size as the rest of the app */
-.mat-mdc-dialog-actions .mdc-button {
-  --mat-button-filled-container-shape: var(--app-radius);
-  --mat-button-filled-container-height: 2.375rem;
-  --mat-button-filled-horizontal-padding: 0.75rem;
-  --mat-button-filled-label-text-font: var(--font-body);
-  --mat-button-filled-label-text-size: 1rem;
-  --mat-button-filled-label-text-weight: 500;
-  --mat-button-filled-label-text-tracking: 0;
-  min-width: 0;
-}
-.mat-mdc-dialog-actions .app-btn-pericolo {
-  --mat-button-filled-container-color: var(--app-danger-button-bg);
-  --mat-button-filled-label-text-color: var(--app-danger-button-fg);
-}
+.dialogo-testa { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-right: 0.75rem; }
 .mat-mdc-dialog-container .mat-mdc-dialog-actions { padding: 1rem 1.25rem 1.25rem; min-height: 0; border: 0; }

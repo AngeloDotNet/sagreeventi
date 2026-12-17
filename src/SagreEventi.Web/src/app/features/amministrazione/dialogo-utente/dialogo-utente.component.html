@@ -1,0 +1,82 @@
+<div class="dialogo-testa">
+    <h2 mat-dialog-title>{{ dati.utente ? 'Modifica utente' : 'Nuovo utente' }}</h2>
+    <button type="button" matIconButton class="app-icona" mat-dialog-close aria-label="Chiudi">
+        <mat-icon svgIcon="close" aria-hidden="true" />
+    </button>
+</div>
+<mat-dialog-content>
+    <div class="form">
+        <div class="campo">
+            <label for="u-email">Email</label>
+            <mat-form-field>
+                <input
+                    matInput
+                    id="u-email"
+                    type="email"
+                    autocomplete="off"
+                    maxlength="256"
+                    [ngModel]="email()"
+                    (ngModelChange)="email.set($event)"
+                />
+            </mat-form-field>
+        </div>
+        <div class="campo">
+            <label for="u-password">{{ dati.utente ? 'Nuova password (lascia vuoto per non cambiarla)' : 'Password' }}</label>
+            <mat-form-field>
+                <input
+                    matInput
+                    id="u-password"
+                    [type]="mostraPassword() ? 'text' : 'password'"
+                    autocomplete="new-password"
+                    [ngModel]="password()"
+                    (ngModelChange)="password.set($event)"
+                />
+                <button
+                    matSuffix
+                    matIconButton
+                    type="button"
+                    [attr.aria-label]="mostraPassword() ? 'Nascondi password' : 'Mostra password'"
+                    (click)="mostraPassword.set(!mostraPassword())"
+                >
+                    <mat-icon [svgIcon]="mostraPassword() ? 'visibility_off' : 'visibility'" aria-hidden="true" />
+                </button>
+            </mat-form-field>
+        </div>
+        <div class="campo">
+            <span class="etichetta" id="u-ruoli-etichetta">Ruoli</span>
+            <mat-form-field>
+                <mat-select
+                    multiple
+                    placeholder="Nessun ruolo"
+                    aria-labelledby="u-ruoli-etichetta"
+                    [value]="ruoliScelti()"
+                    (valueChange)="ruoliScelti.set($event)"
+                >
+                    @for (r of dati.ruoli; track r) {
+                        <mat-option [value]="r">{{ r }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+        @if (errore(); as m) {
+            <app-messaggio>{{ m }}</app-messaggio>
+        }
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button type="button" matButton class="app-btn app-btn-secondario" mat-dialog-close>Annulla</button>
+    <button
+        type="button"
+        matButton="filled"
+        class="app-btn"
+        [disabled]="occupato() || !email().trim() || (!dati.utente && !password())"
+        (click)="salva()"
+    >
+        @if (occupato()) {
+            <mat-progress-spinner mode="indeterminate" diameter="16" aria-hidden="true" />
+        } @else {
+            <mat-icon svgIcon="check" aria-hidden="true" />
+        }
+        Salva
+    </button>
+</mat-dialog-actions>

@@ -1,10 +1,3 @@
-.conferma-testa {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-right: 0.75rem;
-}
 .conferma-testo {
     display: flex;
     align-items: center;

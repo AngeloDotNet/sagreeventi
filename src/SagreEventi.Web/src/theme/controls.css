@@ -197,7 +197,7 @@
 }
 .app-tabella-area th.mat-mdc-header-cell,
 .app-tabella-area td.mat-mdc-cell {
-    padding: 0.6rem 1rem;
+    padding: 0.85rem 1rem;
 }
 .app-tabella-attesa {
     position: absolute;
@@ -259,4 +259,43 @@
   display: flex;
   flex-direction: column;
   height: auto;
+}
+
+/* ---------- Tabs made of toggle buttons ---------- */
+.app-schede.mat-button-toggle-group {
+  --mat-button-toggle-shape: var(--app-radius);
+  --mat-button-toggle-height: 2.125rem;
+  --mat-button-toggle-label-text-font: var(--font-body);
+  --mat-button-toggle-label-text-size: 1rem;
+  --mat-button-toggle-label-text-weight: 500;
+  --mat-button-toggle-label-text-tracking: 0;
+  --mat-button-toggle-background-color: var(--app-secondary-bg);
+  --mat-button-toggle-text-color: var(--app-text-muted);
+  --mat-button-toggle-selected-state-background-color: var(--app-content-bg);
+  --mat-button-toggle-selected-state-text-color: var(--ink);
+  --mat-button-toggle-divider-color: transparent;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  border: 0;
+  background: var(--app-secondary-bg);
+}
+.app-schede .mat-button-toggle {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ---------- Switch ---------- */
+.mat-mdc-slide-toggle {
+  --mat-slide-toggle-track-outline-color: var(--app-field-border);
+  --mat-slide-toggle-unselected-track-color: var(--app-field-border);
+  --mat-slide-toggle-unselected-hover-track-color: var(--app-field-border);
+  --mat-slide-toggle-unselected-focus-track-color: var(--app-field-border);
+  --mat-slide-toggle-unselected-pressed-track-color: var(--app-field-border);
+  --mat-slide-toggle-unselected-track-outline-width: 0;
+  --mat-slide-toggle-unselected-handle-color: #fff;
+  --mat-slide-toggle-unselected-hover-handle-color: #fff;
+  --mat-slide-toggle-unselected-focus-handle-color: #fff;
+  --mat-slide-toggle-unselected-pressed-handle-color: #fff;
 }
