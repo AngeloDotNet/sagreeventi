@@ -12,10 +12,10 @@
 
 SagreEventi (*sagre ed eventi enogastronomici*) è un'applicazione web per consultare, segnalare e gestire sagre ed eventi enogastronomici. Chiunque può segnalare un evento e vedere cosa c'è in programma, senza account. La modifica degli eventi esistenti è riservata agli utenti con ruolo `Admin` o `Editor`.
 
-La soluzione ha un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e un client Angular + PrimeNG che la usa. Due container Docker (API e Angular) girano dietro il nginx dell'host. L'app **non** vende biglietti e non gestisce prenotazioni.
+La soluzione ha un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e un client Angular + Angular Material che la usa. Due container Docker (API e Angular) girano dietro il nginx dell'host. L'app **non** vende biglietti e non gestisce prenotazioni.
 
 > [!NOTE]
-> Angular è bloccato alla versione 21 di proposito: PrimeNG 21.1.x è l'ultima release di PrimeNG pubblicata con licenza MIT, mentre PrimeNG 22 introduce una chiave di licenza. Prima di aggiornare controlla le condizioni attuali di PrimeTek.
+> Il client usa Angular 22 e Angular Material (MIT). PrimeNG è stato rimosso perché dalla versione 22 richiede una licenza: non va reintrodotto. Font e icone sono in copia locale (nessuna richiesta a terzi); i due font, Bricolage Grotesque e Hanken Grotesk, hanno licenza OFL-1.1. Prima di aggiungere una libreria controlla la licenza sul repository ufficiale.
 
 ## Funzionalità
 
@@ -32,7 +32,7 @@ La soluzione ha un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e u
 - **Portarlo con sé:** aggiungi un evento al calendario (`.ics`), apri il punto sulla mappa (o la città), condividilo.
 - **Funziona offline:** tutto ciò che vedi è salvato sul dispositivo e si sincronizza quando torna la connessione, quando riapri l'app e ogni 10 minuti se la pagina è aperta.
 - **Installabile (PWA):** aggiungila alla schermata Home del telefono o installala sul desktop; l'app si apre anche senza rete e una nuova versione viene segnalata nella barra in alto.
-- **Interfaccia accessibile:** interfaccia in italiano, tema chiaro e scuro, utilizzabile da tastiera e con screen reader, adattata fino al telefono.
+- **Interfaccia accessibile:** interfaccia in italiano, tema chiaro e scuro (più i temi stagionali), utilizzabile da tastiera e con screen reader, adattata fino al telefono.
 - **Informazioni sull'app:** la pagina `/informazioni` mostra la versione dell'app e la data di rilascio, prese dal tag di rilascio `X.Y.Z` (o da `package.json` nelle build senza tag) e dalla data di build, senza chiamate al server.
 
 > [!NOTE]
@@ -58,7 +58,7 @@ La soluzione ha un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e u
 
 - .NET 10 SDK (versione indicata in `global.json`)
 - Un'istanza di SQL Server
-- Node.js `^20.19`, `^22.12` o `^24` per il client Angular
+- Node.js `^22.22.3`, `^24.15` o `>=26` per il client Angular
 - Docker con Compose v2, solo per il deploy (vedi [DEPLOY.md](DEPLOY.md))
 
 ### Configurare l'API
@@ -114,7 +114,7 @@ Prima di `npm start` e `npm run build` lo script `scripts/build-info.mjs` genera
 - [Documentazione Entity Framework Core](https://learn.microsoft.com/ef/core)
 - [FusionCache](https://github.com/ZiggyCreatures/FusionCache)
 - [Documentazione Angular](https://angular.dev)
-- [PrimeNG](https://primeng.org)
+- [Angular Material](https://material.angular.dev)
 
 ## Contribuire
 
