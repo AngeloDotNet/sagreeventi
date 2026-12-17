@@ -1,0 +1,208 @@
+/* Look of the Angular Material controls, shared by every page. */
+
+/* ---------- Buttons ---------- */
+.mat-mdc-button-base.app-btn {
+    --mat-button-filled-container-shape: var(--app-radius);
+    --mat-button-filled-container-height: 2.4375rem;
+    --mat-button-filled-horizontal-padding: 0.75rem;
+    --mat-button-filled-icon-spacing: 0.5rem;
+    --mat-button-filled-icon-offset: 0;
+    --mat-button-filled-label-text-font: var(--font-body);
+    --mat-button-filled-label-text-size: 1rem;
+    --mat-button-filled-label-text-weight: 500;
+    --mat-button-filled-label-text-tracking: 0;
+    --mat-button-outlined-container-shape: var(--app-radius);
+    --mat-button-outlined-container-height: 2.4375rem;
+    --mat-button-outlined-horizontal-padding: 0.75rem;
+    --mat-button-outlined-icon-spacing: 0.5rem;
+    --mat-button-outlined-icon-offset: 0;
+    --mat-button-outlined-label-text-font: var(--font-body);
+    --mat-button-outlined-label-text-size: 1rem;
+    --mat-button-outlined-label-text-weight: 500;
+    --mat-button-outlined-label-text-tracking: 0;
+    --mat-button-outlined-label-text-color: var(--app-primary);
+    --mat-button-outlined-outline-color: var(--app-highlight-bg);
+    --mat-button-text-container-shape: var(--app-radius);
+    --mat-button-text-container-height: 2.4375rem;
+    --mat-button-text-horizontal-padding: 0.75rem;
+    --mat-button-text-icon-spacing: 0.5rem;
+    --mat-button-text-icon-offset: 0;
+    --mat-button-text-label-text-font: var(--font-body);
+    --mat-button-text-label-text-size: 1rem;
+    --mat-button-text-label-text-weight: 500;
+    --mat-button-text-label-text-tracking: 0;
+    min-width: 0;
+}
+.mat-mdc-button-base.app-btn > .mat-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    min-height: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+.mat-mdc-button-base.app-btn > .mat-mdc-progress-spinner {
+    --mat-progress-spinner-active-indicator-color: currentColor;
+    margin-right: 0.5rem;
+}
+.mat-mdc-button-base.app-btn:disabled {
+    opacity: 0.6;
+}
+.mat-mdc-button-base.app-btn.mat-mdc-unelevated-button:disabled {
+    --mat-button-filled-disabled-container-color: var(--app-primary);
+    --mat-button-filled-disabled-label-text-color: var(--app-primary-contrast);
+}
+
+/* secondary: filled, outlined and text */
+.mat-mdc-button-base.app-btn.app-btn-secondario {
+    --mat-button-filled-container-color: var(--app-secondary-bg);
+    --mat-button-filled-label-text-color: var(--app-secondary-fg);
+    --mat-button-filled-disabled-container-color: var(--app-secondary-bg);
+    --mat-button-filled-disabled-label-text-color: var(--app-secondary-fg);
+    --mat-button-outlined-label-text-color: var(--app-text-muted);
+    --mat-button-outlined-outline-color: var(--app-secondary-border);
+    --mat-button-text-label-text-color: var(--app-text-muted);
+}
+
+/* danger: filled, outlined and text */
+.mat-mdc-button-base.app-btn.app-btn-pericolo {
+    --mat-button-filled-container-color: var(--app-danger-button-bg);
+    --mat-button-filled-label-text-color: var(--app-danger-button-fg);
+    --mat-button-filled-disabled-container-color: var(--app-danger-button-bg);
+    --mat-button-filled-disabled-label-text-color: var(--app-danger-button-fg);
+    --mat-button-outlined-label-text-color: var(--app-danger-text);
+    --mat-button-outlined-outline-color: var(--app-danger-outline);
+}
+
+/* icon-only buttons */
+.mat-mdc-icon-button.app-icona {
+    --mat-icon-button-state-layer-size: 2.5rem;
+    --mat-icon-button-icon-size: 1.25rem;
+    --mat-icon-button-icon-color: var(--app-text-muted);
+    --mat-icon-button-container-shape: 999px;
+    padding: 0.625rem;
+}
+.mat-mdc-icon-button.app-icona.app-btn-pericolo {
+    --mat-icon-button-icon-color: var(--app-danger-text);
+}
+.mat-mdc-icon-button.app-icona.app-attivo {
+    --mat-icon-button-icon-color: var(--app-secondary-fg);
+    background: var(--app-secondary-bg);
+}
+
+/* ---------- Form fields ---------- */
+.mat-mdc-form-field {
+    --mat-form-field-container-height: 2.4375rem;
+    --mat-form-field-container-vertical-padding: 0.46875rem;
+    --mat-form-field-container-text-font: var(--font-body);
+    --mat-form-field-container-text-size: 1rem;
+    --mat-form-field-container-text-line-height: 1.5rem;
+    --mat-form-field-container-text-tracking: 0;
+    --mat-form-field-outlined-container-shape: var(--app-radius);
+    --mat-form-field-outlined-outline-color: var(--app-field-border);
+    --mat-form-field-outlined-hover-outline-color: var(--app-text-muted);
+    --mat-form-field-outlined-focus-outline-color: var(--app-primary);
+    --mat-form-field-outlined-focus-outline-width: 1px;
+    --mat-form-field-outlined-error-outline-color: var(--app-error-fg);
+    --mat-form-field-outlined-error-hover-outline-color: var(--app-error-fg);
+    --mat-form-field-outlined-error-focus-outline-color: var(--app-error-fg);
+    --mat-form-field-outlined-input-text-color: var(--ink);
+    --mat-form-field-outlined-input-text-placeholder-color: var(--app-text-muted);
+    --mat-form-field-leading-icon-color: var(--app-text-muted);
+    --mat-form-field-trailing-icon-color: var(--app-text-muted);
+    width: 100%;
+    text-align: left;
+}
+.mat-mdc-form-field .mdc-text-field--outlined {
+    background: var(--app-field-bg);
+    border-radius: var(--app-radius);
+}
+/* Select fields are a bit taller than text fields, and show a chevron instead of the Material triangle */
+.mat-mdc-form-field:has(.mat-mdc-select) {
+    --mat-form-field-container-height: 2.725rem;
+    --mat-form-field-container-vertical-padding: 0.6125rem;
+}
+.mat-mdc-form-field .mat-mdc-select-arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--app-text-muted);
+    mask: url('/icons/ui/keyboard_arrow_down.svg') center / contain no-repeat;
+}
+.mat-mdc-form-field .mat-mdc-select-arrow svg {
+    display: none;
+}
+
+/* The global input style must not draw a second box inside the field */
+.mat-mdc-form-field input.mat-mdc-input-element,
+.mat-mdc-form-field textarea.mat-mdc-input-element {
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+.mat-mdc-form-field input.mat-mdc-input-element:focus-visible,
+.mat-mdc-form-field textarea.mat-mdc-input-element:focus-visible {
+    outline: none;
+}
+.mat-mdc-form-field .mat-mdc-form-field-icon-prefix {
+    padding-inline: 0.75rem 0.5rem;
+}
+.mat-mdc-form-field .mat-mdc-form-field-icon-prefix > .mat-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0;
+}
+.mat-mdc-form-field .mat-mdc-form-field-icon-suffix .mat-mdc-icon-button {
+    --mat-icon-button-state-layer-size: 2.25rem;
+    --mat-icon-button-icon-size: 1.2rem;
+    padding: 0.525rem;
+}
+
+/* ---------- Panels of select, autocomplete and datepicker (they live in the overlay) ---------- */
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+    --mat-select-panel-background-color: var(--app-content-bg);
+    --mat-autocomplete-background-color: var(--app-content-bg);
+    --mat-option-label-text-font: var(--font-body);
+    --mat-option-label-text-size: 1rem;
+    --mat-option-label-text-tracking: 0;
+    --mat-option-label-text-color: var(--ink);
+    --mat-option-selected-state-label-text-color: var(--app-highlight-color);
+    --mat-option-selected-state-layer-color: var(--app-highlight-bg);
+    border: 1px solid var(--app-content-border);
+}
+.mat-mdc-select-panel .mat-mdc-option,
+.mat-mdc-autocomplete-panel .mat-mdc-option {
+    min-height: 2.25rem;
+}
+
+/* ---------- Tables ---------- */
+.app-tabella-area {
+    position: relative;
+    overflow-x: auto;
+}
+.app-tabella-area table.mat-mdc-table {
+    --mat-table-background-color: var(--app-content-bg);
+    --mat-table-header-container-height: 2.75rem;
+    --mat-table-header-headline-font: var(--font-body);
+    --mat-table-header-headline-size: 1rem;
+    --mat-table-header-headline-weight: 600;
+    --mat-table-header-headline-tracking: 0;
+    --mat-table-header-headline-color: var(--ink);
+    --mat-table-row-item-container-height: 3.25rem;
+    --mat-table-row-item-label-text-font: var(--font-body);
+    --mat-table-row-item-label-text-size: 1rem;
+    --mat-table-row-item-label-text-tracking: 0;
+    --mat-table-row-item-label-text-color: var(--ink);
+    --mat-table-row-item-outline-color: var(--app-content-border);
+    width: 100%;
+}
+.app-tabella-area th.mat-mdc-header-cell,
+.app-tabella-area td.mat-mdc-cell {
+    padding: 0.6rem 1rem;
+}
+.app-tabella-attesa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--app-content-bg) 60%, transparent);
+}

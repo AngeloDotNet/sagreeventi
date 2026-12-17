@@ -339,7 +339,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .app-dark .ev-pending { color: #fbbf24; }
 .ev-title { font-size: 1.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ev-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); font-size: 0.92rem; }
-.ev-meta .pi { color: var(--app-primary); font-size: 0.85rem; }
+.ev-meta .mat-icon { flex: none; width: 1.05rem; height: 1.05rem; color: var(--app-primary); }
 .ev-desc { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (min-width: 640px) {
@@ -350,8 +350,8 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 
 /* ---------- Filtri ---------- */
 .filtri { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--raggio); }
-.filtri-cerca { flex: 1 1 16rem; display: block; }
-.filtri-cerca input { width: 100%; }
+.filtri-cerca { flex: 1 1 16rem; }
+.filtri-citta .filtri-citta-freccia { width: 1.25rem; height: 1.25rem; margin-right: 0.75rem; padding: 0; color: var(--app-text-muted); pointer-events: none; }
 .filtri-citta, .filtri-periodo, .filtri-ordine { flex: 0 1 12.5rem; min-width: 10rem; }
 .filtri-vista { display: none; gap: 0.15rem; margin-left: auto; }
 @media (min-width: 800px) { .filtri-vista { display: flex; } }
@@ -383,13 +383,11 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .dettaglio-dati dd { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
 .dettaglio-descrizione { margin-top: 1.5rem; white-space: pre-line; max-width: 65ch; font-size: 1.05rem; line-height: 1.7; overflow-wrap: anywhere; }
 .link-descrizione { font-weight: 600; color: var(--app-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
-.link-descrizione .pi { margin-left: 0.25rem; font-size: 0.75em; }
-.dettaglio-azioni .icona-dopo { margin-left: 0.4rem; font-size: 0.8em; }
+.link-descrizione .mat-icon { width: 0.9em; height: 0.9em; margin-left: 0.25rem; vertical-align: -0.05em; }
+.btn .mat-icon.icona-dopo { width: 1.1em; height: 1.1em; margin-left: -0.1rem; }
 .dettaglio-nota { margin-top: 1.25rem; font-size: 0.9rem; color: var(--ink-soft); }
 .dettaglio-azioni { display: grid; gap: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem; }
 @media (min-width: 900px) { .dettaglio-azioni { position: sticky; top: calc(var(--altezza-topbar) + 1rem); } }
-.dettaglio-azioni p-button { display: block; }
-.dettaglio-azioni p-button .p-button { width: 100%; }
 
 /* ---------- Form ---------- */
 .form { display: grid; gap: 1.35rem; }
@@ -450,7 +448,8 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 
 /* ---------- Icone ---------- */
 /* Icons follow the text size, like a font icon. Buttons set their own size */
-.nav-link .mat-icon, .btn .mat-icon { width: 1.35em; height: 1.35em; font-size: inherit; }
+.nav-link .mat-icon, .btn .mat-icon, .indietro .mat-icon { width: 1.35em; height: 1.35em; font-size: inherit; }
+.ev-pending .mat-icon { width: 1.1rem; height: 1.1rem; vertical-align: -0.2rem; }
 
 /* ---------- Componenti Material ---------- */
 /* Round icon buttons of the topbar */

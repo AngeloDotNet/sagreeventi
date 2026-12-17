@@ -1,3 +1,4 @@
+import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -24,6 +25,7 @@ const eventoConPosizione = (parziale: Partial<EventoLocale> = {}): EventoLocale 
 describe('EventoDetailComponent posizione', () => {
   const crea = (evento: EventoLocale): ComponentFixture<EventoDetailComponent> => {
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
         { provide: EventiStore, useValue: { trova: () => evento, sincronizzando: signal(false), sincronizza: () => undefined } },
@@ -88,6 +90,7 @@ describe('EventoDetailComponent links', () => {
   const crea = (descrizione: string): HTMLElement => {
     const trovato = evento(descrizione);
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
         { provide: EventiStore, useValue: { trova: () => trovato, sincronizzando: signal(false), sincronizza: () => undefined } },

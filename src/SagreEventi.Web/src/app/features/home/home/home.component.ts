@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SkeletonModule } from 'primeng/skeleton';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { statoEvento } from '../../../core/evento-utils/evento-utils';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
 import { EventoCardComponent } from '../../../shared/evento-card/evento-card.component';
 import { FestoneComponent } from '../../../shared/festone/festone.component';
+import { ScheletroComponent } from '../../../shared/scheletro/scheletro.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, SkeletonModule, EmptyStateComponent, EventoCardComponent, FestoneComponent],
+  imports: [RouterLink, ScheletroComponent, EmptyStateComponent, EventoCardComponent, FestoneComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
 })

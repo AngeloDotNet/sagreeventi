@@ -4,66 +4,82 @@
   </header>
 
   <section class="filtri" aria-label="Filtri">
-    <p-iconfield class="filtri-cerca">
-      <p-inputicon class="pi pi-search" />
+    <mat-form-field class="filtri-cerca">
+      <mat-icon svgIcon="search" aria-hidden="true" matPrefix />
       <input
-        pInputText
+        matInput
         type="search"
         placeholder="Cerca per nome, città o descrizione"
         aria-label="Cerca eventi"
         [ngModel]="query()"
         (ngModelChange)="query.set($event ?? '')"
       />
-    </p-iconfield>
+    </mat-form-field>
 
-    <p-select
-      class="filtri-citta"
-      [options]="store.citta()"
-      [ngModel]="citta()"
-      (ngModelChange)="citta.set($event ?? null)"
-      placeholder="Tutte le città"
-      [showClear]="true"
-      [filter]="store.citta().length > 8"
-      ariaLabel="Filtra per città"
-    />
+    <mat-form-field class="filtri-citta">
+      <input
+        matInput
+        type="text"
+        placeholder="Tutte le città"
+        aria-label="Filtra per città"
+        autocomplete="off"
+        [matAutocomplete]="elencoCitta"
+        [ngModel]="testoCitta()"
+        (ngModelChange)="scriviCitta($event)"
+      />
+      @if (testoCitta()) {
+        <button matSuffix matIconButton type="button" aria-label="Svuota il filtro città" (click)="scriviCitta('')">
+          <mat-icon svgIcon="close" aria-hidden="true" />
+        </button>
+      } @else {
+        <mat-icon matSuffix class="filtri-citta-freccia" svgIcon="keyboard_arrow_down" aria-hidden="true" />
+      }
+      <mat-autocomplete #elencoCitta="matAutocomplete" (optionSelected)="citta.set($event.option.value)" (closed)="chiudiCitta()">
+        @for (c of cittaProposte(); track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
 
-    <p-select
-      class="filtri-periodo"
-      [options]="opzioniPeriodo"
-      optionLabel="label"
-      optionValue="value"
-      [ngModel]="periodo()"
-      (ngModelChange)="periodo.set($event)"
-      ariaLabel="Filtra per periodo"
-    />
+    <mat-form-field class="filtri-periodo">
+      <mat-select aria-label="Filtra per periodo" [value]="periodo()" (valueChange)="periodo.set($event)">
+        @for (o of opzioniPeriodo; track o.value) {
+          <mat-option [value]="o.value">{{ o.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-    <p-select
-      class="filtri-ordine"
-      [options]="opzioniOrdine"
-      optionLabel="label"
-      optionValue="value"
-      [ngModel]="ordine()"
-      (ngModelChange)="ordine.set($event)"
-      ariaLabel="Ordina per"
-    />
+    <mat-form-field class="filtri-ordine">
+      <mat-select aria-label="Ordina per" [value]="ordine()" (valueChange)="ordine.set($event)">
+        @for (o of opzioniOrdine; track o.value) {
+          <mat-option [value]="o.value">{{ o.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
     <div class="filtri-vista" role="group" aria-label="Vista">
-      <p-button
-        icon="pi pi-th-large"
-        [rounded]="true"
-        [text]="vista() !== 'grid'"
-        severity="secondary"
-        ariaLabel="Vista a griglia"
-        (onClick)="vista.set('grid')"
-      />
-      <p-button
-        icon="pi pi-list"
-        [rounded]="true"
-        [text]="vista() !== 'list'"
-        severity="secondary"
-        ariaLabel="Vista a elenco"
-        (onClick)="vista.set('list')"
-      />
+      <button
+        type="button"
+        matIconButton
+        class="app-icona"
+        [class.app-attivo]="vista() === 'grid'"
+        aria-label="Vista a griglia"
+        [attr.aria-pressed]="vista() === 'grid'"
+        (click)="vista.set('grid')"
+      >
+        <mat-icon svgIcon="grid_view" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        matIconButton
+        class="app-icona"
+        [class.app-attivo]="vista() === 'list'"
+        aria-label="Vista a elenco"
+        [attr.aria-pressed]="vista() === 'list'"
+        (click)="vista.set('list')"
+      >
+        <mat-icon svgIcon="format_list_bulleted" aria-hidden="true" />
+      </button>
     </div>
   </section>
 
@@ -77,7 +93,7 @@
   @if (store.sincronizzando() && store.eventi().length === 0) {
     <div class="griglia-eventi">
       @for (n of scheletri; track n) {
-        <p-skeleton height="21rem" borderRadius="18px" />
+        <app-scheletro />
       }
     </div>
   } @else if (store.eventi().length === 0) {

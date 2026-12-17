@@ -50,6 +50,29 @@
   --app-error-bg: color-mix(in srgb, #fef2f2, transparent 5%);
   --app-error-border: #fecaca;
   --app-error-fg: #dc2626;
+  /* secondary and danger buttons */
+  --app-secondary-bg: #f5f5f4;
+  --app-secondary-fg: #57534e;
+  --app-secondary-border: #e7e5e4;
+  --app-danger-text: #ef4444;
+  --app-danger-outline: #fecaca;
+
+  /* warnings, tags and loading placeholders */
+  --app-warn-bg: color-mix(in srgb, #fefce8, transparent 5%);
+  --app-warn-border: #fef08a;
+  --app-warn-fg: #ca8a04;
+  --app-tag-secondary-bg: #f5f5f4;
+  --app-tag-secondary-fg: #57534e;
+  --app-tag-success-bg: #dcfce7;
+  --app-tag-success-fg: #15803d;
+  --app-tag-info-bg: #e0f2fe;
+  --app-tag-info-fg: #0369a1;
+  --app-tag-warn-bg: #ffedd5;
+  --app-tag-warn-fg: #c2410c;
+  --app-tag-danger-bg: #fee2e2;
+  --app-tag-danger-fg: #b91c1c;
+  --app-skeleton-bg: #e7e5e4;
+  --app-skeleton-shine: rgb(255 255 255 / 0.4);
 }
 
 .app-dark {
@@ -88,6 +111,28 @@
   --app-error-bg: color-mix(in srgb, #ef4444, transparent 84%);
   --app-error-border: color-mix(in srgb, #b91c1c, transparent 64%);
   --app-error-fg: #ef4444;
+
+  --app-secondary-bg: #292524;
+  --app-secondary-fg: #d6d3d1;
+  --app-secondary-border: #44403c;
+  --app-danger-text: #f87171;
+  --app-danger-outline: #b91c1c;
+
+  --app-warn-bg: color-mix(in srgb, #eab308, transparent 84%);
+  --app-warn-border: color-mix(in srgb, #a16207, transparent 64%);
+  --app-warn-fg: #eab308;
+  --app-tag-secondary-bg: #292524;
+  --app-tag-secondary-fg: #d6d3d1;
+  --app-tag-success-bg: color-mix(in srgb, #22c55e, transparent 84%);
+  --app-tag-success-fg: #86efac;
+  --app-tag-info-bg: color-mix(in srgb, #0ea5e9, transparent 84%);
+  --app-tag-info-fg: #7dd3fc;
+  --app-tag-warn-bg: color-mix(in srgb, #f97316, transparent 84%);
+  --app-tag-warn-fg: #fdba74;
+  --app-tag-danger-bg: color-mix(in srgb, #ef4444, transparent 84%);
+  --app-tag-danger-fg: #fca5a5;
+  --app-skeleton-bg: rgb(255 255 255 / 0.06);
+  --app-skeleton-shine: rgb(255 255 255 / 0.04);
 }
 
 /* Tema Halloween: scuro viola con arancio zucca. `html.` serve a prevalere sui token di base */

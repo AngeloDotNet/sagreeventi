@@ -1,3 +1,4 @@
+import { MatIconModule } from '@angular/material/icon';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PermessiService } from '../../../core/permessi/permessi.service';
@@ -6,7 +7,7 @@ import { RevisioneService } from '../../../core/revisione/revisione.service';
 /** Contenitore di Revisione e Utenti: una sola voce di menu, le sezioni sono schede. Gli Editor vedono solo la Revisione. */
 @Component({
   selector: 'app-gestione',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './gestione.component.css',
   templateUrl: './gestione.component.html',

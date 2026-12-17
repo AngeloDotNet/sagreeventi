@@ -1,0 +1,27 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: inherit;
+  background: var(--app-tag-secondary-bg);
+  color: var(--app-tag-secondary-fg);
+}
+:host([data-gravita='success']) {
+  background: var(--app-tag-success-bg);
+  color: var(--app-tag-success-fg);
+}
+:host([data-gravita='info']) {
+  background: var(--app-tag-info-bg);
+  color: var(--app-tag-info-fg);
+}
+:host([data-gravita='warn']) {
+  background: var(--app-tag-warn-bg);
+  color: var(--app-tag-warn-fg);
+}
+:host([data-gravita='danger']) {
+  background: var(--app-tag-danger-bg);
+  color: var(--app-tag-danger-fg);
+}

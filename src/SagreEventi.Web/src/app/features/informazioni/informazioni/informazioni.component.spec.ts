@@ -1,10 +1,11 @@
+import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { TestBed } from '@angular/core/testing';
 import { BUILD_INFO } from '../../../core/build-info-generated/build-info.generated';
 import { InformazioniComponent } from './informazioni.component';
 
 describe('InformazioniComponent version', () => {
   const crea = (): HTMLElement => {
-    TestBed.configureTestingModule({ imports: [InformazioniComponent] });
+    TestBed.configureTestingModule({ imports: [InformazioniComponent, MatIconTestingModule] });
     const fixture = TestBed.createComponent(InformazioniComponent);
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;

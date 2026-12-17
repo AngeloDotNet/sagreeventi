@@ -2,6 +2,7 @@ import { ApplicationConfig, inject, isDevMode, provideAppInitializer, provideBro
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { AuthService } from './core/auth/auth.service';
@@ -36,6 +37,7 @@ export const appConfig: ApplicationConfig = {
       // Non si attende: fino alla risposta valgono i periodi predefiniti
       void theme.caricaPeriodi();
     }),
+    { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline', subscriptSizing: 'dynamic' } },
     providePrimeNG({
       ripple: true,
       theme: {

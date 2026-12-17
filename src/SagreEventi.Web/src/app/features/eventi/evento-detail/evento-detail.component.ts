@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotificheService } from '../../../core/notifiche/notifiche.service';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { PermessiService } from '../../../core/permessi/permessi.service';
 import {
@@ -18,10 +18,11 @@ import { buildIcs, nomeFileSicuro, scaricaFile } from '../../../core/ics/ics';
 import { primoLink, segmentaTesto } from '../../../core/link-utils/link-utils';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
 import { MappaComponent } from '../../../shared/mappa/mappa.component';
+import { TagComponent } from '../../../shared/tag/tag.component';
 
 @Component({
   selector: 'app-evento-detail',
-  imports: [RouterLink, ButtonModule, TagModule, EmptyStateComponent, MappaComponent],
+  imports: [RouterLink, MatButtonModule, MatIconModule, TagComponent, EmptyStateComponent, MappaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './evento-detail.component.html',
 })

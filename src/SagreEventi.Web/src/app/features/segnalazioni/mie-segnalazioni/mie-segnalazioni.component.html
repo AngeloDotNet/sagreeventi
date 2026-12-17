@@ -13,9 +13,9 @@
       @for (e of store.mieSegnalazioni(); track e.id) {
         <li class="segnalazione">
           <div class="ev-top">
-            <p-tag value="In attesa di approvazione" severity="warn" [rounded]="true" />
+            <app-tag testo="In attesa di approvazione" gravita="warn" />
             @if (e.dirty) {
-              <span class="ev-pending"><i class="pi pi-cloud-upload" aria-hidden="true"></i> Da inviare al server</span>
+              <span class="ev-pending"><mat-icon svgIcon="cloud_upload" aria-hidden="true" /> Da inviare al server</span>
             }
           </div>
           <h2>

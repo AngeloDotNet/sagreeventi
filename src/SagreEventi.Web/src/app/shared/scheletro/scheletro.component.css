@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 21rem;
+  border-radius: 18px;
+  background: var(--app-skeleton-bg);
+}
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--app-skeleton-shine), transparent);
+  animation: scorri 1.2s infinite;
+}
+@keyframes scorri {
+  to {
+    transform: translateX(100%);
+  }
+}
