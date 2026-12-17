@@ -4,6 +4,14 @@ Registro delle modifiche al codice: un titolo per giorno, con una sottosezione p
 
 ## 2026-12-17
 
+### Lock file npm riallineato per `npm ci` in CI
+
+**Perché:** il job di test Angular falliva su `npm ci` con «Missing: chokidar@6.0.1 from lock file» (7 volte). Il lock era stato generato con npm 11 (locale), ma la CI usa Node 22 con npm 10, che richiede le copie annidate opzionali di `chokidar@6.0.1` per i pacchetti che lo dichiarano come peer opzionale.
+**Cosa:** aggiunte al lock le 7 voci `chokidar@6.0.1` mancanti (solo aggiunte, 126 righe). Non ho rigenerato il lock con npm 10 perché ne toglieva i campi `libc` dei binari nativi.
+**Dove:** `src/SagreEventi.Web/package-lock.json`.
+**Verifica:** `npm ci --dry-run --ignore-scripts` passa sia con npm 10 (che prima falliva) sia con npm 11. Non eseguito il workflow in CI.
+**Note:** in locale rigenerare il lock con `npm@10` solo se serve, controllando che non perda i campi `libc`.
+
 ### Rilascio 2.0.0
 
 L'interfaccia passa ad Angular Material e il client ad Angular 22 e TypeScript 6; cambiano anche il logo e le icone. L'API e il database non cambiano: nessuna rottura di API e nessuna migrazione.
