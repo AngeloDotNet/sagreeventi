@@ -1,11 +1,16 @@
 ---
 paths:
   - "**/*.{cs,csproj,props}"
+  - "**/appsettings*.json"
+  - "**/NuGet.config"
+  - "**/global.json"
+  - "**/*.sln"
+  - "**/*.slnx"
 ---
 
 # Regole Backend: logica applicativa e infrastruttura
 
-> Versione 1.5 — ultima revisione: 2026-11-13.
+> Versione 1.13 — ultima revisione: 2026-12-09.
 
 > Richiede `core.md` e `backend.md`. Si carica insieme a `backend.md` sui file `*.cs`, `*.csproj`, `*.props`. Contiene §4: errori e risposte API (4.1), concorrenza (4.2), paginazione (4.3), database ed EF Core (4.4), integration test (4.5), utente corrente e proprietà (4.6); la numerazione dei paragrafi è quella storica di `backend.md`.
 
@@ -38,13 +43,16 @@ paths:
 
 ### 4.3 Paginazione, Filtri e Ordinamento
 - **Modello unificato (query string):** parametri e risposta come da `core.md` §1; `sortDirection` accetta ASC/DESC; i filtri seguono una convenzione unica.
-- **Limiti:** `pageSize` ha un valore predefinito e un massimo imposti dal server (valori in configurazione, per esempio 20 e 100); un valore sopra il massimo o minore di 1 è rifiutato con 400 (o ridotto al massimo, scelta unica per progetto), mai usato così com'è. Anche `pageNumber` ha un tetto ragionevole, e un `totalCount` costoso su tabelle grandi si valuta (keyset). Altri abusi di risorse: `security.md`, «Abuso di risorse».
+- **Limiti:** `pageSize` ha un valore predefinito e un massimo imposti dal server (valori in configurazione, per esempio 20 e 100); un valore sopra il massimo o minore di 1 è rifiutato con 400 (o ridotto al massimo, scelta unica per progetto), mai usato così com'è. Anche `pageNumber` ha un tetto ragionevole, e un `totalCount` costoso su tabelle grandi si valuta (keyset). Altri abusi di risorse: `security-backend.md`, «Abuso di risorse».
 - **Sicurezza:** `sortBy` e i campi filtro passano da una allow-list, mai usati direttamente in query dinamiche.
 - **Dataset molto grandi:** valuta la keyset pagination.
 
 ### 4.4 Database ed EF Core
-- **Migrazioni:** sempre versionate; mai `EnsureCreated`; mai modificare migrazioni già applicate. Si applicano da codice all'avvio del container del backend (`Database.MigrateAsync()`), prima che l'app inizi a servire richieste; nessuno step dedicato di CI/CD né servizio one-shot nel compose (con Docker, vedi `docker.md`).
-- **Privilegi:** l'app serve le richieste con un utente a privilegi minimi (DML sì, DDL no); mai con il proprietario dello schema. Le migrazioni usano un **utente separato con DDL**, in ogni progetto (a prescindere dal livello ASVS): una seconda stringa di connessione (`ConnectionStrings:Migrations`, valore reale solo da variabile d'ambiente valorizzata da `.env`, voce in `.env.example`), usata solo da `Database.MigrateAsync()` all'avvio e mai per servire richieste.
+- **Migrazioni:** sempre versionate; mai `EnsureCreated`; mai modificare migrazioni già applicate. Si applicano con un **passo unico prima dell'avvio delle repliche**: il bundle generato in build (`dotnet ef migrations bundle`) eseguito come job one-shot che termina prima che l'app inizi a servire richieste, non da ogni replica al proprio avvio (con Docker, vedi `docker.md`; ADR 0003). Il lock che EF Core 9 o successivo applica in `MigrateAsync` è una protezione in più, non sostituisce il passo unico.
+- **Migrazioni compatibili con la versione precedente (expand/contract, MUST):** durante un rilascio la versione precedente dell'app può ancora girare sullo schema nuovo. Per questo si procede in tre fasi: **expand** (aggiungere tabelle o colonne nullable o con default, senza togliere nulla), poi il codice che usa il nuovo schema, poi **contract** (rimuovere colonne o tabelle non più usate) in un rilascio successivo. Mai rinominare o eliminare una colonna nello stesso rilascio che smette di usarla.
+- **Rollback del rilascio:** prima del rilascio si decide come tornare indietro. Il codice precedente deve poter leggere lo schema nuovo (per questo expand/contract). Una migrazione già applicata non si modifica: si annulla con una migrazione nuova (`lavoro.md`, «Imprevisti e rollback»).
+- **Privilegi:** l'app serve le richieste con un utente a privilegi minimi (DML sì, DDL no); mai con il proprietario dello schema. Le migrazioni usano un **utente separato con DDL**, dal profilo `strutturato` (a prescindere dal livello ASVS, `docs/adr/0001-profili.md`): una seconda stringa di connessione (`ConnectionStrings:Migrations`, valore reale solo da variabile d'ambiente valorizzata da `.env`, voce in `.env.example`), usata solo dal job di migrazione (il bundle) e mai per servire richieste.
+- **Deroga `sa` / `postgres` (tutti i profili):** si può usare l'utente amministratore del motore (`sa` per SQL Server, `postgres` per PostgreSQL) per l'app e per le migrazioni, al posto degli utenti separati. Si chiede a ogni progetto (nel profilo `mini` il default è nel `CLAUDE.md`) e si dichiara nel `CLAUDE.md` («Utenti del database») con il motivo e la riga «da rivalutare prima della produzione»; Claude la ricorda quando prepara un rilascio. Con la deroga decadono l'utente di migrazione separato, il vincolo «non proprietario delle tabelle» e l'assenza di `BYPASSRLS`. Rischio residuo: se l'app viene compromessa, ha privilegi amministrativi sul server. Con la Row-Level Security su PostgreSQL la deroga non è ammessa, perché i superuser la ignorano.
 - **Letture:** `AsNoTracking` e proiezioni con `Select` verso DTO. Vietato N+1; indici definiti esplicitamente.
 - **Query raw:** solo parametrizzate.
 - **Log di EF Core:** `EnableSensitiveDataLogging` (che scrive nei log i valori dei parametri) e `EnableDetailedErrors` solo in Development, mai in produzione: i valori possono essere dati personali o segreti (`security.md`, «Dati e Segreti»).
@@ -53,7 +61,7 @@ paths:
 
 ### 4.5 Integration test e database di prova
 - **Niente Testcontainers né tecnologie simili:** gli integration test non avviano container né orchestrano risorse da codice; usano l'istanza di database di prova descritta sotto.
-- **Progetto dedicato:** `[Solution].IntegrationTests` (xUnit), separato dagli unit test; referenzia l'`Api` e usa `WebApplicationFactory<Program>` (vedi §2, `Program` accessibile).
+- **Progetto dedicato:** `[Solution].IntegrationTests` (xUnit), separato dai progetti di unit test (`[Solution].UnitTests.<Livello>`, `qualita.md` §4); referenzia l'`Api` e usa `WebApplicationFactory<Program>` (vedi §2, `Program` accessibile).
 - **Database reale di prova:** stesso motore del progetto, su un'istanza locale già esistente (o server di prova indicato dall'utente). La connection string arriva da User Secrets o dalla variabile `ConnectionStrings__Test`, mai dal repository né da `appsettings.json` con valori reali. Mai il database di sviluppo né di produzione.
 - **Isolamento:** a ogni esecuzione dei test si crea un database con nome univoco (es. suffisso `Guid`), si applicano le migrazioni e a fine esecuzione lo si elimina (anche in caso di fallimento: fixture di collezione/assembly con `IAsyncLifetime`). I test dentro la stessa esecuzione non condividono dati: ognuno crea i propri (builder/fixture, id e tenant univoci) e non dipende dall'ordine.
 - **Privilegi:** l'utente usato dai test può creare ed eliminare database; è distinto dall'utente applicativo (privilegi minimi, §4.4) e non è mai usato fuori dai test.
