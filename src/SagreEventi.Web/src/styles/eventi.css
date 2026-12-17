@@ -43,7 +43,6 @@
 
 /* ---------- Stato vuoto ---------- */
 .empty { text-align: center; max-width: 32rem; margin: 3rem auto; display: grid; gap: 0.6rem; justify-items: center; }
-.empty-icon { font-size: 3rem; line-height: 1; }
 .empty p { color: var(--ink-soft); }
 .empty-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.6rem; }
 .empty-actions:empty { display: none; }

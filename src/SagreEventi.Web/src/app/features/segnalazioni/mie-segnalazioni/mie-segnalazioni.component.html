@@ -5,7 +5,7 @@
   </p>
 
   @if (store.mieSegnalazioni().length === 0) {
-    <app-empty-state icona="📬" titolo="Nessuna segnalazione in sospeso" testo="Le tue segnalazioni approvate compaiono tra gli eventi.">
+    <app-empty-state illustrazione="fatto" titolo="Nessuna segnalazione in sospeso" testo="Le tue segnalazioni approvate compaiono tra gli eventi.">
       <a routerLink="/eventi" class="btn btn-primario">Vai agli eventi</a>
     </app-empty-state>
   } @else {

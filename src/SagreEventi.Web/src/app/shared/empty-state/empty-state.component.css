@@ -1,0 +1,77 @@
+.illustrazione {
+  width: 10rem;
+  height: auto;
+  margin-bottom: 0.4rem;
+  overflow: visible;
+}
+
+.ombra {
+  fill: var(--line);
+}
+
+.filo,
+.manico,
+.simbolo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.filo {
+  stroke: var(--ink-soft);
+  stroke-width: 3;
+}
+
+.bandiera.c-ambra {
+  fill: var(--flag-zafferano);
+}
+
+.bandiera.c-vino {
+  fill: var(--flag-vino);
+}
+
+.bandiera.c-basilico {
+  fill: var(--flag-basilico);
+}
+
+.foglio {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 3;
+}
+
+.testata {
+  fill: var(--flag-vino);
+}
+
+.segnaposto {
+  fill: var(--flag-vino);
+}
+
+.segnaposto.verde {
+  fill: var(--flag-basilico);
+}
+
+.buco {
+  fill: var(--card);
+}
+
+.lente {
+  fill: color-mix(in srgb, var(--card) 80%, transparent);
+  stroke: var(--ink-soft);
+  stroke-width: 5;
+}
+
+.manico {
+  stroke: var(--ink-soft);
+  stroke-width: 7;
+}
+
+.simbolo {
+  stroke: var(--card);
+  stroke-width: 6;
+}
+
+.punto {
+  fill: var(--card);
+}

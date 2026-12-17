@@ -29,7 +29,7 @@
 
   @if (eventi().length === 0 && !caricamento()) {
     <app-empty-state
-      [icona]="stato() === 'InAttesa' ? '✅' : '🗂️'"
+      [illustrazione]="stato() === 'InAttesa' ? 'fatto' : 'festone'"
       [titolo]="titoloVuoto()"
       testo="La lista si aggiorna a ogni apertura della pagina."
     >
