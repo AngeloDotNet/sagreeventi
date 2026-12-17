@@ -21,7 +21,7 @@
   --larghezza: 1120px;
   --altezza-topbar: 64px;
 
-  /* Semantic colors read by the app styles, by Angular Material and (until it is removed) by PrimeNG */
+  /* Semantic colors read by the app styles, and by Angular Material */
   --app-primary: #99213f;
   --app-primary-contrast: #ffffff;
   --app-primary-hover: #7f1f39;
@@ -241,18 +241,4 @@ html.app-ferragosto {
   --app-highlight-color: #0a6270;
   --app-content-bg: #fffdf8;
   --app-field-bg: #fffdf8;
-}
-
-/* Temporary bridge, to delete with PrimeNG: its components read the app tokens. `html:root` beats the injected variables */
-html:root {
-  --p-primary-color: var(--app-primary);
-  --p-primary-contrast-color: var(--app-primary-contrast);
-  --p-primary-hover-color: var(--app-primary-hover);
-  --p-primary-active-color: var(--app-primary-active);
-  --p-highlight-background: var(--app-highlight-bg);
-  --p-highlight-color: var(--app-highlight-color);
-  --p-content-background: var(--app-content-bg);
-  --p-form-field-background: var(--app-field-bg);
-  --p-content-border-color: var(--app-content-border);
-  --p-text-muted-color: var(--app-text-muted);
 }

@@ -3,14 +3,12 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { AuthService } from './core/auth/auth.service';
 import { authInterceptor } from './core/auth-interceptor/auth.interceptor';
 import { ConfigService } from './core/config/config.service';
 import { IconeService } from './core/icone/icone.service';
 import { ThemeService } from './core/theme/theme.service';
-import { SagrePreset } from './theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,30 +36,5 @@ export const appConfig: ApplicationConfig = {
       void theme.caricaPeriodi();
     }),
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline', subscriptSizing: 'dynamic' } },
-    providePrimeNG({
-      ripple: true,
-      theme: {
-        preset: SagrePreset,
-        options: { darkModeSelector: '.app-dark' },
-      },
-      translation: {
-        firstDayOfWeek: 1,
-        dayNames: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'],
-        dayNamesShort: ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'],
-        dayNamesMin: ['D', 'L', 'M', 'M', 'G', 'V', 'S'],
-        monthNames: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
-        monthNamesShort: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
-        today: 'Oggi',
-        clear: 'Pulisci',
-        weekHeader: 'Sett.',
-        dateFormat: 'dd/mm/yy',
-        accept: 'Sì',
-        reject: 'No',
-        apply: 'Applica',
-        cancel: 'Annulla',
-        emptyMessage: 'Nessun risultato',
-        emptyFilterMessage: 'Nessun risultato',
-      },
-    }),
   ],
 };
