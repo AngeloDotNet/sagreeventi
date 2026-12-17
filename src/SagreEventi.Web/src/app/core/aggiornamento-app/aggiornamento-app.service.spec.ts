@@ -1,13 +1,13 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { SwUpdate } from '@angular/service-worker';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../notifiche/notifiche.service';
 import { Subject } from 'rxjs';
 import { AggiornamentoAppService } from './aggiornamento-app.service';
 
 describe('AggiornamentoAppService', () => {
   const versioni = new Subject<{ type: string }>();
-  const messaggi = { add: vi.fn() };
+  const messaggi = { mostra: vi.fn() };
   const reload = vi.fn();
   const activateUpdate = vi.fn();
   const checkForUpdate = vi.fn();
@@ -18,7 +18,7 @@ describe('AggiornamentoAppService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: SwUpdate, useValue: { isEnabled, versionUpdates: versioni, activateUpdate, checkForUpdate } },
-        { provide: MessageService, useValue: messaggi },
+        { provide: NotificheService, useValue: messaggi },
         { provide: DOCUMENT, useValue: doc },
       ],
     });
@@ -26,7 +26,7 @@ describe('AggiornamentoAppService', () => {
   };
 
   beforeEach(() => {
-    messaggi.add.mockReset();
+    messaggi.mostra.mockReset();
     reload.mockReset();
     activateUpdate.mockReset().mockResolvedValue(true);
     checkForUpdate.mockReset().mockResolvedValue(false);
@@ -45,8 +45,8 @@ describe('AggiornamentoAppService', () => {
     versioni.next({ type: 'VERSION_READY' });
 
     expect(service.disponibile()).toBe(true);
-    expect(messaggi.add).toHaveBeenCalledTimes(1);
-    expect(messaggi.add).toHaveBeenCalledWith(expect.objectContaining({ severity: 'info', summary: 'Nuova versione disponibile' }));
+    expect(messaggi.mostra).toHaveBeenCalledTimes(1);
+    expect(messaggi.mostra).toHaveBeenCalledWith(expect.objectContaining({ severity: 'info', summary: 'Nuova versione disponibile' }));
   });
 
   it('ignores the other service worker events', () => {
@@ -56,7 +56,7 @@ describe('AggiornamentoAppService', () => {
     versioni.next({ type: 'NO_NEW_VERSION_DETECTED' });
 
     expect(service.disponibile()).toBe(false);
-    expect(messaggi.add).not.toHaveBeenCalled();
+    expect(messaggi.mostra).not.toHaveBeenCalled();
   });
 
   it('does nothing when the service worker is not enabled', () => {
@@ -65,7 +65,7 @@ describe('AggiornamentoAppService', () => {
     versioni.next({ type: 'VERSION_READY' });
 
     expect(service.disponibile()).toBe(false);
-    expect(messaggi.add).not.toHaveBeenCalled();
+    expect(messaggi.mostra).not.toHaveBeenCalled();
   });
 
   it('activates the new version and then reloads the page', async () => {

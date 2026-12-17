@@ -13,8 +13,8 @@
 }
 
 .periodo {
-  border: 1px solid var(--p-content-border-color);
-  border-radius: var(--p-border-radius-lg);
+  border: 1px solid var(--app-content-border);
+  border-radius: var(--app-radius-lg);
   padding: 1rem;
   min-width: 0;
 }
@@ -72,6 +72,6 @@
 }
 
 .nota-testo {
-  color: var(--p-text-muted-color);
+  color: var(--app-text-muted);
   margin-top: 0.75rem;
 }

@@ -1,0 +1,3 @@
+@for (n of servizio.attive(); track n.id) {
+    <app-notifica [notifica]="n" (chiusa)="servizio.chiudi($event)" />
+}

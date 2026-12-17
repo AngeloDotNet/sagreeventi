@@ -1,42 +1,8 @@
 /* ==========================================================================
    Sagre & Eventi: stile globale
    Identità: il festone di bandierine delle sagre (vino, zafferano, basilico, ceramica)
-   su una base neutra fredda. Le variabili --p-* arrivano dal tema PrimeNG.
+   su una base neutra fredda. Colori e temi sono in theme/tokens.css.
    ========================================================================== */
-
-:root {
-  --font-display: 'Bricolage Grotesque', 'Segoe UI Variable Display', 'Trebuchet MS', system-ui, sans-serif;
-  --font-body: 'Hanken Grotesk', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --ink: var(--p-surface-900);
-  --ink-soft: var(--p-surface-600);
-  --line: var(--p-surface-200);
-  --line-strong: var(--p-surface-300);
-
-  /* bandierine */
-  --flag-vino: #99213f;
-  --flag-zafferano: #f5a524;
-  --flag-basilico: #2f7d4f;
-  --flag-ceramica: #2b6cb0;
-
-  --raggio: 16px;
-  --larghezza: 1120px;
-  --altezza-topbar: 64px;
-}
-
-.app-dark {
-  --bg: #0f0d0e;
-  --card: #1a1718;
-  --ink: var(--p-surface-50);
-  --ink-soft: var(--p-surface-400);
-  --line: var(--p-surface-800);
-  --line-strong: var(--p-surface-700);
-  --flag-vino: #c2416a;
-  --flag-ceramica: #4a8fdc;
-  --flag-basilico: #3f9d66;
-}
 
 *,
 *::before,
@@ -77,7 +43,7 @@ dl, dd { margin: 0; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100%; }
 
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--p-primary-color) 60%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--app-primary) 60%, transparent);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -119,15 +85,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 .btn:disabled { opacity: 0.6; cursor: default; }
-.btn-primario { background: var(--p-primary-color); color: var(--p-primary-contrast-color); }
-.btn-primario:hover:not(:disabled) { background: var(--p-primary-hover-color); }
+.btn-primario { background: var(--app-primary); color: var(--app-primary-contrast); }
+.btn-primario:hover:not(:disabled) { background: var(--app-primary-hover); }
 .btn-contorno { border-color: var(--line-strong); }
-.btn-contorno:hover:not(:disabled) { border-color: var(--p-primary-color); color: var(--p-primary-color); }
+.btn-contorno:hover:not(:disabled) { border-color: var(--app-primary); color: var(--app-primary); }
 .btn-testo:hover { background: var(--line); }
 .btn-grande { padding: 0.8rem 1.5rem; font-size: 1.02rem; }
 .btn-pieno { width: 100%; }
 
-.link-forte { font-weight: 600; color: var(--p-primary-color); text-underline-offset: 3px; }
+.link-forte { font-weight: 600; color: var(--app-primary); text-underline-offset: 3px; }
 .link-bottone { background: none; border: 0; padding: 0; font-family: inherit; font-size: inherit; cursor: pointer; margin-left: 0.75rem; }
 
 /* ---------- Barra superiore ---------- */
@@ -140,7 +106,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner { display: flex; align-items: center; gap: 1rem; min-height: var(--altezza-topbar); }
-.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--p-primary-color); }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--app-primary); }
 .brand-mark { width: 2rem; height: 2rem; }
 .brand-nome { font: 800 1.2rem/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
 
@@ -168,13 +134,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
   font: 700 0.68rem/1 var(--font-body);
   pointer-events: none;
 }
 .nav-link:hover { color: var(--ink); background: var(--line); }
-.nav-link.attivo { color: var(--p-primary-color); background: var(--p-highlight-background); }
+.nav-link.attivo { color: var(--app-primary); background: var(--app-highlight-bg); }
 
 .topbar-azioni { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
 .cta-desktop, .topbar-sep { display: none; }
@@ -198,27 +164,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   font: 600 0.85rem/1 var(--font-body);
   cursor: pointer;
 }
-.sync:hover:not(:disabled) { border-color: var(--p-primary-color); color: var(--p-primary-color); }
+.sync:hover:not(:disabled) { border-color: var(--app-primary); color: var(--app-primary); }
 .sync.is-offline { color: #b45309; border-color: #f5a524; }
 .sync.has-error { color: #b91c1c; border-color: #ef4444; }
 .sync:disabled { cursor: progress; }
-.sync .pi { font-size: 0.9rem; }
-/* Offline: icona wifi barrata da una diagonale */
-.sync-senza-rete { position: relative; font-size: 1.1rem !important; }
+.sync .mat-icon { width: 1.3rem; height: 1.3rem; }
 .app-dark .sync.is-offline { color: #f5a524; }
-.sync-senza-rete::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1.35em;
-  height: 0.12em;
-  border-radius: 1px;
-  background: currentColor;
-  box-shadow: 0 0 0 0.1em var(--card);
-  transform: translate(-50%, -50%) rotate(-45deg);
-}
-/* Icona «aggiornamento disponibile»: stessa forma del sync, ma piena nel colore principale */.aggiornamento {  display: inline-flex;  align-items: center;  justify-content: center;  width: 2.5rem;  height: 2.5rem;  padding: 0;  border: 0;  border-radius: 999px;  background: var(--p-primary-color);  color: var(--p-primary-contrast-color);  cursor: pointer;}.aggiornamento:hover { background: var(--p-primary-hover-color); }.aggiornamento .pi { font-size: 0.95rem; }
+/* Icona «aggiornamento disponibile»: stessa forma del sync, ma piena nel colore principale */.aggiornamento {  display: inline-flex;  align-items: center;  justify-content: center;  width: 2.5rem;  height: 2.5rem;  padding: 0;  border: 0;  border-radius: 999px;  background: var(--app-primary);  color: var(--app-primary-contrast);  cursor: pointer;}.aggiornamento:hover { background: var(--app-primary-hover); }.aggiornamento .mat-icon { width: 1.35rem; height: 1.35rem; }
 .sync-badge {
   position: absolute;
   top: -0.35rem;
@@ -227,8 +179,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   height: 1.1rem;
   padding: 0 0.3rem;
   border-radius: 999px;
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
   font: 700 0.65rem/1.1rem var(--font-body);
   text-align: center;
 }
@@ -265,19 +217,18 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100
   font-weight: 600;
   color: var(--ink-soft);
 }
-.nav-mobile a .pi { font-size: 1.15rem; }
-.nav-mobile a.attivo { color: var(--p-primary-color); }
+.nav-mobile a .mat-icon { width: 1.45rem; height: 1.45rem; }
+.nav-mobile a.attivo { color: var(--app-primary); }
 /* On /eventi/nuovo "Eventi" matches too (same path prefix): only "Segnala" stays highlighted */
 .nav-mobile:has(.nav-mobile-plus.attivo) a:not(.nav-mobile-plus).attivo { color: var(--ink-soft); }
-.nav-mobile-plus .pi { background: var(--p-primary-color); color: var(--p-primary-contrast-color); border-radius: 999px; padding: 0.3rem; font-size: 0.95rem !important; }
+.nav-mobile a.nav-mobile-plus .mat-icon { background: var(--app-primary); color: var(--app-primary-contrast); border-radius: 999px; padding: 0.15rem; }
 @media (min-width: 900px) { .nav-mobile { display: none; } }
 
-/* Su schermi stretti: titolo su una riga, toast a tutta larghezza sopra la navigazione in basso */
+/* Su schermi stretti: titolo su una riga */
 .brand-nome { white-space: nowrap; }
 @media (max-width: 899px) {
   .topbar-inner { gap: 0.5rem; }
   .topbar-azioni { gap: 0.25rem; }
-  .p-toast.p-toast-bottom-right { left: 0.75rem !important; right: 0.75rem !important; bottom: 5rem !important; width: auto !important; max-width: none; }
 }
 @media (max-width: 420px) {
   .brand { gap: 0.4rem; }
@@ -351,7 +302,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .sezione { padding-top: 2.5rem; }
 .sezione-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .sezione-tre { display: grid; gap: 1.5rem; padding-top: 3.5rem; }
-.sezione-tre article { border-left: 3px solid var(--p-primary-color); padding-left: 1rem; max-width: 38ch; }
+.sezione-tre article { border-left: 3px solid var(--app-primary); padding-left: 1rem; max-width: 38ch; }
 .sezione-tre article:nth-child(2) { border-color: var(--flag-zafferano); }
 .sezione-tre article:nth-child(3) { border-color: var(--flag-basilico); }
 .sezione-tre p { margin-top: 0.35rem; color: var(--ink-soft); }
@@ -379,7 +330,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
   border-radius: var(--raggio);
   transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
-.ev-card:hover { transform: translateY(-3px); border-color: var(--p-primary-color); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--p-primary-color) 60%, transparent); }
+.ev-card:hover { transform: translateY(-3px); border-color: var(--app-primary); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--app-primary) 60%, transparent); }
 .ev-cover { position: relative; height: 7.5rem; overflow: hidden; }
 .ev-emoji { position: absolute; right: -0.4rem; bottom: -1.2rem; font-size: 6rem; line-height: 1; transform: rotate(-9deg); filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.25)); }
 .ev-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
@@ -388,7 +339,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .app-dark .ev-pending { color: #fbbf24; }
 .ev-title { font-size: 1.2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ev-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); font-size: 0.92rem; }
-.ev-meta .pi { color: var(--p-primary-color); font-size: 0.85rem; }
+.ev-meta .pi { color: var(--app-primary); font-size: 0.85rem; }
 .ev-desc { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (min-width: 640px) {
@@ -419,7 +370,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .indietro { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; text-decoration: none; color: #fff; padding: 0.35rem 0.7rem 0.35rem 0.5rem; border-radius: 999px; background: rgb(0 0 0 / 0.22); }
 .indietro:hover { background: rgb(0 0 0 / 0.35); }
 .indietro-scuro { color: var(--ink-soft); background: transparent; padding-left: 0; }
-.indietro-scuro:hover { background: transparent; color: var(--p-primary-color); }
+.indietro-scuro:hover { background: transparent; color: var(--app-primary); }
 .dettaglio-emoji { position: absolute; right: 0.5rem; top: 0.5rem; font-size: clamp(6rem, 18vw, 10rem); line-height: 1; transform: rotate(-8deg); filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.3)); }
 
 .dettaglio-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: -1.75rem; position: relative; }
@@ -431,7 +382,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .dettaglio-dati dt { font-size: 0.85rem; color: var(--ink-soft); }
 .dettaglio-dati dd { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
 .dettaglio-descrizione { margin-top: 1.5rem; white-space: pre-line; max-width: 65ch; font-size: 1.05rem; line-height: 1.7; overflow-wrap: anywhere; }
-.link-descrizione { font-weight: 600; color: var(--p-primary-color); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.link-descrizione { font-weight: 600; color: var(--app-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .link-descrizione .pi { margin-left: 0.25rem; font-size: 0.75em; }
 .dettaglio-azioni .icona-dopo { margin-left: 0.4rem; font-size: 0.8em; }
 .dettaglio-nota { margin-top: 1.25rem; font-size: 0.9rem; color: var(--ink-soft); }
@@ -480,7 +431,7 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
 .agenda-mese h2 { margin-bottom: 0.9rem; }
 .agenda-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 .agenda-voce { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 0.7rem 1rem 0.7rem 0.7rem; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: border-color 0.15s; }
-.agenda-voce:hover { border-color: var(--p-primary-color); }
+.agenda-voce:hover { border-color: var(--app-primary); }
 .agenda-data { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3.6rem; height: 3.6rem; border-radius: 12px; color: #fff; line-height: 1; }
 .agenda-data strong { font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.03em; }
 .agenda-data span { font-size: 0.72rem; font-weight: 700; margin-top: 0.15rem; }
@@ -497,140 +448,74 @@ main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Voce attiva dei menu popup (es. tema) */
-.p-menu .voce-attiva .p-menu-item-label { font-weight: 700; color: var(--p-primary-color); }
+/* ---------- Icone ---------- */
+/* Icons follow the text size, like a font icon. Buttons set their own size */
+.nav-link .mat-icon, .btn .mat-icon { width: 1.35em; height: 1.35em; font-size: inherit; }
+
+/* ---------- Componenti Material ---------- */
+/* Round icon buttons of the topbar */
+.topbar-azioni .mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 2.5rem;
+  --mat-icon-button-icon-size: 1.4rem;
+  --mat-icon-button-icon-color: var(--app-text-muted);
+  padding: 0.55rem;
+}
+
+/* Popup menus: they live in the overlay, outside the component that opens them */
+.mat-mdc-menu-panel.app-menu {
+  --mat-menu-container-shape: var(--app-radius);
+  --mat-menu-container-color: var(--app-content-bg);
+  --mat-menu-container-elevation-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --mat-menu-item-label-text-font: var(--font-body);
+  --mat-menu-item-label-text-size: 1rem;
+  --mat-menu-item-label-text-weight: 400;
+  --mat-menu-item-label-text-tracking: 0;
+  --mat-menu-item-icon-size: 1.2rem;
+  --mat-menu-item-icon-color: var(--app-text-muted);
+  --mat-menu-item-spacing: 0.5rem;
+  --mat-menu-item-leading-spacing: 0.75rem;
+  --mat-menu-item-trailing-spacing: 0.75rem;
+  --mat-menu-item-with-icon-leading-spacing: 0.75rem;
+  --mat-menu-item-with-icon-trailing-spacing: 0.75rem;
+  border: 1px solid var(--app-content-border);
+}
+.app-menu .mat-mdc-menu-content { display: grid; gap: 2px; padding: 0.25rem; }
+.app-menu .mat-mdc-menu-item { min-height: 2.125rem; border-radius: 4px; }
+/* Voce attiva (es. tema) */
+.app-menu .voce-attiva .mat-mdc-menu-item-text { font-weight: 700; color: var(--app-primary); }
 /* Entries of the top menu that duplicate the desktop navigation ("Le mie", "Gestione") */
-@media (min-width: 900px) { .p-menu .solo-mobile { display: none; } }
+@media (min-width: 900px) { .app-menu .mat-mdc-menu-item.solo-mobile { display: none; } }
 
-
-/* Icone dei temi stagionali: SVG usati come maschera, così prendono il colore del testo come le icone PrimeIcons (che non hanno zucca né albero) */
-.icona-zucca,
-.icona-uovo,
-.icona-ombrellone,
-.icona-albero { font-size: 1rem; line-height: 1; }
-.icona-zucca::before,
-.icona-uovo::before,
-.icona-ombrellone::before,
-.icona-albero::before {
-  content: '';
-  display: inline-block;
-  width: 1.2em;
-  height: 1.2em;
-  vertical-align: -0.125em;
-  background-color: currentColor;
-  mask: center / contain no-repeat;
-  -webkit-mask: center / contain no-repeat;
+/* Dialogs */
+.mat-mdc-dialog-container.mat-mdc-dialog-container {
+  --mat-dialog-container-shape: 12px;
+  --mat-dialog-container-color: var(--app-content-bg);
+  --mat-dialog-container-elevation-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --mat-dialog-subhead-font: var(--font-body);
+  --mat-dialog-subhead-size: 1.25rem;
+  --mat-dialog-subhead-weight: 600;
+  --mat-dialog-subhead-tracking: 0;
+  --mat-dialog-subhead-color: var(--ink);
+  --mat-dialog-supporting-text-font: var(--font-body);
+  --mat-dialog-supporting-text-size: 1rem;
+  --mat-dialog-supporting-text-tracking: 0;
+  --mat-dialog-supporting-text-color: var(--ink);
 }
-.icona-zucca::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 7.5C10 6.3 7.8 6 6 6.7 3 7.8 1.5 10.8 1.5 14s2 5.8 4.8 6.6c2 .6 4 .2 5.7-.8 1.7 1 3.7 1.4 5.7.8 2.8-.8 4.8-3.6 4.8-6.6s-1.5-6.2-4.5-7.3c-1.8-.7-4-.4-6 .8zM6.8 11 9 14H4.6zM17.2 11l2.2 3H15zM8 16.5h8l-1 2.2h-1.5l-.8-1h-2.4l-.8 1H9zM11.2 7.6C11 5.4 11.8 3.8 13.8 3l.8 1.5c-1.2.5-1.7 1.4-1.6 3.1z'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 7.5C10 6.3 7.8 6 6 6.7 3 7.8 1.5 10.8 1.5 14s2 5.8 4.8 6.6c2 .6 4 .2 5.7-.8 1.7 1 3.7 1.4 5.7.8 2.8-.8 4.8-3.6 4.8-6.6s-1.5-6.2-4.5-7.3c-1.8-.7-4-.4-6 .8zM6.8 11 9 14H4.6zM17.2 11l2.2 3H15zM8 16.5h8l-1 2.2h-1.5l-.8-1h-2.4l-.8 1H9zM11.2 7.6C11 5.4 11.8 3.8 13.8 3l.8 1.5c-1.2.5-1.7 1.4-1.6 3.1z'/%3E%3C/svg%3E"); }
-.icona-albero::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 7.5 8.5h2.2L5.5 14.5h2.8L3.5 20.5h17l-4.8-6h2.8l-4.2-6h2.2zM10.5 20.5h3V23h-3z'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 7.5 8.5h2.2L5.5 14.5h2.8L3.5 20.5h17l-4.8-6h2.8l-4.2-6h2.2zM10.5 20.5h3V23h-3z'/%3E%3C/svg%3E"); }
-.icona-uovo::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2C8 2 4.5 8.5 4.5 14a7.5 7.5 0 0 0 15 0C19.5 8.5 16 2 12 2zM5.6 12.5l3.2 2 3.2-2 3.2 2 3.2-2v2.4l-3.2 2-3.2-2-3.2 2-3.2-2z'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2C8 2 4.5 8.5 4.5 14a7.5 7.5 0 0 0 15 0C19.5 8.5 16 2 12 2zM5.6 12.5l3.2 2 3.2-2 3.2 2 3.2-2v2.4l-3.2 2-3.2-2-3.2 2-3.2-2z'/%3E%3C/svg%3E"); }
-.icona-ombrellone::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3C6.5 3 2.5 7 2 12h20C21.5 7 17.5 3 12 3zM11.5 4.2h1v7.6h-1zM11.2 1.5h1.6V3h-1.6zM11 12h2v9h-2zM7 21h10v1.5H7z'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3C6.5 3 2.5 7 2 12h20C21.5 7 17.5 3 12 3zM11.5 4.2h1v7.6h-1zM11.2 1.5h1.6V3h-1.6zM11 12h2v9h-2zM7 21h10v1.5H7z'/%3E%3C/svg%3E"); }
+.mat-mdc-dialog-container .mdc-dialog__surface { border: 1px solid var(--app-content-border); }
 
-
-/* Tema Halloween: scuro viola con arancio zucca. `html.` serve a prevalere sulle variabili iniettate da PrimeNG */
-html.app-halloween {
-  --bg: #150d1f;
-  --card: #211530;
-  --ink: #f3e9d2;
-  --ink-soft: #b9a7c9;
-  --line: #33224a;
-  --line-strong: #4a3366;
-  --flag-vino: #ff7a1a;
-  --flag-zafferano: #ffb000;
-  --flag-basilico: #7ddc3c;
-  --flag-ceramica: #9b5de5;
-  --p-primary-color: #ff7a1a;
-  --p-primary-contrast-color: #1a0f00;
-  --p-primary-hover-color: #ff9340;
-  --p-primary-active-color: #ffab66;
-  --p-highlight-background: color-mix(in srgb, #ff7a1a 20%, transparent);
-  --p-highlight-color: #ffab66;
-  --p-content-background: #211530;
-  --p-form-field-background: #1a1026;
+/* Buttons inside dialogs: same shape and size as the rest of the app */
+.mat-mdc-dialog-actions .mdc-button {
+  --mat-button-filled-container-shape: var(--app-radius);
+  --mat-button-filled-container-height: 2.375rem;
+  --mat-button-filled-horizontal-padding: 0.75rem;
+  --mat-button-filled-label-text-font: var(--font-body);
+  --mat-button-filled-label-text-size: 1rem;
+  --mat-button-filled-label-text-weight: 500;
+  --mat-button-filled-label-text-tracking: 0;
+  min-width: 0;
 }
-
-/* Tema Natale chiaro: rosso, verde abete e oro su carta crema */
-html.app-natale {
-  --bg: #f6f0e4;
-  --card: #fffdf7;
-  --ink: #2b1a18;
-  --ink-soft: #6b5a52;
-  --line: #eadfcb;
-  --line-strong: #d8c6a6;
-  --flag-vino: #b3202a;
-  --flag-zafferano: #d4a017;
-  --flag-basilico: #1f6b43;
-  --p-primary-color: #b3202a;
-  --p-primary-contrast-color: #ffffff;
-  --p-primary-hover-color: #8f1822;
-  --p-primary-active-color: #6e1119;
-  --p-highlight-background: #fcebed;
-  --p-highlight-color: #8f1822;
-  --p-content-background: #fffdf7;
-  --p-form-field-background: #fffdf7;
+.mat-mdc-dialog-actions .app-btn-pericolo {
+  --mat-button-filled-container-color: var(--app-danger-button-bg);
+  --mat-button-filled-label-text-color: var(--app-danger-button-fg);
 }
-
-/* Tema Natale scuro: verde abete notte con primario oro */
-html.app-natale-scuro {
-  --bg: #0c1a14;
-  --card: #14271f;
-  --ink: #f6efe0;
-  --ink-soft: #a9bfb2;
-  --line: #213a2e;
-  --line-strong: #2f5242;
-  --flag-vino: #e0454f;
-  --flag-zafferano: #e8b84a;
-  --flag-basilico: #4cae7a;
-  --p-primary-color: #e8b84a;
-  --p-primary-contrast-color: #2a1a00;
-  --p-primary-hover-color: #f0c866;
-  --p-primary-active-color: #f6d88c;
-  --p-highlight-background: color-mix(in srgb, #e8b84a 18%, transparent);
-  --p-highlight-color: #f2cd7a;
-  --p-content-background: #14271f;
-  --p-form-field-background: #10211a;
-}
-
-/* Tema Pasqua: pastelli di primavera (lilla, giallo pulcino, verde prato) */
-html.app-pasqua {
-  --bg: #f5f7ee;
-  --card: #fffffa;
-  --ink: #2d3a2a;
-  --ink-soft: #5f6e5a;
-  --line: #e2e9d5;
-  --line-strong: #cbd8b4;
-  --flag-vino: #7048b8;
-  --flag-zafferano: #f4c430;
-  --flag-basilico: #5aa04a;
-  --flag-ceramica: #d9628b;
-  --p-primary-color: #7048b8;
-  --p-primary-contrast-color: #ffffff;
-  --p-primary-hover-color: #5a39a0;
-  --p-primary-active-color: #472d82;
-  --p-highlight-background: #efe8fa;
-  --p-highlight-color: #5a39a0;
-  --p-content-background: #fffffa;
-  --p-form-field-background: #fffffa;
-}
-
-/* Tema Ferragosto: mare e sole (turchese, corallo, giallo sole su fondo sabbia chiara) */
-html.app-ferragosto {
-  --bg: #eef7f8;
-  --card: #fffdf8;
-  --ink: #12333a;
-  --ink-soft: #4d6a70;
-  --line: #d6e9ed;
-  --line-strong: #b8d6dc;
-  --flag-vino: #e8590c;
-  --flag-zafferano: #f2b705;
-  --flag-basilico: #1b8a6b;
-  --flag-ceramica: #1c7ed6;
-  --p-primary-color: #0a7c8c;
-  --p-primary-contrast-color: #ffffff;
-  --p-primary-hover-color: #086273;
-  --p-primary-active-color: #064c59;
-  --p-highlight-background: #e0f3f6;
-  --p-highlight-color: #0a6270;
-  --p-content-background: #fffdf8;
-  --p-form-field-background: #fffdf8;
-}
+.mat-mdc-dialog-container .mat-mdc-dialog-actions { padding: 1rem 1.25rem 1.25rem; min-height: 0; border: 0; }

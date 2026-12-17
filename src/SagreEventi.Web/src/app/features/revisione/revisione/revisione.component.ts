@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { MessageModule } from 'primeng/message';
@@ -41,7 +41,7 @@ const ETICHETTA_STATO = { InAttesa: 'In attesa', Approvato: 'Approvato', Rifiuta
 export class RevisioneComponent implements OnInit {
   protected readonly store = inject(EventiStore);
   private readonly servizio = inject(RevisioneService);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly permessi = inject(PermessiService);
 
@@ -147,7 +147,7 @@ export class RevisioneComponent implements OnInit {
       }
       return modificati;
     } catch (err) {
-      this.messaggi.add({ severity: 'error', summary: 'Operazione non riuscita', detail: messaggioErrore(err, 'Riprova tra poco.'), life: 7000 });
+      this.messaggi.mostra({ severity: 'error', summary: 'Operazione non riuscita', detail: messaggioErrore(err, 'Riprova tra poco.'), life: 7000 });
       return null;
     } finally {
       this.occupato.set(false);
@@ -156,7 +156,7 @@ export class RevisioneComponent implements OnInit {
 
   private esito(n: number, radice: string): void {
     const summary = n === 0 ? 'Nessuna modifica' : `${n} ${n === 1 ? 'evento' : 'eventi'} ${radice}${n === 1 ? 'o' : 'i'}`;
-    this.messaggi.add({ severity: 'success', summary, life: 4000 });
+    this.messaggi.mostra({ severity: 'success', summary, life: 4000 });
   }
 }
 

@@ -2,12 +2,12 @@ import { ApplicationConfig, inject, isDevMode, provideAppInitializer, provideBro
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { AuthService } from './core/auth/auth.service';
 import { authInterceptor } from './core/auth-interceptor/auth.interceptor';
 import { ConfigService } from './core/config/config.service';
+import { IconeService } from './core/icone/icone.service';
 import { ThemeService } from './core/theme/theme.service';
 import { SagrePreset } from './theme';
 
@@ -30,6 +30,7 @@ export const appConfig: ApplicationConfig = {
       const config = inject(ConfigService);
       const auth = inject(AuthService);
       const theme = inject(ThemeService);
+      inject(IconeService).registra();
       await config.load();
       void auth.aggiornaUtente();
       // Non si attende: fino alla risposta valgono i periodi predefiniti
@@ -60,7 +61,5 @@ export const appConfig: ApplicationConfig = {
         emptyFilterMessage: 'Nessun risultato',
       },
     }),
-    MessageService,
-    ConfirmationService,
   ],
 };

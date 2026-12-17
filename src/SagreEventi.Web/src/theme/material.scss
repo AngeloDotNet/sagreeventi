@@ -1,0 +1,42 @@
+// Angular Material theme. Material only provides the structure: colors and fonts come from the app tokens (tokens.css),
+// so every theme class on <html> also applies to the Material components.
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (primary: mat.$rose-palette, theme-type: color-scheme),
+      typography: (plain-family: 'Hanken Grotesk', brand-family: 'Bricolage Grotesque'),
+      density: 0,
+    )
+  );
+}
+
+html:root {
+  color-scheme: light;
+
+  --mat-sys-primary: var(--app-primary);
+  --mat-sys-on-primary: var(--app-primary-contrast);
+  --mat-sys-primary-container: var(--app-highlight-bg);
+  --mat-sys-on-primary-container: var(--app-highlight-color);
+  --mat-sys-secondary-container: var(--app-highlight-bg);
+  --mat-sys-on-secondary-container: var(--app-highlight-color);
+  --mat-sys-background: var(--bg);
+  --mat-sys-on-background: var(--ink);
+  --mat-sys-surface: var(--app-content-bg);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-on-surface-variant: var(--ink-soft);
+  --mat-sys-surface-container-lowest: var(--app-field-bg);
+  --mat-sys-surface-container-low: var(--app-content-bg);
+  --mat-sys-surface-container: var(--app-content-bg);
+  --mat-sys-surface-container-high: var(--app-content-bg);
+  --mat-sys-surface-container-highest: var(--app-content-bg);
+  --mat-sys-outline: var(--app-field-border);
+  --mat-sys-outline-variant: var(--app-content-border);
+  --mat-sys-error: var(--app-danger);
+  --mat-sys-corner-extra-small: var(--app-radius);
+}
+
+html.app-dark {
+  color-scheme: dark;
+}

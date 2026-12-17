@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfermaService } from '../../../core/conferma/conferma.service';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
@@ -23,8 +24,8 @@ import { AuthService } from '../../../core/auth/auth.service';
 export class AmministrazioneComponent implements OnInit {
   private readonly servizio = inject(AdminUtentiService);
   private readonly auth = inject(AuthService);
-  private readonly conferme = inject(ConfirmationService);
-  private readonly messaggi = inject(MessageService);
+  private readonly conferme = inject(ConfermaService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly utenti = signal<UtenteAdmin[]>([]);
   protected readonly ruoliDisponibili = signal<string[]>([]);
@@ -92,7 +93,7 @@ export class AmministrazioneComponent implements OnInit {
         await this.servizio.crea(dati);
       }
       this.dialogoAperto.set(false);
-      this.messaggi.add({ severity: 'success', summary: esistente ? 'Utente aggiornato' : 'Utente creato', life: 4000 });
+      this.messaggi.mostra({ severity: 'success', summary: esistente ? 'Utente aggiornato' : 'Utente creato', life: 4000 });
       await this.carica();
     } catch (err) {
       this.erroreDialogo.set(messaggioErroreApi(err, 'Salvataggio non riuscito.'));
@@ -101,25 +102,22 @@ export class AmministrazioneComponent implements OnInit {
     }
   }
 
-  protected chiediEliminazione(u: UtenteAdmin): void {
-    this.conferme.confirm({
-      header: 'Eliminare l\'utente?',
-      message: `«${u.email}» non potrà più accedere. L'operazione non si può annullare.`,
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Elimina',
-      rejectLabel: 'Annulla',
-      acceptButtonStyleClass: 'p-button-danger',
-      accept: () => void this.elimina(u),
+  protected async chiediEliminazione(u: UtenteAdmin): Promise<void> {
+    const confermato = await this.conferme.chiedi({
+      titolo: "Eliminare l'utente?",
+      messaggio: `«${u.email}» non potrà più accedere. L'operazione non si può annullare.`,
+      conferma: 'Elimina',
     });
+    if (confermato) await this.elimina(u);
   }
 
   private async elimina(u: UtenteAdmin): Promise<void> {
     try {
       await this.servizio.elimina(u.id);
-      this.messaggi.add({ severity: 'success', summary: 'Utente eliminato', life: 4000 });
+      this.messaggi.mostra({ severity: 'success', summary: 'Utente eliminato', life: 4000 });
       await this.carica();
     } catch (err) {
-      this.messaggi.add({ severity: 'error', summary: 'Eliminazione non riuscita', detail: messaggioErroreApi(err, 'Riprova tra poco.'), life: 7000 });
+      this.messaggi.mostra({ severity: 'error', summary: 'Eliminazione non riuscita', detail: messaggioErroreApi(err, 'Riprova tra poco.'), life: 7000 });
     }
   }
 }

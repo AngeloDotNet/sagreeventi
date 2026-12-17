@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
 import { ButtonModule } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { MessageModule } from 'primeng/message';
@@ -53,7 +53,7 @@ type CampoPeriodo = 'giornoInizio' | 'meseInizio' | 'giornoFine' | 'meseFine' | 
 export class TemiAdminComponent implements OnInit {
   private readonly servizio = inject(TemiApiService);
   private readonly theme = inject(ThemeService);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly nomi = NOMI;
   protected readonly giorni = GIORNI;
@@ -96,7 +96,7 @@ export class TemiAdminComponent implements OnInit {
     this.erroriCampo.set({});
     try {
       this.periodi.set(ordina(await this.servizio.salvaPeriodi(this.periodi())));
-      this.messaggi.add({ severity: 'success', summary: 'Periodi dei temi salvati', life: 4000 });
+      this.messaggi.mostra({ severity: 'success', summary: 'Periodi dei temi salvati', life: 4000 });
       void this.theme.caricaPeriodi();
     } catch (err) {
       this.gestisciErrore(err);

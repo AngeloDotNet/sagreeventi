@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatIconTestingModule } from '@angular/material/icon/testing';
+import { MatMenuHarness } from '@angular/material/menu/testing';
 import { provideRouter } from '@angular/router';
-import { ConfirmationService, MessageService } from 'primeng/api';
 import { AppComponent } from './app.component';
 import { AggiornamentoAppService } from './core/aggiornamento-app/aggiornamento-app.service';
 import { AuthService } from './core/auth/auth.service';
@@ -26,13 +28,11 @@ describe('AppComponent navigation', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  /** Opens the topbar "⋮" menu and returns its entries (the popup lives in <body>). */
+  /** Opens the topbar "⋮" menu and returns its entries (the menu lives in the overlay, outside the component). */
   const apriMenu = async () => {
-    const el = fixture.nativeElement as HTMLElement;
-    el.querySelector<HTMLButtonElement>('.menu-azioni button')?.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    return Array.from(document.body.querySelectorAll<HTMLElement>('.p-menu li[role="menuitem"], .p-menu .p-menu-item'));
+    const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness.with({ selector: '.menu-azioni' }));
+    await menu.open();
+    return Array.from(document.body.querySelectorAll<HTMLElement>('.app-menu [role="menuitem"]'));
   };
 
   beforeEach(() => {
@@ -41,10 +41,9 @@ describe('AppComponent navigation', () => {
     inAttesa.set(null);
 
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
-        MessageService,
-        ConfirmationService,
         { provide: ThemeService, useValue: { tema: signal('light'), imposta: () => undefined, disponibile: () => true } },
         { provide: AuthService, useValue: { autenticato: signal(false), email: signal(null), logout: () => undefined } },
         { provide: AggiornamentoAppService, useValue: { disponibile: signal(false), aggiorna: () => undefined } },
@@ -54,10 +53,6 @@ describe('AppComponent navigation', () => {
       ],
     });
     TestBed.overrideComponent(AppComponent, { remove: { imports: [SyncStatusComponent] }, add: { imports: [SyncStatusStubComponent] } });
-  });
-
-  afterEach(() => {
-    document.body.querySelectorAll('.p-menu').forEach((m) => m.remove());
   });
 
   const vociMobile = (el: HTMLElement) =>
@@ -149,7 +144,7 @@ describe('AppComponent navigation', () => {
 
   describe('badge on the "⋮" button', () => {
     const badge = (el: HTMLElement) => el.querySelector('.menu-badge');
-    const nomeBottone = (el: HTMLElement) => el.querySelector('.menu-azioni button')?.getAttribute('aria-label');
+    const nomeBottone = (el: HTMLElement) => el.querySelector('.menu-azioni')?.getAttribute('aria-label');
 
     it('shows the number of reports to moderate, and announces it in the button name', () => {
       modificaConsentita.set(true);

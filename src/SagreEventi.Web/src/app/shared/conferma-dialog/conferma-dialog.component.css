@@ -1,0 +1,17 @@
+.conferma-testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-right: 0.75rem;
+}
+.conferma-testo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.conferma-icona {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+}

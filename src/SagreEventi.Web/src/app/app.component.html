@@ -15,13 +15,13 @@
     <nav class="nav-desktop" aria-label="Principale">
       @for (l of link(); track l.path) {
         <a [routerLink]="l.path" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: l.esatto }" class="nav-link">
-          <i [class]="'pi ' + l.icona" aria-hidden="true"></i>{{ l.etichetta }}
+          <mat-icon [svgIcon]="l.icona" aria-hidden="true" />{{ l.etichetta }}
         </a>
       }
     </nav>
 
     <div class="topbar-azioni">
-      <a routerLink="/eventi/nuovo" class="btn btn-primario cta-desktop"><i class="pi pi-plus" aria-hidden="true"></i>Segnala</a>
+      <a routerLink="/eventi/nuovo" class="btn btn-primario cta-desktop"><mat-icon svgIcon="add" aria-hidden="true" />Segnala</a>
       <app-sync-status />
       @if (aggiornamento.disponibile()) {
         <button
@@ -31,36 +31,47 @@
           title="Aggiornamento disponibile: clicca per aggiornare"
           (click)="aggiornamento.aggiorna()"
         >
-          <i class="pi pi-download" aria-hidden="true"></i>
+          <mat-icon svgIcon="download" aria-hidden="true" />
         </button>
       }
       <span class="topbar-sep" aria-hidden="true"></span>
-      <p-button
-        [icon]="temaCorrente().icona"
-        [rounded]="true"
-        [text]="true"
-        severity="secondary"
-        [ariaLabel]="'Cambia tema (attuale: ' + temaCorrente().etichetta + ')'"
-        aria-haspopup="menu"
-        (onClick)="menuTema.toggle($event)"
-      />
-      <p-menu #menuTema [model]="vociTema()" [popup]="true" appendTo="body" />
+      <button
+        type="button"
+        matIconButton
+        class="tema-azioni"
+        [attr.aria-label]="'Cambia tema (attuale: ' + temaCorrente().etichetta + ')'"
+        [matMenuTriggerFor]="menuTema"
+      >
+        <mat-icon [svgIcon]="temaCorrente().icona" aria-hidden="true" />
+      </button>
+      <mat-menu #menuTema="matMenu" class="app-menu">
+        @for (t of vociTema(); track t.tema) {
+          <button type="button" mat-menu-item [class.voce-attiva]="t.attivo" (click)="theme.imposta(t.tema)">
+            <mat-icon [svgIcon]="t.icona" aria-hidden="true" /><span>{{ t.etichetta }}</span>
+          </button>
+        }
+      </mat-menu>
       <span class="menu-con-badge">
-        <p-button
-          class="menu-azioni"
-          icon="pi pi-ellipsis-v"
-          [rounded]="true"
-          [text]="true"
-          severity="secondary"
-          [ariaLabel]="etichettaMenu()"
-          aria-haspopup="menu"
-          (onClick)="menu.toggle($event)"
-        />
+        <button type="button" matIconButton class="menu-azioni" [attr.aria-label]="etichettaMenu()" [matMenuTriggerFor]="menu">
+          <mat-icon svgIcon="more_vert" aria-hidden="true" />
+        </button>
         @if (daModerare() > 0) {
           <span class="menu-badge" aria-hidden="true">{{ daModerare() }}</span>
         }
       </span>
-      <p-menu #menu [model]="voci()" [popup]="true" appendTo="body" />
+      <mat-menu #menu="matMenu" class="app-menu">
+        @for (v of voci(); track v.etichetta) {
+          @if (v.path) {
+            <a mat-menu-item [routerLink]="v.path" [class.solo-mobile]="v.soloMobile">
+              <mat-icon [svgIcon]="v.icona" aria-hidden="true" /><span>{{ v.etichetta }}</span>
+            </a>
+          } @else {
+            <button type="button" mat-menu-item (click)="v.azione?.()">
+              <mat-icon [svgIcon]="v.icona" aria-hidden="true" /><span>{{ v.etichetta }}</span>
+            </button>
+          }
+        }
+      </mat-menu>
     </div>
   </div>
 </header>
@@ -72,10 +83,9 @@
 <nav class="nav-mobile" aria-label="Principale">
   @for (l of linkMobile; track l.path) {
     <a [routerLink]="l.path" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: l.esatto }" [class.nav-mobile-plus]="l.evidenzia" [attr.aria-label]="l.ariaLabel ?? null">
-      <i [class]="'pi ' + l.icona" aria-hidden="true"></i><span>{{ l.etichetta }}</span>
+      <mat-icon [svgIcon]="l.icona" aria-hidden="true" /><span>{{ l.etichetta }}</span>
     </a>
   }
 </nav>
 
-<p-toast position="bottom-right" />
-<p-confirmdialog />
+<app-notifiche />

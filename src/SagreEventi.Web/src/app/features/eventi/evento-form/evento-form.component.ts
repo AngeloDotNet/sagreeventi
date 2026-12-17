@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
 import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -94,7 +94,7 @@ export class EventoFormComponent implements OnInit {
   protected readonly store = inject(EventiStore);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
   private readonly permessi = inject(PermessiService);
 
   protected readonly nonTrovato = signal(false);
@@ -346,7 +346,7 @@ export class EventoFormComponent implements OnInit {
     }
 
     const inRevisione = this.daModerare();
-    this.messaggi.add({
+    this.messaggi.mostra({
       severity: 'success',
       summary: id ? 'Modifiche salvate' : inRevisione ? 'Segnalazione ricevuta' : 'Evento segnalato',
       detail: inRevisione

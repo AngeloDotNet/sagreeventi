@@ -1,7 +1,6 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { GeocodingService } from '../../../core/geocoding/geocoding.service';
 import { EventoLocale } from '../../../core/models/models';
@@ -43,7 +42,6 @@ describe('EventoFormComponent moderation notice', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => moderatore() } },
         {
           provide: EventiStore,
@@ -144,7 +142,6 @@ describe('EventoFormComponent posizione', () => {
       providers: [
         // Il salvataggio naviga alla pagina dell'evento: una rotta generica evita un rifiuto di navigazione non gestito
         provideRouter([{ path: '**', children: [] }]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => true } },
         { provide: EventiStore, useValue: store },
         { provide: GeocodingService, useValue: geocoding },
@@ -389,7 +386,6 @@ describe('EventoFormComponent passi', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '**', children: [] }]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => true } },
         { provide: EventiStore, useValue: store },
         { provide: GeocodingService, useValue: { cerca: vi.fn() } },
