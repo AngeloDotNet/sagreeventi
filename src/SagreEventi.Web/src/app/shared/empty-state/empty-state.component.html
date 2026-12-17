@@ -1,5 +1,41 @@
 <div class="empty">
-  <div class="empty-icon" aria-hidden="true">{{ icona() }}</div>
+  <svg class="illustrazione" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+    <ellipse class="ombra" cx="80" cy="110" rx="46" ry="5" />
+    @switch (illustrazione()) {
+      @case ('festone') {
+        <path class="filo" d="M10 24Q80 100 150 24" />
+        <path class="bandiera c-ambra" d="M15 37h18l-9 24z" />
+        <path class="bandiera c-vino" d="M43 55h18l-9 24z" />
+        <path class="bandiera c-basilico" d="M71 61h18l-9 24z" />
+        <path class="bandiera c-ambra" d="M99 55h18l-9 24z" />
+        <path class="bandiera c-vino" d="M127 37h18l-9 24z" />
+      }
+      @case ('agenda') {
+        <rect class="foglio" x="34" y="26" width="92" height="76" rx="10" />
+        <path class="testata" d="M34 36a10 10 0 0 1 10-10h72a10 10 0 0 1 10 10v10H34z" />
+        <path class="filo" d="M54 20v12M106 20v12" />
+        <path class="filo" d="M46 68H114" />
+        <path class="bandiera c-ambra" d="M50 69h14l-7 18z" />
+        <path class="bandiera c-vino" d="M73 69h14l-7 18z" />
+        <path class="bandiera c-basilico" d="M96 69h14l-7 18z" />
+      }
+      @case ('ricerca') {
+        <path class="segnaposto" d="M64 104C54 91 42 78 42 64a22 22 0 0 1 44 0c0 14-12 27-22 40z" />
+        <circle class="buco" cx="64" cy="64" r="8" />
+        <circle class="lente" cx="98" cy="58" r="24" />
+        <path class="manico" d="M115 76l16 18" />
+      }
+      @case ('non-trovato') {
+        <path class="segnaposto" d="M80 106C62 88 46 72 46 56a34 34 0 0 1 68 0c0 16-16 32-34 50z" />
+        <path class="simbolo" d="M69 48a11 11 0 1 1 15 10c-3 2-4 4-4 9" />
+        <circle class="punto" cx="80" cy="78" r="3.5" />
+      }
+      @case ('fatto') {
+        <path class="segnaposto verde" d="M80 106C62 88 46 72 46 56a34 34 0 0 1 68 0c0 16-16 32-34 50z" />
+        <path class="simbolo" d="M65 56l11 11 20-22" />
+      }
+    }
+  </svg>
   <h2>{{ titolo() }}</h2>
   <p>{{ testo() }}</p>
   <div class="empty-actions"><ng-content /></div>

@@ -50,7 +50,11 @@ describe('GeocodingService', () => {
     expect(req.request.params.get('limit')).toBe('1');
     req.flush(risultato());
 
-    await expect(attesa).resolves.toEqual({ latitudine: 41.123457, longitudine: 12.5, nome: 'Piazza Municipio 1, Soriano nel Cimino, Italia' });
+    await expect(attesa).resolves.toEqual({
+      latitudine: 41.123457,
+      longitudine: 12.5,
+      nome: 'Piazza Municipio 1, Soriano nel Cimino, Italia',
+    });
   });
 
   it('answers a repeated query, even written differently, from the cache', async () => {

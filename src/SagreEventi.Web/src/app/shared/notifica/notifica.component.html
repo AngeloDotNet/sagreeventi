@@ -1,0 +1,10 @@
+<mat-icon class="notifica-icona" [svgIcon]="icone[notifica().severity]" aria-hidden="true" />
+<div class="notifica-testo" role="alert">
+    <span class="notifica-titolo">{{ notifica().summary }}</span>
+    @if (notifica().detail; as dettaglio) {
+        <div class="notifica-dettaglio">{{ dettaglio }}</div>
+    }
+</div>
+<button type="button" class="notifica-chiudi" aria-label="Chiudi" (click)="chiudi()">
+    <mat-icon svgIcon="close" aria-hidden="true" />
+</button>

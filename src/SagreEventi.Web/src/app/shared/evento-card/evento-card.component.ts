@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TagModule } from 'primeng/tag';
+import { MatIconModule } from '@angular/material/icon';
 import { formatPeriodo, statoLabel, statoSeverity, visualEvento } from '../../core/evento-utils/evento-utils';
 import { EventoLocale } from '../../core/models/models';
+import { TagComponent } from '../tag/tag.component';
 
 @Component({
   selector: 'app-evento-card',
-  imports: [RouterLink, TagModule],
+  imports: [RouterLink, MatIconModule, TagComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './evento-card.component.html',
 })

@@ -1,5 +1,8 @@
-.azioni { display: flex; gap: 0.5rem; margin: 1rem 0; }
+.azioni { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
 .azioni-riga { text-align: right; white-space: nowrap; }
 .nessuno { opacity: 0.6; }
-.form { display: grid; gap: 1rem; }
-.campo { display: grid; gap: 0.35rem; }
+.tabella-utenti { min-width: 36rem; }
+.colonna-azioni { width: 8rem; }
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+app-tag + app-tag { margin-left: 0.25rem; }
+.mt { margin-top: 1rem; }

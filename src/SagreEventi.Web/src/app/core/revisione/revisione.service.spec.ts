@@ -28,7 +28,12 @@ describe('RevisioneService', () => {
   afterEach(() => http.verify());
 
   /** Starts a call, answers the single request it makes and returns the settled result. */
-  const rispondi = async <T>(chiamata: Promise<T>, url: string, corpo: object, opzioni?: { status: number; statusText: string }): Promise<T> => {
+  const rispondi = async <T>(
+    chiamata: Promise<T>,
+    url: string,
+    corpo: object,
+    opzioni?: { status: number; statusText: string },
+  ): Promise<T> => {
     http.expectOne((r) => r.url === url).flush(corpo, opzioni);
     return chiamata;
   };

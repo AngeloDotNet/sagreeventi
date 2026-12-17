@@ -56,7 +56,11 @@ describe('TemiApiService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: ConfigService, useValue: { apiBaseUrl: () => API } }],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ConfigService, useValue: { apiBaseUrl: () => API } },
+      ],
     });
     service = TestBed.inject(TemiApiService);
     http = TestBed.inject(HttpTestingController);

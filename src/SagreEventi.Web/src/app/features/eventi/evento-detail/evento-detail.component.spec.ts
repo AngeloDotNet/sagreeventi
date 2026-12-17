@@ -1,8 +1,8 @@
+import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import axe from 'axe-core';
-import { MessageService } from 'primeng/api';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { EventoLocale } from '../../../core/models/models';
 import { PermessiService } from '../../../core/permessi/permessi.service';
@@ -25,9 +25,9 @@ const eventoConPosizione = (parziale: Partial<EventoLocale> = {}): EventoLocale 
 describe('EventoDetailComponent posizione', () => {
   const crea = (evento: EventoLocale): ComponentFixture<EventoDetailComponent> => {
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
-        MessageService,
         { provide: EventiStore, useValue: { trova: () => evento, sincronizzando: signal(false), sincronizza: () => undefined } },
         { provide: PermessiService, useValue: { puoModificare: signal(false) } },
       ],
@@ -90,9 +90,9 @@ describe('EventoDetailComponent links', () => {
   const crea = (descrizione: string): HTMLElement => {
     const trovato = evento(descrizione);
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
-        MessageService,
         { provide: EventiStore, useValue: { trova: () => trovato, sincronizzando: signal(false), sincronizza: () => undefined } },
         { provide: PermessiService, useValue: { puoModificare: signal(false) } },
       ],

@@ -117,7 +117,10 @@ describe('messaggioErroreApi', () => {
   });
 
   it('joins the validation errors of a ValidationProblem', () => {
-    const err = http(400, { title: 'One or more validation errors occurred.', errors: { Email: ['Email non valida.'], Password: ['Troppo corta.', 'Serve una cifra.'] } });
+    const err = http(400, {
+      title: 'One or more validation errors occurred.',
+      errors: { Email: ['Email non valida.'], Password: ['Troppo corta.', 'Serve una cifra.'] },
+    });
 
     expect(messaggioErroreApi(err, predefinito)).toBe('Email non valida. Troppo corta. Serve una cifra.');
   });

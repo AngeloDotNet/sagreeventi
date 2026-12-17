@@ -1,0 +1,28 @@
+<div class="dialogo-testa">
+    <h2 mat-dialog-title>{{ dati.ritiro ? 'Ritira gli eventi' : 'Rifiuta le segnalazioni' }}</h2>
+    <button type="button" matIconButton class="app-icona" mat-dialog-close aria-label="Chiudi">
+        <mat-icon svgIcon="close" aria-hidden="true" />
+    </button>
+</div>
+<mat-dialog-content>
+    <p>{{ avviso() }}</p>
+    <label for="motivo">Nota (facoltativa, visibile solo allo staff)</label>
+    <mat-form-field>
+        <textarea
+            matInput
+            id="motivo"
+            rows="4"
+            [maxlength]="dati.maxMotivo"
+            [ngModel]="motivo()"
+            (ngModelChange)="motivo.set($event)"
+            placeholder="Es. contenuto non pertinente, evento duplicato… (puoi lasciarla vuota)"
+        ></textarea>
+    </mat-form-field>
+    <small>{{ motivo().length }} / {{ dati.maxMotivo }}</small>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button type="button" matButton class="app-btn app-btn-secondario" mat-dialog-close>Annulla</button>
+    <button type="button" matButton="filled" class="app-btn app-btn-pericolo" [disabled]="occupato()" (click)="conferma()">
+        <mat-icon svgIcon="close" aria-hidden="true" />{{ dati.ritiro ? 'Ritira' : 'Rifiuta' }}
+    </button>
+</mat-dialog-actions>

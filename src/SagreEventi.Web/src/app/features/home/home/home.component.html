@@ -24,12 +24,12 @@
   @if (store.sincronizzando() && store.eventi().length === 0) {
     <div class="griglia-eventi">
       @for (n of scheletri; track n) {
-        <p-skeleton height="21rem" borderRadius="18px" />
+        <app-scheletro />
       }
     </div>
   } @else if (inProgramma().length === 0) {
     <app-empty-state
-      icona="🎪"
+      illustrazione="festone"
       titolo="Nessun evento in programma"
       testo="Qui compaiono le sagre in corso e quelle dei prossimi giorni. Conosci una festa che manca? Segnalala: ci vogliono un minuto."
     />

@@ -1,0 +1,16 @@
+/* ---------- Agenda ---------- */
+.agenda-mese { margin-top: 2.25rem; }
+.agenda-mese h2 { margin-bottom: 0.9rem; }
+.agenda-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.agenda-voce { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 0.7rem 1rem 0.7rem 0.7rem; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: border-color 0.15s; }
+.agenda-voce:hover { border-color: var(--app-primary); }
+.agenda-data { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3.6rem; height: 3.6rem; border-radius: 12px; color: #fff; line-height: 1; }
+.agenda-data strong { font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.03em; }
+.agenda-data span { font-size: 0.72rem; font-weight: 700; margin-top: 0.15rem; }
+.agenda-testo { display: grid; gap: 0.15rem; min-width: 0; }
+.agenda-nome { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda-meta { color: var(--ink-soft); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agenda-stato { font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.agenda-stato.is-live { color: #15803d; }
+.app-dark .agenda-stato.is-live { color: #4ade80; }
+@media (max-width: 520px) { .agenda-stato { display: none; } .agenda-voce { grid-template-columns: auto 1fr; } }

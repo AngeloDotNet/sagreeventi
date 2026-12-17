@@ -1,21 +1,22 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { PasswordModule } from 'primeng/password';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { ConfermaService } from '../../../core/conferma/conferma.service';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTableModule } from '@angular/material/table';
+import { firstValueFrom } from 'rxjs';
 import { AdminUtentiService, UtenteAdmin, messaggioErroreApi } from '../../../core/admin-utenti/admin-utenti.service';
 import { AuthService } from '../../../core/auth/auth.service';
+import { MessaggioComponent } from '../../../shared/messaggio/messaggio.component';
+import { TagComponent } from '../../../shared/tag/tag.component';
+import { DatiDialogoUtente, DialogoUtenteComponent } from '../dialogo-utente/dialogo-utente.component';
 
 /** Gestione di utenti e ruoli (solo Admin). I ruoli sono fissi: qui si assegnano o revocano, non si creano. */
 @Component({
   selector: 'app-amministrazione',
-  imports: [FormsModule, ButtonModule, DialogModule, InputTextModule, MessageModule, MultiSelectModule, PasswordModule, TableModule, TagModule],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatTableModule, MessaggioComponent, TagComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './amministrazione.component.html',
   styleUrl: './amministrazione.component.css',
@@ -23,21 +24,17 @@ import { AuthService } from '../../../core/auth/auth.service';
 export class AmministrazioneComponent implements OnInit {
   private readonly servizio = inject(AdminUtentiService);
   private readonly auth = inject(AuthService);
-  private readonly conferme = inject(ConfirmationService);
-  private readonly messaggi = inject(MessageService);
+  private readonly conferme = inject(ConfermaService);
+  private readonly messaggi = inject(NotificheService);
+  private readonly dialog = inject(MatDialog);
+
+  protected readonly colonne = ['email', 'ruoli', 'azioni'];
+  protected readonly perId = (_: number, u: UtenteAdmin): string => u.id;
 
   protected readonly utenti = signal<UtenteAdmin[]>([]);
   protected readonly ruoliDisponibili = signal<string[]>([]);
   protected readonly caricamento = signal(false);
   protected readonly errore = signal<string | null>(null);
-
-  protected readonly dialogoAperto = signal(false);
-  protected readonly occupato = signal(false);
-  protected readonly erroreDialogo = signal<string | null>(null);
-  protected readonly inModifica = signal<UtenteAdmin | null>(null);
-  protected readonly email = signal('');
-  protected readonly password = signal('');
-  protected readonly ruoliScelti = signal<string[]>([]);
 
   ngOnInit(): void {
     void this.carica();
@@ -61,65 +58,43 @@ export class AmministrazioneComponent implements OnInit {
     }
   }
 
-  protected apriNuovo(): void {
-    this.apri(null, '', []);
+  protected apriNuovo(): Promise<void> {
+    return this.apri(null);
   }
 
-  protected apriModifica(u: UtenteAdmin): void {
-    this.apri(u, u.email, u.ruoli);
+  protected apriModifica(u: UtenteAdmin): Promise<void> {
+    return this.apri(u);
   }
 
-  private apri(utente: UtenteAdmin | null, email: string, ruoli: string[]): void {
-    this.inModifica.set(utente);
-    this.email.set(email);
-    this.password.set('');
-    this.ruoliScelti.set([...ruoli]);
-    this.erroreDialogo.set(null);
-    this.dialogoAperto.set(true);
-  }
-
-  protected async salva(): Promise<void> {
-    const dati = { email: this.email().trim(), password: this.password(), ruoli: this.ruoliScelti() };
-    const esistente = this.inModifica();
-    this.occupato.set(true);
-    this.erroreDialogo.set(null);
-    try {
-      if (esistente) {
-        await this.servizio.modifica(esistente.id, dati);
-        // Se ho modificato me stesso (email) riallineo la sessione
-        if (this.eIo(esistente)) await this.auth.aggiornaUtente();
-      } else {
-        await this.servizio.crea(dati);
-      }
-      this.dialogoAperto.set(false);
-      this.messaggi.add({ severity: 'success', summary: esistente ? 'Utente aggiornato' : 'Utente creato', life: 4000 });
-      await this.carica();
-    } catch (err) {
-      this.erroreDialogo.set(messaggioErroreApi(err, 'Salvataggio non riuscito.'));
-    } finally {
-      this.occupato.set(false);
-    }
-  }
-
-  protected chiediEliminazione(u: UtenteAdmin): void {
-    this.conferme.confirm({
-      header: 'Eliminare l\'utente?',
-      message: `«${u.email}» non potrà più accedere. L'operazione non si può annullare.`,
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Elimina',
-      rejectLabel: 'Annulla',
-      acceptButtonStyleClass: 'p-button-danger',
-      accept: () => void this.elimina(u),
+  private async apri(utente: UtenteAdmin | null): Promise<void> {
+    const dati: DatiDialogoUtente = { utente, sonoIo: utente !== null && this.eIo(utente), ruoli: this.ruoliDisponibili() };
+    const riferimento = this.dialog.open<DialogoUtenteComponent, DatiDialogoUtente, boolean>(DialogoUtenteComponent, {
+      data: dati,
+      width: '30rem',
+      maxWidth: '94vw',
+      panelClass: 'app-dialog',
     });
+    if ((await firstValueFrom(riferimento.afterClosed())) !== true) return;
+    this.messaggi.mostra({ severity: 'success', summary: utente ? 'Utente aggiornato' : 'Utente creato', life: 4000 });
+    await this.carica();
+  }
+
+  protected async chiediEliminazione(u: UtenteAdmin): Promise<void> {
+    const confermato = await this.conferme.chiedi({
+      titolo: "Eliminare l'utente?",
+      messaggio: `«${u.email}» non potrà più accedere. L'operazione non si può annullare.`,
+      conferma: 'Elimina',
+    });
+    if (confermato) await this.elimina(u);
   }
 
   private async elimina(u: UtenteAdmin): Promise<void> {
     try {
       await this.servizio.elimina(u.id);
-      this.messaggi.add({ severity: 'success', summary: 'Utente eliminato', life: 4000 });
+      this.messaggi.mostra({ severity: 'success', summary: 'Utente eliminato', life: 4000 });
       await this.carica();
     } catch (err) {
-      this.messaggi.add({ severity: 'error', summary: 'Eliminazione non riuscita', detail: messaggioErroreApi(err, 'Riprova tra poco.'), life: 7000 });
+      this.messaggi.mostra({ severity: 'error', summary: 'Eliminazione non riuscita', detail: messaggioErroreApi(err, 'Riprova tra poco.'), life: 7000 });
     }
   }
 }

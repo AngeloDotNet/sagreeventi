@@ -1,0 +1,12 @@
+<div class="dialogo-testa">
+  <h2 mat-dialog-title>{{ dati.titolo }}</h2>
+  <button type="button" matIconButton class="app-icona" mat-dialog-close aria-label="Chiudi"><mat-icon svgIcon="close" aria-hidden="true" /></button>
+</div>
+<mat-dialog-content class="conferma-testo">
+    <mat-icon class="conferma-icona" svgIcon="warning" aria-hidden="true" />
+    <span>{{ dati.messaggio }}</span>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button type="button" matButton="filled" class="app-btn" mat-dialog-close>Annulla</button>
+    <button type="button" matButton="filled" [mat-dialog-close]="true" class="app-btn app-btn-pericolo">{{ dati.conferma }}</button>
+</mat-dialog-actions>

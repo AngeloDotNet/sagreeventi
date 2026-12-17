@@ -1,0 +1,11 @@
+/* The host has no box: the two blocks become direct children of the calendar, so the buttons can go below the days */
+:host {
+    display: contents;
+}
+.azioni-calendario {
+    order: 1;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0.75rem 0.5rem;
+    border-top: 1px solid var(--app-content-border);
+}

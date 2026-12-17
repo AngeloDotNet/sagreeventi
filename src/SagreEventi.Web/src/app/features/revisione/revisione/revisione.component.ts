@@ -1,20 +1,22 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { MessageModule } from 'primeng/message';
-import { SelectButtonModule } from 'primeng/selectbutton';
-import { TableModule } from 'primeng/table';
-import { TextareaModule } from 'primeng/textarea';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTableModule } from '@angular/material/table';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { formatPeriodo } from '../../../core/evento-utils/evento-utils';
 import { Evento } from '../../../core/models/models';
 import { PermessiService } from '../../../core/permessi/permessi.service';
 import { RevisioneService, StatoDaRivedere } from '../../../core/revisione/revisione.service';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
+import { MessaggioComponent } from '../../../shared/messaggio/messaggio.component';
+import { DatiRifiuto, DialogoRifiutoComponent } from '../dialogo-rifiuto/dialogo-rifiuto.component';
 
 const MAX_MOTIVO = 500;
 /** Il server accetta al massimo 100 id per richiesta. */
@@ -33,7 +35,17 @@ const ETICHETTA_STATO = { InAttesa: 'In attesa', Approvato: 'Approvato', Rifiuta
 /** Revisione delle segnalazioni (Admin ed Editor): approvazione e rifiuto multipli, ritiro di eventi già approvati. */
 @Component({
   selector: 'app-revisione',
-  imports: [FormsModule, RouterLink, ButtonModule, DialogModule, MessageModule, SelectButtonModule, TableModule, TextareaModule, EmptyStateComponent],
+  imports: [
+    RouterLink,
+    MatButtonModule,
+    MatButtonToggleModule,
+    MatCheckboxModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    EmptyStateComponent,
+    MessaggioComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './revisione.component.html',
   styleUrl: './revisione.component.css',
@@ -41,9 +53,10 @@ const ETICHETTA_STATO = { InAttesa: 'In attesa', Approvato: 'Approvato', Rifiuta
 export class RevisioneComponent implements OnInit {
   protected readonly store = inject(EventiStore);
   private readonly servizio = inject(RevisioneService);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly permessi = inject(PermessiService);
+  private readonly dialog = inject(MatDialog);
 
   /** La scheda «Conclusi» è riservata all'Admin (il server risponde 403 agli altri). */
   protected readonly schede = computed(() => {
@@ -56,7 +69,6 @@ export class RevisioneComponent implements OnInit {
   });
   protected readonly maxId = MAX_ID;
   protected readonly maxConclusi = MAX_CONCLUSI;
-  protected readonly maxMotivo = MAX_MOTIVO;
 
   protected readonly stato = signal<Scheda>('InAttesa');
   protected readonly eventi = signal<Evento[]>([]);
@@ -64,8 +76,6 @@ export class RevisioneComponent implements OnInit {
   protected readonly caricamento = signal(false);
   protected readonly occupato = signal(false);
   protected readonly errore = signal<string | null>(null);
-  protected readonly dialogoAperto = signal(false);
-  protected readonly motivo = signal('');
 
   protected readonly selezioneValida = computed(() => this.selezionati().length > 0 && this.selezionati().length <= MAX_ID);
 
@@ -79,6 +89,35 @@ export class RevisioneComponent implements OnInit {
   );
 
   protected periodo = formatPeriodo;
+
+  /** Columns of the table: the checkboxes, the state and the note depend on the tab. */
+  protected readonly colonne = computed(() => {
+    const stato = this.stato();
+    return [
+      ...(stato === 'Concluso' ? [] : ['scelta']),
+      'evento',
+      'citta',
+      'date',
+      ...(stato === 'Concluso' ? ['stato'] : []),
+      ...(stato === 'Rifiutato' || stato === 'Concluso' ? ['nota'] : []),
+    ];
+  });
+
+  protected readonly tuttiSelezionati = computed(() => this.eventi().length > 0 && this.selezionati().length === this.eventi().length);
+
+  protected readonly perId = (_: number, e: Evento): string => e.id;
+
+  protected selezionato(e: Evento): boolean {
+    return this.selezionati().some((s) => s.id === e.id);
+  }
+
+  protected seleziona(e: Evento, scelto: boolean): void {
+    this.selezionati.update((lista) => (scelto ? [...lista, e] : lista.filter((s) => s.id !== e.id)));
+  }
+
+  protected selezionaTutti(scelti: boolean): void {
+    this.selezionati.set(scelti ? [...this.eventi()] : []);
+  }
 
   protected etichettaStato(e: Evento): string {
     return e.stato ? ETICHETTA_STATO[e.stato] : '—';
@@ -117,17 +156,19 @@ export class RevisioneComponent implements OnInit {
   }
 
   protected apriRifiuto(): void {
-    this.motivo.set('');
-    this.dialogoAperto.set(true);
+    const dati: DatiRifiuto = {
+      ritiro: this.stato() === 'Approvato',
+      quanti: this.selezionati().length,
+      maxMotivo: MAX_MOTIVO,
+      conferma: (motivo) => this.rifiuta(motivo),
+    };
+    this.dialog.open(DialogoRifiutoComponent, { data: dati, width: '32rem', maxWidth: '94vw', panelClass: 'app-dialog' });
   }
 
-  protected async rifiuta(): Promise<void> {
-    const motivo = this.motivo().trim();
+  private async rifiuta(motivo: string): Promise<boolean> {
     const n = await this.esegui((ids) => this.servizio.rifiuta(ids, motivo));
-    if (n !== null) {
-      this.dialogoAperto.set(false);
-      this.esito(n, 'rifiutat');
-    }
+    if (n !== null) this.esito(n, 'rifiutat');
+    return n !== null;
   }
 
   /** Invia l'azione sugli eventi selezionati, poi ricarica la lista. Restituisce quanti ne sono cambiati, o null se fallita. */
@@ -147,7 +188,7 @@ export class RevisioneComponent implements OnInit {
       }
       return modificati;
     } catch (err) {
-      this.messaggi.add({ severity: 'error', summary: 'Operazione non riuscita', detail: messaggioErrore(err, 'Riprova tra poco.'), life: 7000 });
+      this.messaggi.mostra({ severity: 'error', summary: 'Operazione non riuscita', detail: messaggioErrore(err, 'Riprova tra poco.'), life: 7000 });
       return null;
     } finally {
       this.occupato.set(false);
@@ -156,7 +197,7 @@ export class RevisioneComponent implements OnInit {
 
   private esito(n: number, radice: string): void {
     const summary = n === 0 ? 'Nessuna modifica' : `${n} ${n === 1 ? 'evento' : 'eventi'} ${radice}${n === 1 ? 'o' : 'i'}`;
-    this.messaggi.add({ severity: 'success', summary, life: 4000 });
+    this.messaggi.mostra({ severity: 'success', summary, life: 4000 });
   }
 }
 

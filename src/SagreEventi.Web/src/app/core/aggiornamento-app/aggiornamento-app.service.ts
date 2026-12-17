@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../notifiche/notifiche.service';
 import { filter, fromEvent, interval, merge } from 'rxjs';
 
 /** How often a long-lived page asks the server for a new version. */
@@ -14,7 +14,7 @@ const CONTROLLO_MINIMO_MS = 5 * 60 * 1000;
 @Injectable({ providedIn: 'root' })
 export class AggiornamentoAppService {
   private readonly swUpdate = inject(SwUpdate);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
   private readonly doc = inject(DOCUMENT);
   private readonly _disponibile = signal(false);
   private ultimoControllo = 0;
@@ -57,7 +57,7 @@ export class AggiornamentoAppService {
 
   private annuncia(): void {
     this._disponibile.set(true);
-    this.messaggi.add({
+    this.messaggi.mostra({
       severity: 'info',
       summary: 'Nuova versione disponibile',
       detail: "Usa l'icona in alto per aggiornare.",

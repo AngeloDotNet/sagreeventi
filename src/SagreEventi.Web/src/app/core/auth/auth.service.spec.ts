@@ -280,7 +280,13 @@ describe('AuthService', () => {
 
   describe('session restore', () => {
     it('restores a valid saved session', () => {
-      const salvata = { accessToken: 'a', refreshToken: 'r', scadenza: INIZIO.getTime() + 60_000, email: 'x@example.com', ruoli: ['Editor'] };
+      const salvata = {
+        accessToken: 'a',
+        refreshToken: 'r',
+        scadenza: INIZIO.getTime() + 60_000,
+        email: 'x@example.com',
+        ruoli: ['Editor'],
+      };
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(salvata));
 
       const service = crea();

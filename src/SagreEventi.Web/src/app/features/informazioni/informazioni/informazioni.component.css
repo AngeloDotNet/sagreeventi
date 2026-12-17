@@ -1,24 +1,88 @@
+.intestazione {
+  margin-bottom: 2rem;
+}
+
+.intestazione .pagina-intro {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
 .blocchi {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 }
 
 .blocco {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.85rem;
+  gap: 0.6rem;
   padding: 1.5rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--raggio);
 }
 
+.blocco-icona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.4rem;
+  border-radius: 12px;
+  color: var(--app-primary);
+  background: color-mix(in srgb, var(--app-primary) 12%, transparent);
+}
+
+.blocco-icona .mat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .blocco h2 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .blocco p {
   color: var(--ink-soft);
+}
+
+/* Il pulsante resta in fondo alla scheda, così le tre schede si allineano */
+.blocco .btn {
+  margin-top: auto;
+}
+
+.dettagli {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+}
+
+.dettaglio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.dettaglio dt {
+  color: var(--ink-soft);
+}
+
+.dettaglio dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.versione {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: var(--app-primary);
+  background: color-mix(in srgb, var(--app-primary) 12%, transparent);
 }

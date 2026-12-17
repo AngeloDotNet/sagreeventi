@@ -1,14 +1,14 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationError, Router } from '@angular/router';
-import { MessageService } from 'primeng/api';
+import { NotificheService } from '../notifiche/notifiche.service';
 import { filter } from 'rxjs';
 import { EventiStore } from '../eventi-store/eventi-store.service';
 
 /** Tells the user, with a red toast that stays until closed, when a page cannot be loaded (typically because the device is offline). */
 @Injectable({ providedIn: 'root' })
 export class ErroreNavigazioneService {
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
   private readonly store = inject(EventiStore);
 
   constructor() {
@@ -22,7 +22,7 @@ export class ErroreNavigazioneService {
 
   private segnala(): void {
     const offline = !this.store.online();
-    this.messaggi.add({
+    this.messaggi.mostra({
       severity: 'error',
       summary: offline ? 'Sei offline' : 'Pagina non caricata',
       detail: offline
