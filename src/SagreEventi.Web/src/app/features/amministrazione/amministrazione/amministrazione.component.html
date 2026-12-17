@@ -6,61 +6,58 @@
   </p>
 
   @if (errore()) {
-    <p-message severity="error" styleClass="mt">{{ errore() }}</p-message>
+    <app-messaggio class="mt" [riquadro]="true">{{ errore() }}</app-messaggio>
   }
 
   <div class="azioni">
-    <p-button label="Nuovo utente" icon="pi pi-user-plus" (onClick)="apriNuovo()" />
-    <p-button icon="pi pi-refresh" severity="secondary" [text]="true" ariaLabel="Ricarica" [disabled]="caricamento()" (onClick)="carica()" />
+    <button type="button" matButton="filled" class="app-btn" (click)="apriNuovo()"><mat-icon svgIcon="person_add" aria-hidden="true" />Nuovo utente</button>
+    <button type="button" matIconButton class="app-icona" aria-label="Ricarica" [disabled]="caricamento()" (click)="carica()">
+      <mat-icon svgIcon="refresh" aria-hidden="true" />
+    </button>
   </div>
 
-  <p-table [value]="utenti()" dataKey="id" [loading]="caricamento()" [scrollable]="true" [tableStyle]="{ 'min-width': '36rem' }">
-    <ng-template #header>
-      <tr>
-        <th>Email</th>
-        <th>Ruoli</th>
-        <th style="width: 8rem"></th>
-      </tr>
-    </ng-template>
-    <ng-template #body let-u>
-      <tr>
-        <td>{{ u.email }} @if (eIo(u)) { <p-tag value="Tu" severity="info" [rounded]="true" /> }</td>
-        <td>
+  <div class="app-tabella-area">
+    <table mat-table [dataSource]="utenti()" [trackBy]="perId" class="tabella-utenti">
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let u">
+          {{ u.email }} @if (eIo(u)) { <app-tag testo="Tu" gravita="info" /> }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ruoli">
+        <th mat-header-cell *matHeaderCellDef>Ruoli</th>
+        <td mat-cell *matCellDef="let u">
           @for (r of u.ruoli; track r) {
-            <p-tag [value]="r" [severity]="r === 'Admin' ? 'danger' : 'secondary'" [rounded]="true" />
+            <app-tag [testo]="r" [gravita]="r === 'Admin' ? 'danger' : 'secondary'" />
           } @empty {
             <span class="nessuno">Nessun ruolo</span>
           }
         </td>
-        <td class="azioni-riga">
-          <p-button icon="pi pi-pencil" [text]="true" severity="secondary" [ariaLabel]="'Modifica ' + u.email" (onClick)="apriModifica(u)" />
-          <p-button icon="pi pi-trash" [text]="true" severity="danger" [ariaLabel]="'Elimina ' + u.email" [disabled]="eIo(u)" (onClick)="chiediEliminazione(u)" />
+      </ng-container>
+      <ng-container matColumnDef="azioni">
+        <th mat-header-cell *matHeaderCellDef class="colonna-azioni"><span class="solo-lettori">Azioni</span></th>
+        <td mat-cell *matCellDef="let u" class="azioni-riga">
+          <button type="button" matIconButton class="app-icona" [attr.aria-label]="'Modifica ' + u.email" (click)="apriModifica(u)">
+            <mat-icon svgIcon="edit" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            matIconButton
+            class="app-icona app-btn-pericolo"
+            [attr.aria-label]="'Elimina ' + u.email"
+            [disabled]="eIo(u)"
+            (click)="chiediEliminazione(u)"
+          >
+            <mat-icon svgIcon="delete" aria-hidden="true" />
+          </button>
         </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</div>
+      </ng-container>
 
-<p-dialog [header]="inModifica() ? 'Modifica utente' : 'Nuovo utente'" [modal]="true" [(visible)]="dialogoAperto" [style]="{ width: 'min(30rem, 94vw)' }" [draggable]="false">
-  <div class="form">
-    <div class="campo">
-      <label for="u-email">Email</label>
-      <input pInputText id="u-email" type="email" autocomplete="off" maxlength="256" [ngModel]="email()" (ngModelChange)="email.set($event)" />
-    </div>
-    <div class="campo">
-      <label for="u-password">{{ inModifica() ? 'Nuova password (lascia vuoto per non cambiarla)' : 'Password' }}</label>
-      <p-password inputId="u-password" [feedback]="false" [toggleMask]="true" autocomplete="new-password" [ngModel]="password()" (ngModelChange)="password.set($event ?? '')" />
-    </div>
-    <div class="campo">
-      <label for="u-ruoli">Ruoli</label>
-      <p-multiselect inputId="u-ruoli" [options]="ruoliDisponibili()" [ngModel]="ruoliScelti()" (ngModelChange)="ruoliScelti.set($event ?? [])" placeholder="Nessun ruolo" [showToggleAll]="false" appendTo="body" />
-    </div>
-    @if (erroreDialogo()) {
-      <p-message severity="error" variant="simple" size="small">{{ erroreDialogo() }}</p-message>
+      <tr mat-header-row *matHeaderRowDef="colonne"></tr>
+      <tr mat-row *matRowDef="let u; columns: colonne"></tr>
+    </table>
+    @if (caricamento()) {
+      <div class="app-tabella-attesa"><mat-progress-spinner mode="indeterminate" diameter="32" aria-label="Caricamento" /></div>
     }
   </div>
-  <ng-template #footer>
-    <p-button label="Annulla" severity="secondary" [text]="true" (onClick)="dialogoAperto.set(false)" />
-    <p-button label="Salva" icon="pi pi-check" [loading]="occupato()" [disabled]="!email().trim() || (!inModifica() && !password())" (onClick)="salva()" />
-  </ng-template>
-</p-dialog>
+</div>

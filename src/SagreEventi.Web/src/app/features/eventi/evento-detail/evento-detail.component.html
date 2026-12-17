@@ -2,7 +2,7 @@
   <article>
     <div class="dettaglio-cover" [style.background]="visual().gradient">
       <div class="container">
-        <a routerLink="/eventi" class="indietro"><i class="pi pi-arrow-left" aria-hidden="true"></i>Tutti gli eventi</a>
+        <a routerLink="/eventi" class="indietro"><mat-icon svgIcon="arrow_back" aria-hidden="true" />Tutti gli eventi</a>
         <span class="dettaglio-emoji" aria-hidden="true">{{ visual().emoji }}</span>
       </div>
     </div>
@@ -10,12 +10,12 @@
     <div class="container dettaglio-corpo">
       <div class="dettaglio-principale">
         <div class="ev-top">
-          <p-tag [value]="label()" [severity]="severity()" [rounded]="true" />
+          <app-tag [testo]="label()" [gravita]="severity()" />
           @if (e.stato === 'InAttesa' || e.stato === 'Rifiutato') {
-            <span class="ev-pending"><i class="pi pi-clock" aria-hidden="true"></i> In attesa di approvazione: per ora la vedi solo tu</span>
+            <span class="ev-pending"><mat-icon svgIcon="schedule" aria-hidden="true" /> In attesa di approvazione: per ora la vedi solo tu</span>
           }
           @if (e.dirty) {
-            <span class="ev-pending"><i class="pi pi-cloud-upload" aria-hidden="true"></i> In attesa di invio al server</span>
+            <span class="ev-pending"><mat-icon svgIcon="cloud_upload" aria-hidden="true" /> In attesa di invio al server</span>
           }
         </div>
         <h1>{{ e.nomeEvento }}</h1>
@@ -41,7 +41,7 @@
           </div>
         </dl>
 
-        <p class="dettaglio-descrizione">@for (s of descrizione(); track $index) {@if (s.tipo === 'link') {<a class="link-descrizione" [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.title]="s.url">{{ s.host }}<i class="pi pi-external-link" aria-hidden="true"></i></a>} @else {{{ s.testo }}}}</p>
+        <p class="dettaglio-descrizione">@for (s of descrizione(); track $index) {@if (s.tipo === 'link') {<a class="link-descrizione" [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.title]="s.url">{{ s.host }}<mat-icon svgIcon="open_in_new" aria-hidden="true" /></a>} @else {{{ s.testo }}}}</p>
         <p class="dettaglio-nota">Dal {{ inizioLungo() }} al {{ fineLunga() }}.</p>
 
         @if (posizione(); as p) {
@@ -50,18 +50,20 @@
       </div>
 
       <aside class="dettaglio-azioni" aria-label="Azioni">
-        <p-button label="Aggiungi al calendario" icon="pi pi-calendar-plus" (onClick)="aggiungiAlCalendario()" />
+        <button type="button" matButton="filled" class="app-btn" (click)="aggiungiAlCalendario()">
+          <mat-icon svgIcon="calendar_add_on" aria-hidden="true" />Aggiungi al calendario
+        </button>
         <a class="btn btn-contorno btn-pieno" [href]="urlMappa()" target="_blank" rel="noopener">
-          <i class="pi pi-map-marker" aria-hidden="true"></i>Apri la mappa
+          <mat-icon svgIcon="location_on" aria-hidden="true" />Apri la mappa
         </a>
         @if (linkPrincipale(); as l) {
-          <a class="btn btn-contorno btn-pieno" [href]="l.url" target="_blank" rel="noopener noreferrer" [attr.title]="l.url">Apri il programma<i class="pi pi-external-link icona-dopo" aria-hidden="true"></i></a>
+          <a class="btn btn-contorno btn-pieno" [href]="l.url" target="_blank" rel="noopener noreferrer" [attr.title]="l.url">Apri il programma<mat-icon svgIcon="open_in_new" aria-hidden="true" class="icona-dopo" /></a>
         }
-        <p-button label="Condividi" icon="pi pi-share-alt" severity="secondary" [outlined]="true" (onClick)="condividi()" />
+        <button type="button" matButton="outlined" class="app-btn app-btn-secondario" (click)="condividi()"><mat-icon svgIcon="share" aria-hidden="true" />Condividi</button>
         @if (permessi.puoModificare()) {
           <hr />
           <a [routerLink]="['/eventi', e.id, 'modifica']" class="btn btn-contorno btn-pieno">
-            <i class="pi pi-pencil" aria-hidden="true"></i>Modifica
+            <mat-icon svgIcon="edit" aria-hidden="true" />Modifica
           </a>
         }
       </aside>
@@ -70,7 +72,7 @@
 } @else {
   <div class="container pagina">
     <app-empty-state
-      icona="🧭"
+      illustrazione="non-trovato"
       titolo="Evento non trovato"
       testo="Potrebbe essere già concluso oppure non è ancora stato scaricato su questo dispositivo. Prova a sincronizzare."
     >

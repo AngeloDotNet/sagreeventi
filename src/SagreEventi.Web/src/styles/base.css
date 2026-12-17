@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Sagre & Eventi: stile globale (base)
+   Identità: il festone di bandierine delle sagre (vino, zafferano, basilico, ceramica)
+   su una base neutra fredda. Colori e temi sono in theme/tokens.css.
+   Gli altri stili globali sono in questa cartella, uno per area.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: inherit; }
+dl, dd { margin: 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 0.25rem 0; width: 100%; }
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--app-primary) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--card);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: top 0.15s;
+}
+.skip:focus { top: 0.75rem; }
+
+.container {
+  width: 100%;
+  max-width: var(--larghezza);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 720px) { .container { padding-inline: 1.5rem; } }
+
+/* Chi non vuole animazioni non le ha */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

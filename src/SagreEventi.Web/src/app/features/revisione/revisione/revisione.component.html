@@ -9,29 +9,31 @@
     }
   </p>
 
-  <p-selectbutton
-    [options]="schede()"
-    [ngModel]="stato()"
-    (ngModelChange)="cambiaScheda($event)"
-    optionLabel="etichetta"
-    optionValue="valore"
-    [allowEmpty]="false"
-    ariaLabelledBy="Stato degli eventi"
-  />
+  <mat-button-toggle-group
+    class="app-schede"
+    aria-label="Stato degli eventi"
+    [value]="stato()"
+    [hideSingleSelectionIndicator]="true"
+    (change)="cambiaScheda($event.value)"
+  >
+    @for (s of schede(); track s.valore) {
+      <mat-button-toggle [value]="s.valore">{{ s.etichetta }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
 
   @if (!store.online()) {
-    <p-message severity="warn" styleClass="mt">Sei offline: la revisione richiede la connessione al server.</p-message>
+    <app-messaggio class="mt" gravita="warn" [riquadro]="true">Sei offline: la revisione richiede la connessione al server.</app-messaggio>
   } @else if (errore()) {
-    <p-message severity="error" styleClass="mt">{{ errore() }}</p-message>
+    <app-messaggio class="mt" [riquadro]="true">{{ errore() }}</app-messaggio>
   }
 
   @if (eventi().length === 0 && !caricamento()) {
     <app-empty-state
-      [icona]="stato() === 'InAttesa' ? '✅' : '🗂️'"
+      [illustrazione]="stato() === 'InAttesa' ? 'fatto' : 'festone'"
       [titolo]="titoloVuoto()"
       testo="La lista si aggiorna a ogni apertura della pagina."
     >
-      <p-button label="Ricarica" icon="pi pi-refresh" severity="secondary" (onClick)="carica()" />
+      <button type="button" matButton="filled" class="app-btn app-btn-secondario" (click)="carica()"><mat-icon svgIcon="refresh" aria-hidden="true" />Ricarica</button>
     </app-empty-state>
   } @else {
     <div class="azioni-bulk">
@@ -40,86 +42,77 @@
       } @else {
         <span class="conteggio">{{ selezionati().length }} selezionati su {{ eventi().length }}</span>
         @if (stato() !== 'Approvato') {
-          <p-button label="Approva" icon="pi pi-check" [disabled]="!selezioneValida() || occupato()" (onClick)="approva()" />
+          <button type="button" matButton="filled" class="app-btn" [disabled]="!selezioneValida() || occupato()" (click)="approva()">
+            <mat-icon svgIcon="check" aria-hidden="true" />Approva
+          </button>
         }
         @if (stato() !== 'Rifiutato') {
-          <p-button [label]="stato() === 'Approvato' ? 'Ritira…' : 'Rifiuta…'" icon="pi pi-times" severity="danger" [outlined]="true" [disabled]="!selezioneValida() || occupato()" (onClick)="apriRifiuto()" />
+          <button
+            type="button"
+            matButton="outlined"
+            class="app-btn app-btn-pericolo"
+            [disabled]="!selezioneValida() || occupato()"
+            (click)="apriRifiuto()"
+          >
+            <mat-icon svgIcon="close" aria-hidden="true" />{{ stato() === 'Approvato' ? 'Ritira…' : 'Rifiuta…' }}
+          </button>
         }
       }
-      <p-button icon="pi pi-refresh" severity="secondary" [text]="true" ariaLabel="Ricarica" [disabled]="caricamento()" (onClick)="carica()" />
+      <button type="button" matIconButton class="app-icona" aria-label="Ricarica" [disabled]="caricamento()" (click)="carica()">
+        <mat-icon svgIcon="refresh" aria-hidden="true" />
+      </button>
     </div>
     @if (selezionati().length > maxId) {
-      <p-message severity="warn" styleClass="mt">Si possono elaborare al massimo {{ maxId }} eventi per volta.</p-message>
+      <app-messaggio class="mt" gravita="warn" [riquadro]="true">Si possono elaborare al massimo {{ maxId }} eventi per volta.</app-messaggio>
     }
 
-    <p-table
-      [value]="eventi()"
-      [selection]="selezionati()"
-      (selectionChange)="selezionati.set($event)"
-      dataKey="id"
-      [loading]="caricamento()"
-      [scrollable]="true"
-      [tableStyle]="{ 'min-width': '40rem' }"
-    >
-      <ng-template #header>
-        <tr>
-          @if (stato() !== 'Concluso') {
-            <th style="width: 3rem"><p-tableHeaderCheckbox ariaLabel="Seleziona tutti" /></th>
-          }
-          <th>Evento</th>
-          <th>Città</th>
-          <th>Date</th>
-          @if (stato() === 'Concluso') {
-            <th>Stato</th>
-          }
-          @if (stato() === 'Rifiutato' || stato() === 'Concluso') {
-            <th>Nota</th>
-          }
-        </tr>
-      </ng-template>
-      <ng-template #body let-e>
-        <tr>
-          @if (stato() !== 'Concluso') {
-            <td><p-tableCheckbox [value]="e" [ariaLabel]="'Seleziona ' + e.nomeEvento" /></td>
-          }
-          <td>
+    <div class="app-tabella-area">
+      <table mat-table [dataSource]="eventi()" [trackBy]="perId" class="tabella-revisione">
+        <ng-container matColumnDef="scelta">
+          <th mat-header-cell *matHeaderCellDef class="colonna-scelta">
+            <mat-checkbox
+              aria-label="Seleziona tutti"
+              [checked]="tuttiSelezionati()"
+              [indeterminate]="selezionati().length > 0 && !tuttiSelezionati()"
+              (change)="selezionaTutti($event.checked)"
+            />
+          </th>
+          <td mat-cell *matCellDef="let e">
+            <mat-checkbox [aria-label]="'Seleziona ' + e.nomeEvento" [checked]="selezionato(e)" (change)="seleziona(e, $event.checked)" />
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="evento">
+          <th mat-header-cell *matHeaderCellDef>Evento</th>
+          <td mat-cell *matCellDef="let e">
             <strong>{{ e.nomeEvento }}</strong>
             <div class="descrizione">{{ e.descrizioneEvento }}</div>
           </td>
-          <td>{{ e.cittaEvento }}</td>
-          <td>{{ periodo(e) }}</td>
-          @if (stato() === 'Concluso') {
-            <td>{{ etichettaStato(e) }}</td>
-          }
-          @if (stato() === 'Rifiutato' || stato() === 'Concluso') {
-            <td>{{ e.motivoRifiuto || '—' }}</td>
-          }
-        </tr>
-      </ng-template>
-    </p-table>
+        </ng-container>
+        <ng-container matColumnDef="citta">
+          <th mat-header-cell *matHeaderCellDef>Città</th>
+          <td mat-cell *matCellDef="let e">{{ e.cittaEvento }}</td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let e">{{ periodo(e) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="stato">
+          <th mat-header-cell *matHeaderCellDef>Stato</th>
+          <td mat-cell *matCellDef="let e">{{ etichettaStato(e) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nota">
+          <th mat-header-cell *matHeaderCellDef>Nota</th>
+          <td mat-cell *matCellDef="let e">{{ e.motivoRifiuto || '—' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colonne()"></tr>
+        <tr mat-row *matRowDef="let e; columns: colonne()"></tr>
+      </table>
+      @if (caricamento()) {
+        <div class="app-tabella-attesa"><mat-progress-spinner mode="indeterminate" diameter="32" aria-label="Caricamento" /></div>
+      }
+    </div>
   }
 
   <a routerLink="/eventi" class="btn btn-testo torna">Torna agli eventi</a>
 </div>
-
-<p-dialog [header]="stato() === 'Approvato' ? 'Ritira gli eventi' : 'Rifiuta le segnalazioni'" [modal]="true" [(visible)]="dialogoAperto" [style]="{ width: 'min(32rem, 94vw)' }" [draggable]="false">
-  <p>
-    {{ selezionati().length === 1 ? 'Stai ' + (stato() === 'Approvato' ? 'ritirando' : 'rifiutando') + ' 1 evento.' : 'Stai ' + (stato() === 'Approvato' ? 'ritirando ' : 'rifiutando ') + selezionati().length + ' eventi.' }}
-    {{ stato() === 'Approvato' ? 'Spariranno dagli elenchi di tutti alla prossima sincronizzazione. ' : '' }}Chi li ha segnalati non riceverà nessuna comunicazione.
-  </p>
-  <label for="motivo">Nota (facoltativa, visibile solo allo staff)</label>
-  <textarea
-    pTextarea
-    id="motivo"
-    rows="4"
-    [maxlength]="maxMotivo"
-    [ngModel]="motivo()"
-    (ngModelChange)="motivo.set($event)"
-    placeholder="Es. contenuto non pertinente, evento duplicato… (puoi lasciarla vuota)"
-  ></textarea>
-  <small>{{ motivo().length }} / {{ maxMotivo }}</small>
-  <ng-template #footer>
-    <p-button label="Annulla" severity="secondary" [text]="true" (onClick)="dialogoAperto.set(false)" />
-    <p-button [label]="stato() === 'Approvato' ? 'Ritira' : 'Rifiuta'" icon="pi pi-times" severity="danger" [disabled]="occupato()" (onClick)="rifiuta()" />
-  </ng-template>
-</p-dialog>

@@ -32,7 +32,11 @@ describe('ThemeService', () => {
     localStorage.clear();
     ripulisci();
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: ConfigService, useValue: { apiBaseUrl: () => API } }],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ConfigService, useValue: { apiBaseUrl: () => API } },
+      ],
     });
     http = TestBed.inject(HttpTestingController);
   });

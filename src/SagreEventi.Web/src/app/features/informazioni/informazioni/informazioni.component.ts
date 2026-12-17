@@ -1,9 +1,11 @@
+import { MatIconModule } from '@angular/material/icon';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BUILD_INFO } from '../../../core/build-info-generated/build-info.generated';
 
 /** Static page with what the app is, how it works, the MIT license, the link to the source code and the app version. */
 @Component({
   selector: 'app-informazioni',
+  imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './informazioni.component.html',
   styleUrl: './informazioni.component.css',

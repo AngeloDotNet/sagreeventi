@@ -9,10 +9,10 @@ export type Tema = 'light' | 'dark' | 'pasqua' | 'ferragosto' | 'halloween' | 'n
 
 const TEMI: readonly Tema[] = ['light', 'dark', 'pasqua', 'ferragosto', 'halloween', 'natale', 'natale-scuro'];
 
-/** Themes built on the PrimeNG dark surfaces. */
+/** Themes built on the dark surfaces. */
 const TEMI_SCURI: ReadonlySet<Tema> = new Set<Tema>(['dark', 'halloween', 'natale-scuro']);
 
-/** Document class of each themed palette (light and dark use only the PrimeNG dark class). */
+/** Document class of each themed palette (light and dark use only the dark class). */
 const CLASSI_TEMA: Readonly<Partial<Record<Tema, string>>> = {
   pasqua: 'app-pasqua',
   ferragosto: 'app-ferragosto',

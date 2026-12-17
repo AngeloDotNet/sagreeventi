@@ -1,0 +1,7 @@
+<nav class="nav-mobile" aria-label="Principale">
+  @for (l of linkMobile; track l.path) {
+    <a [routerLink]="l.path" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: l.esatto }" [class.nav-mobile-plus]="l.evidenzia" [attr.aria-label]="l.ariaLabel ?? null">
+      <mat-icon [svgIcon]="l.icona" aria-hidden="true" /><span>{{ l.etichetta }}</span>
+    </a>
+  }
+</nav>

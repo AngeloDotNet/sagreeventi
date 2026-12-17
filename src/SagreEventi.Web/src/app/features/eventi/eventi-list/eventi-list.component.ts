@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
-import { SkeletonModule } from 'primeng/skeleton';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { normalizzaTesto, parseLocalDate, statoEvento } from '../../../core/evento-utils/evento-utils';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
 import { EventoCardComponent } from '../../../shared/evento-card/evento-card.component';
+import { ScheletroComponent } from '../../../shared/scheletro/scheletro.component';
 
 type Periodo = 'tutti' | 'in-corso' | 'in-arrivo';
 type Ordine = 'data' | 'nome' | 'citta';
@@ -19,12 +20,13 @@ type Vista = 'grid' | 'list';
   selector: 'app-eventi-list',
   imports: [
     FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    SelectModule,
-    SkeletonModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatSelectModule,
+    ScheletroComponent,
     EmptyStateComponent,
     EventoCardComponent,
   ],
@@ -40,6 +42,16 @@ export class EventiListComponent {
   protected readonly periodo = signal<Periodo>('tutti');
   protected readonly ordine = signal<Ordine>('data');
   protected readonly vista = signal<Vista>('grid');
+
+  /** Text of the city field: follows the chosen city, but can differ while the user is typing. */
+  protected readonly testoCitta = linkedSignal(() => this.citta() ?? '');
+
+  /** Cities offered under the field: all of them, or those containing what is being typed. */
+  protected readonly cittaProposte = computed(() => {
+    const scritto = this.testoCitta();
+    const q = scritto === (this.citta() ?? '') ? '' : normalizzaTesto(scritto.trim());
+    return this.store.citta().filter((c) => normalizzaTesto(c).includes(q));
+  });
 
   protected readonly opzioniPeriodo: { label: string; value: Periodo }[] = [
     { label: 'Tutti', value: 'tutti' },
@@ -83,6 +95,17 @@ export class EventiListComponent {
         );
     }
   });
+
+  /** Typing only narrows the suggestions; emptying the field removes the filter. */
+  protected scriviCitta(testo: string): void {
+    this.testoCitta.set(testo);
+    if (testo === '') this.citta.set(null);
+  }
+
+  /** Closing the suggestions without choosing puts back the city in use. */
+  protected chiudiCitta(): void {
+    this.testoCitta.set(this.citta() ?? '');
+  }
 
   protected azzera(): void {
     this.query.set('');

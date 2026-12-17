@@ -1,0 +1,53 @@
+/* ---------- Componenti Material ---------- */
+/* Round icon buttons of the topbar */
+.topbar-azioni .mat-mdc-icon-button {
+  --mat-icon-button-state-layer-size: 2.5rem;
+  --mat-icon-button-icon-size: 1.4rem;
+  --mat-icon-button-icon-color: var(--app-text-muted);
+  padding: 0.55rem;
+}
+
+/* Popup menus: they live in the overlay, outside the component that opens them */
+.mat-mdc-menu-panel.app-menu {
+  --mat-menu-container-shape: var(--app-radius);
+  --mat-menu-container-color: var(--app-content-bg);
+  --mat-menu-container-elevation-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --mat-menu-item-label-text-font: var(--font-body);
+  --mat-menu-item-label-text-size: 1rem;
+  --mat-menu-item-label-text-weight: 400;
+  --mat-menu-item-label-text-tracking: 0;
+  --mat-menu-item-icon-size: 1.2rem;
+  --mat-menu-item-icon-color: var(--app-text-muted);
+  --mat-menu-item-spacing: 0.5rem;
+  --mat-menu-item-leading-spacing: 0.75rem;
+  --mat-menu-item-trailing-spacing: 0.75rem;
+  --mat-menu-item-with-icon-leading-spacing: 0.75rem;
+  --mat-menu-item-with-icon-trailing-spacing: 0.75rem;
+  border: 1px solid var(--app-content-border);
+}
+.app-menu .mat-mdc-menu-content { display: grid; gap: 2px; padding: 0.25rem; }
+.app-menu .mat-mdc-menu-item { min-height: 2.125rem; border-radius: 4px; }
+/* Voce attiva (es. tema) */
+.app-menu .voce-attiva .mat-mdc-menu-item-text { font-weight: 700; color: var(--app-primary); }
+/* Entries of the top menu that duplicate the desktop navigation ("Le mie", "Gestione") */
+@media (min-width: 900px) { .app-menu .mat-mdc-menu-item.solo-mobile { display: none; } }
+
+/* Dialogs */
+.mat-mdc-dialog-container.mat-mdc-dialog-container {
+  --mat-dialog-container-shape: 12px;
+  --mat-dialog-container-color: var(--app-content-bg);
+  --mat-dialog-container-elevation-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --mat-dialog-subhead-font: var(--font-body);
+  --mat-dialog-subhead-size: 1.25rem;
+  --mat-dialog-subhead-weight: 600;
+  --mat-dialog-subhead-tracking: 0;
+  --mat-dialog-subhead-color: var(--ink);
+  --mat-dialog-supporting-text-font: var(--font-body);
+  --mat-dialog-supporting-text-size: 1rem;
+  --mat-dialog-supporting-text-tracking: 0;
+  --mat-dialog-supporting-text-color: var(--ink);
+}
+.mat-mdc-dialog-container .mdc-dialog__surface { border: 1px solid var(--app-content-border); }
+
+.dialogo-testa { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-right: 0.75rem; }
+.mat-mdc-dialog-container .mat-mdc-dialog-actions { padding: 1rem 1.25rem 1.25rem; min-height: 0; border: 0; }

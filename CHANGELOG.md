@@ -2,6 +2,215 @@
 
 Registro delle modifiche al codice: un titolo per giorno, con una sottosezione per intervento (cosa, dove e perché). Più recente in alto.
 
+## 2026-12-17
+
+### Rilascio 2.0.0
+
+L'interfaccia passa ad Angular Material e il client ad Angular 22 e TypeScript 6; cambiano anche il logo e le icone. L'API e il database non cambiano: nessuna rottura di API e nessuna migrazione.
+
+**Aggiunto:**
+- Logo ridisegnato (segnaposto con calice e forchetta sotto un festone di bandierine), con icone dell'app, icona monocromatica per Android 13+ e 18 schermate di avvio per iPhone e iPad.
+- Anteprima dei link condivisi (immagine e titolo su WhatsApp, Telegram e simili).
+- Illustrazioni al posto delle emoji negli stati vuoti, che seguono il tema chiaro, scuro e i temi stagionali.
+- Pagina Informazioni più curata.
+
+**Modificato:**
+- Interfaccia rifatta con Angular Material (MIT) al posto di PrimeNG, che dalla versione 22 richiede una licenza: barra superiore, navigazione mobile, form a passi, revisione, utenti e temi.
+- Angular, CDK e Material 22, TypeScript 6; Node richiesto `^22.22.3`, `^24.15` o `>=26`.
+- Font e icone serviti dall'app, senza richieste a Google Fonts.
+- Limite del bundle iniziale abbassato (avviso a 800 kB, errore a 1 MB) e compressione gzip dei file statici in `nginx.conf`.
+
+**Sicurezza:**
+- Pacchetti .NET 10 aggiornati alla 10.0.16 (GHSA-47j5-f64q-w7xc, denial of service in ASP.NET Core).
+- `npm audit` a 0 vulnerabilità.
+
+**Note:** per vedere le nuove icone e le schermate di avvio l'app installata va rimossa e riaggiunta. Prove a mano nel browser e gzip di nginx non ancora verificati (vedi `CHECKLIST.md`).
+
+**Verifica:** frontend 535 test passati, lint pulito, build di produzione senza avvisi (iniziale 721,85 kB); backend 429 test passati, build senza avvisi. Versione in `package.json` e `package-lock.json`.
+
+## 2026-12-16
+
+### Anteprima dei link condivisi (Open Graph)
+
+**Perché:** condividendo l'app su WhatsApp, Telegram o simili non compariva nessuna immagine né titolo (punto 6 dell'elenco di idee sul logo, richiesto dall'utente).
+**Cosa:** immagine 1200x630 con logo, nome e slogan (`public/og-image.png`, 334 kB) e meta `og:*` e `twitter:card=summary_large_image` in `src/index.html`, con indirizzo assoluto `https://sagre-eventi.aepserver.it/og-image.png` (indicato dall'utente il 2026-12-16): i servizi di anteprima non eseguono JavaScript, quindi non possono leggere `config.json`. Niente `og:url` né `canonical`: con una SPA un valore fisso farebbe puntare alla home anche i link a un singolo evento.
+**Dove:** `public/og-image.png`, `src/index.html`.
+**Verifica:** lint pulito, build di produzione senza avvisi (iniziale 721,85 kB), immagine e meta presenti nella build; immagine guardata in anteprima. **Non verificato** dal vivo: serve l'app pubblicata (strumenti come il debugger di Facebook o la condivisione in chat); WhatsApp e Telegram tengono l'anteprima in cache.
+**Note:** l'anteprima è la stessa per ogni pagina. Per mostrare nome e data del singolo evento servirebbe una pagina generata dal server (non fatto). L'indirizzo è scritto in `index.html`: cambiando dominio va aggiornato.
+
+### Logo: splash iOS, icona monocromatica, favicon, logo orizzontale e illustrazioni
+
+**Perché:** completare il lavoro sul logo (richiesta dell'utente, punti 1-5 dell'elenco di idee): su iPhone la PWA partiva con una schermata bianca, Android 13+ non aveva un'icona da tingere, la favicon a 16 px era poco leggibile, il nome non stava accanto al simbolo e gli stati vuoti usavano emoji, che cambiano aspetto da un sistema all'altro.
+**Cosa:**
+- **Splash iOS:** 18 immagini `apple-touch-startup-image` (iPhone da 8 a 16 Pro Max, iPad da 9,7" a 12,9", solo verticale come da manifest), bordeaux con logo e nome in Bricolage Grotesque, come il loader; `<link>` con media query in `index.html`.
+- **Icona monocromatica** (`purpose: monochrome` nel manifest): segnaposto pieno con calice e forchetta ritagliati, tetto e bandierine staccati.
+- **Favicon:** solo segnaposto con calice e forchetta, senza tetto (più nitida in 16-32 px).
+- **Banner e logo orizzontale:** nel banner il simbolo è a sinistra e il nome accanto; nuovo `.github/assets/logo-orizzontale.svg` riusabile. Il font Bricolage Grotesque è incorporato negli SVG (base64, circa 100 kB ciascuno) perché il README non può caricarlo da fuori; licenza OFL-1.1, già approvata per i font dell'app.
+- **Stati vuoti:** `EmptyStateComponent` non mostra più emoji ma cinque illustrazioni SVG nello stile del logo (`festone`, `agenda`, `ricerca`, `non-trovato`, `fatto`) con i colori del tema, quindi seguono tema scuro e temi stagionali. Input `icona` sostituito da `illustrazione`. Le emoji delle card degli eventi (`evento-utils`) non sono toccate.
+**Dove:** `public/icons/splash/*.png`, `public/icons/icon-monochrome-512.png`, `public/favicon.svg`, `public/manifest.webmanifest`, `src/index.html`, `.github/assets/{banner,logo-orizzontale}.svg`, `shared/empty-state/*` (nuovo css e spec) e i punti d'uso in agenda, eventi-list, evento-detail, evento-form, home, not-found, revisione, mie-segnalazioni; `styles/eventi.css` (tolta la regola `.empty-icon`).
+**Verifica:** lint pulito, 535 test passati con `TZ=UTC` e con `TZ=America/Los_Angeles` (7 nuovi per gli stati vuoti), build di produzione senza avvisi (iniziale 721,85 kB). Anteprime guardate per splash 1170x2532, icona monocromatica, favicon, banner, logo orizzontale e le cinque illustrazioni in tema chiaro e scuro. Non provato su dispositivi: le schermate iOS compaiono solo dopo aver aggiunto l'app alla Home (e iOS le mette in cache: serve rimuovere e riaggiungere l'app).
+**Note:** i file PNG sono generati con Chrome headless da script nello scratchpad, non nel repository. Le misure iOS sono quelle note a dicembre 2026: un modello nuovo di iPhone senza immagine corrispondente mostra la schermata bianca.
+
+### Logo ridisegnato come insegna (favicon, icone PWA, splash, barra superiore, banner)
+
+**Perché:** il logo (tre bandierine) stava tutto nella metà alta dell'icona ed era poco professionale, anche nello splash della PWA (Android lo costruisce dall'icona 512 e dal `background_color`). Su indicazione dell'utente (immagine di riferimento) il logo racconta meglio l'app: segnaposto della mappa con calice e forchetta, festone di bandierine sul tetto, luci, fuochi d'artificio e nastro, su sfondo bordeaux sfumato.
+**Cosa:** ridisegnato in vettoriale (SVG), non incorporando il raster di riferimento. Due livelli di dettaglio: completo (icona 512/192, maskable, apple-touch, loader di avvio, banner) e semplificato, senza fuochi, luci, anello e nastro (favicon e barra superiore, dove il completo diventerebbe rumore). Verde delle bandierine `#4ca774` (come nel banner). La maskable è a pieno campo con il simbolo nella zona sicura (92%), l'apple-touch a pieno campo. Nella barra il segnaposto usa il colore del tema. Loader: logo più grande (`clamp(150px, 44vw, 240px)`), bandierine che oscillano come prima. Le icone PNG sono rese dagli SVG con Chrome headless (script nello scratchpad, non nel repository).
+**Dove:** `public/favicon.svg`, `public/icons/{icon-192,icon-512,icon-maskable-512,apple-touch-icon}.png`, `src/index.html` (loader), `src/loader.css`, `shared/barra-superiore/barra-superiore.component.html`, `src/styles/barra-superiore.css`, `.github/assets/banner.svg`.
+**Verifica:** lint pulito, 528 test passati, build di produzione senza avvisi (iniziale 721,89 kB). Guardati in anteprima: icona 512, favicon, barra superiore (tema scuro) e loader. Non provati su un telefono: le icone della PWA si aggiornano solo dopo aver rimosso e reinstallato l'app.
+**Note:** una volta, nella suite completa, 3 test di `geocoding.service.spec.ts` sono falliti; rieseguiti sono passati (instabilità sui tempi, da tenere d'occhio).
+
+### Pagina Informazioni più curata
+
+**Perché:** pagina troppo spoglia.
+**Cosa:** intestazione con testo a tutta larghezza; schede con icona in un riquadro colorato, pulsante in fondo alla scheda, scheda Versione come elenco etichetta/valore con la versione in un'etichetta arrotondata. Testi e `data-testid` invariati.
+**Dove:** `features/informazioni/informazioni/informazioni.component.{html,css}`.
+**Verifica:** lint pulito, 2 test della pagina passati.
+
+### Pacchetti .NET 10 aggiornati a 10.0.16 (vulnerabilità NU1902)
+
+**Perché:** `dotnet run` sul progetto Server falliva con `NU1902`: `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.13 ha una vulnerabilità nota di gravità moderata (GHSA-47j5-f64q-w7xc, CVE-2026-136581, denial of service in ASP.NET Core, corretta nella 10.0.16) e `TreatWarningsAsErrors` trasforma l'avviso in errore.
+**Cosa:** da 10.0.13 a 10.0.16 (solo patch, stessa famiglia .NET 10, tutti MIT, già nel progetto): `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.Mvc.Testing`, `Microsoft.AspNetCore.OpenApi`, `Microsoft.EntityFrameworkCore.Sqlite`, `.SqlServer`, `.Tools` e `System.Security.Cryptography.Pkcs`. Nessuna modifica di codice.
+**Dove:** `Directory.Packages.props`, `src/SagreEventi.Web.Server/packages.lock.json`, `tests/SagreEventi.Web.Server.Tests/packages.lock.json`.
+**Verifica:** `dotnet list package --vulnerable --include-transitive`: nessun pacchetto vulnerabile; `dotnet build` senza avvisi né errori; 429 test del backend superati.
+**Note:** non toccati `MailKit`, `FusionCache`, `xunit` e gli altri (vedi `PLAN-aggiornamento-nuget.md`, che puntava alla 10.0.14). Nessun commit: commit 15 di `piano-commit.md`.
+
+### Cancellato `PLAN-angular-material.md`
+
+**Perché:** piano concluso (passi 0-10 fatti); `CLAUDE.md` chiede di cancellare il piano a lavoro concluso, anche con i commit ancora da fare.
+**Cosa:** cancellato `docs/piani/PLAN-angular-material.md`; i punti ancora validi (prove a mano, colori fissi, gzip di nginx non provato, confronti di build, spec dei passi) sono in `CHECKLIST.md`; i commit da fare in `piano-commit.md`; le decisioni in `CLAUDE.md`. Le voci precedenti di questo file continuano a citare il piano: erano vere quando sono state scritte.
+**Dove:** `docs/piani/`, `CHECKLIST.md`, `CLAUDE.md`, `piano-commit.md`.
+
+### Piano dei commit riordinato (nessun commit eseguito)
+
+**Perché:** su richiesta dell'utente niente commit per ora; `piano-commit.md` tiene traccia di cosa resta da fare.
+**Cosa:** `piano-commit.md` riscritto: 14 commit in ordine di esecuzione (Angular 22 e audit npm al 9, i tre refactoring del passo 9 dal 10 al 12, performance al 13, documentazione per ultima al 14), tabella delle fotografie dell'albero (`refs/snapshots/*`, con la nuova `final`), elenco di ciò che resta fuori dai commit.
+**Dove:** `piano-commit.md`; numeri dei commit corretti in questo file.
+**Note:** nessun codice toccato.
+
+### Audit npm: corrette le 9 vulnerabilità e approvata la licenza di lightningcss
+
+**Perché:** `npm audit` segnalava 9 vulnerabilità (1 critica, 1 alta); il controllo licenze trovava `lightningcss` (MPL-2.0), nuova dipendenza di build di Angular 22.
+**Cosa:** `npm audit fix --ignore-scripts`: `cross-spawn` 7.0.6 → 7.1.2, `ws` 8.22.0 → 8.23.3, `minimatch` 10.2.6 → 11.0.13, `brace-expansion` 5.1.5, `typescript-eslint` 8.72.1 → 8.76.0 e i pacchetti `@typescript-eslint/*` collegati; aggiunto `@isaacs/nonrecursive-glob-match`. `lightningcss` e `lightningcss-win32-x64-msvc` (MPL-2.0, solo build, non modificati) approvati dall'utente: annotati in `CLAUDE.md` e nel comando di controllo licenze.
+**Dove:** `package-lock.json`, `CLAUDE.md`.
+**Verifica:** `npm audit`: 0 vulnerabilità; 528 test, lint e build senza avvisi (iniziale 720,6 kB); controllo licenze npm superato con le eccezioni di `CLAUDE.md`.
+**Note:** `package.json` non è stato toccato dall'audit. Nessun commit: il lockfile va nel commit 9 di `piano-commit.md`.
+
+### Fine della migrazione ad Angular Material: banner, README, regole e wiki
+
+**Perché:** passo 10 di `docs/piani/PLAN-angular-material.md`: la documentazione ancora parlava di PrimeNG e di Angular 21.
+**Cosa:** banner con «Angular 22 · Angular Material»; README (descrizione, nota sulla versione, temi, Node `^22.22.3 || ^24.15 || >=26`, risorse); `CLAUDE.md` (Angular 22 e Material, PrimeNG da non reintrodurre; comando e eccezioni del controllo licenze npm: via `primeng` e `spdx-exceptions`, dentro `axe-core`); wiki `architettura.md` e `intro.md`.
+**Dove:** `.github/assets/banner.svg`, `README.md`, `CLAUDE.md`, wiki `docs/sagreeventi/`.
+**Verifica:** controllo licenze npm eseguito: l'unica licenza fuori lista, oltre alle eccezioni, è `lightningcss` (MPL-2.0).
+**Note:** `lightningcss` è una dipendenza di build di Angular 22 (`@angular/build` → `vite`); serve l'approvazione dell'utente (`core.md` §3). `npm audit`: 9 vulnerabilità (`cross-spawn` critica, `ws` alta, `minimatch` e la catena `typescript-eslint` moderate), tutte con correzione disponibile. Nessun commit.
+
+### Stili globali divisi per area
+
+**Perché:** passo 9 di `docs/piani/PLAN-angular-material.md` (leggibilità): `styles.css` aveva 503 righe su più aree.
+**Cosa:** `src/styles.css` cancellato e sostituito da 11 file in `src/styles/` (`base`, `bottoni`, `barra-superiore`, `navigazione-mobile`, `home`, `pagina`, `eventi`, `form`, `agenda`, `icone`, `componenti-material`), caricati da `angular.json` nello stesso ordine di prima, salvo lo spostamento di blocchi di elementi diversi. Il blocco minificato su una riga di `.aggiornamento` è stato riscritto su più righe.
+**Dove:** `src/styles/`, `angular.json`.
+**Verifica:** CSS di produzione con le stesse 405 regole prima e dopo (build `--output-hashing none` a confronto); 528 test e lint verdi, build senza avvisi.
+**Note:** nessun commit (commit 12 di `piano-commit.md`). Non guardato in browser. Restano i colori fissi (`#b45309`, `#fff`, ...) da portare a token: lavoro a parte.
+
+### Guscio dell'app diviso in barra superiore e navigazione mobile
+
+**Perché:** passo 9 di `docs/piani/PLAN-angular-material.md` (leggibilità): `app.component` faceva da guscio, barra con menu e temi, e navigazione in basso.
+**Cosa:** due componenti nuovi, `BarraSuperioreComponent` (marchio, navigazione larga, sincronizzazione, tema, menu) e `NavigazioneMobileComponent`. `AppComponent` tiene solo l'avvio della sincronizzazione, il contatore da moderare e il layout. Gli host hanno `display: contents`, così `.topbar` (sticky) e la barra in basso (fixed) non cambiano. Comportamento e DOM invariati.
+**Dove:** `app.component.{ts,html,spec.ts}`, `shared/barra-superiore/`, `shared/navigazione-mobile/`.
+**Verifica:** 528 test, lint e build senza avvisi (iniziale 720,6 kB). Nello spec lo stub della sincronizzazione sostituisce ora quello della barra.
+**Note:** nessun commit (commit 11 di `piano-commit.md`). Non provato a mano in browser: da controllare la barra fissa in alto e quella in basso.
+
+### Form evento diviso in un componente per passo
+
+**Perché:** passo 9 di `docs/piani/PLAN-angular-material.md` (leggibilità): `evento-form` aveva 385 righe di TypeScript e 347 di HTML.
+**Cosa:** tre componenti, uno per passo (`passo-quando`, `passo-dove`, `passo-descrizione`); validatori e creazione del form in `evento-form.model.ts`; messaggi di errore in `evento-form.errori.ts`. La ricerca sulla mappa e lo spostamento del punto stanno in `passo-dove`; la pagina tiene form, passi, salvataggio e coordinate manuali. Comportamento invariato, salvo che il messaggio dell'ultima ricerca sulla mappa si azzera uscendo dal passo 2.
+**Dove:** `features/eventi/evento-form/` (pagina, nuovi file e cartelle dei passi, spec).
+**Verifica:** 528 test verdi con `TZ=UTC` e `TZ=America/Los_Angeles`, lint pulito, build senza avvisi (iniziale 719,9 kB). Tre test adeguati: ricerca e spostamento del punto ora si raggiungono dal componente del passo 2.
+**Note:** niente spec propri per i tre passi: li coprono i test della pagina. Nessun commit; il confronto della build senza hash prima e dopo non è stato fatto perché i file cambiano struttura.
+
+### Performance del frontend (parte del passo 9)
+
+**Perché:** passo 9 di `docs/piani/PLAN-angular-material.md`.
+**Cosa:** budget del bundle iniziale portato a 800 kB (avviso) e 1 MB (errore); compressione gzip in nginx solo per CSS, JavaScript, SVG e manifest, non per il JSON dell'API (BREACH). Nessuna modifica a `@defer` o al CSS di Leaflet: Leaflet è già un chunk a parte.
+**Dove:** `angular.json`, `nginx.conf`.
+**Verifica:** build senza avvisi (iniziale 719,5 kB). `nginx.conf` non provato (nessun nginx né Docker sulla macchina).
+**Note:** restano i refactoring di leggibilità del passo 9. Nessun commit.
+
+### Aggiornamento ad Angular 22 e TypeScript 6
+
+**Perché:** passo 8 di `docs/piani/PLAN-angular-material.md`: tolto PrimeNG, niente più vincolo sulla 21.
+**Cosa:** `ng update` ad Angular, CDK e Material 22.3.3; TypeScript 6.0.3; `angular-eslint` 22; `engines` di Node ristretto; rimosso `withFetch()` (default) e annullati i `withXhr` aggiunti dalla migrazione negli spec e la disattivazione delle diagnostiche di template; negli host di test `Eager` sostituito con `OnPush`.
+**Dove:** `package.json`, `package-lock.json`, `app.config.ts`, gli spec dei servizi in `core/` e i due spec in `shared/`.
+**Verifica:** 528 test verdi con `TZ=UTC` e `TZ=America/Los_Angeles`, lint pulito, build senza avvisi (iniziale 719,5 kB).
+**Note:** `npm audit` segnala 9 vulnerabilità (1 critica, 1 alta): da analizzare. Nessun commit (decisione di oggi), registrato come commit 9 in `piano-commit.md`.
+
+### Aggiornamento delle regole del template al `core.md` v4.9
+
+**Perché:** il template di `claude-config` è passato dalla v3.44 alla v4.9, con regole divise in più moduli e organizzate per profilo (`/kit:regole`, caso B). Nessuna modifica al codice dell'applicazione.
+**Cosa:** copiati i moduli nuovi (`contratto`, `workflow`, `qualita`, `documentazione`, `operativita`, `git-flusso`, `osservabilita`, `backend-regole`, `frontend-angular`, `frontend-sicurezza-test`, `security-avanzata`, `security-strutturato`, e `git-pr-rilascio` in `rules-optional/`); aggiornati `core`, `backend`, `backend-app`, `backend-architecture`, `frontend`, `lavoro`, `security`, `security-backend`, `docker`, `backend-email`, `backend-infra`, `feature-workflow`; eliminati `git.md` e `security-frontend.md` (contenuto riportato in `git-flusso`, `git-pr-rilascio` e `frontend-sicurezza-test`, verificato per termini e sezioni). In `CLAUDE.md`: dichiarato il profilo `strutturato`, aggiornati elenco dei moduli, versione delle regole e riferimenti ai moduli spostati, e aggiunta la sezione «Deroghe alle regole del template» (piani e problemi in `docs/piani/` e `CHECKLIST.md` invece che in issue; commit solo con ok esplicito; migrazioni con `MigrateAsync()` all'avvio invece del bundle).
+**Dove:** `.claude/rules/`, `.claude/rules-optional/`, `CLAUDE.md`.
+**Note:** non toccati `.editorconfig` (spesso personalizzato) e `mobile.md` (nessun client mobile). Le copie `.bak` sono state cancellate: le versioni precedenti sono nella cronologia git. Chiudere e riaprire Claude Code per caricare le regole nuove. Wiki (`docs/sagreeventi`) controllata il 2026-12-16: nessuna pagina cita i moduli spostati né il flusso piani/commit, e le migrazioni all'avvio descritte in `sviluppo.md` sono coerenti con la deroga; nulla da aggiornare. Da fare, se serve: allineare i riferimenti ai moduli spostati nei `PLAN-*.md`.
+
+## 2026-12-14
+
+### Rimozione di PrimeNG
+
+**Perché:** passo 7 di `docs/piani/PLAN-angular-material.md`: nessuna pagina usa più PrimeNG.
+**Cosa:** rimosse le dipendenze `primeng`, `@primeuix/themes` e `primeicons`, il file `theme.ts`, le traduzioni PrimeNG e il ponte `--p-*`.
+**Dove:** `package.json`, `package-lock.json`, `angular.json`, `app.config.ts`, `theme/tokens.css`.
+**Verifica:** 528 test su 34 file con `TZ=UTC` e `TZ=America/Los_Angeles`, lint e build senza avvisi (iniziale 645 kB, 161 kB in trasferimento; prima della migrazione 783 e 188); `npm audit --omit=dev` 0; schermate di tutte le pagine confrontate con quelle di prima.
+**Note:** il controllo licenze segnala `axe-core` (MPL-2.0), già presente prima e ammesso da `core.md` §3 per gli strumenti di test, ma non elencato nel comando di `CLAUDE.md`. Restano 27 vulnerabilità nelle dipendenze di sviluppo.
+
+### Revisione, utenti e temi senza PrimeNG
+
+**Perché:** passo 6 di `docs/piani/PLAN-angular-material.md`, mantenendo l’aspetto attuale.
+**Cosa:** tabelle, schede, dialog e campi di queste pagine usano Angular Material. Il dialog di rifiuto e quello dell’utente sono componenti a sé, con il proprio stato.
+**Dove:** `features/revisione/` (nuovo `dialogo-rifiuto/`), `features/amministrazione/` (nuovo `dialogo-utente/`), `features/temi/temi-admin/`, `shared/conferma-dialog/`, `styles.css`, `theme/controls.css`.
+**Verifica:** 528 test su 34 file (nuovi quelli di revisione e utenti), lint e build senza avvisi; pagine confrontate a vista con la versione precedente a 1280 e 360 px.
+
+### Form evento senza PrimeNG
+
+**Perché:** passo 5 di `docs/piani/PLAN-angular-material.md`, mantenendo l’aspetto attuale.
+**Cosa:** il form usa stepper, datepicker e campi di Angular Material. Le date si scrivono `gg/mm/aaaa` con settimana da lunedì, «Oggi» e «Pulisci» nel calendario; le coordinate accettano la virgola (o il punto) e sono arrotondate a 6 decimali. Un valore di coordinate fuori intervallo ora resta nel campo con il messaggio di errore, invece di essere riportato al limite; i campi obbligatori non compilati hanno anche il bordo rosso.
+**Dove:** `features/eventi/evento-form/`, `shared/data-italiana/`, `shared/intestazione-calendario/`, `shared/numero-decimale/`, `styles.css`, `theme/controls.css`.
+**Verifica:** 515 test su 32 file, lint e build senza avvisi; passi e calendario controllati a vista a 1280 e 360 px.
+**Note:** la mappa non si carica nella build di produzione, anche prima di questa migrazione: annotato in `CHECKLIST.md`, non corretto.
+
+### Pagine semplici senza PrimeNG
+
+**Perché:** passo 4 di `docs/piani/PLAN-angular-material.md`, mantenendo l’aspetto attuale.
+**Cosa:** home, elenco, dettaglio, login, segnalazioni, schede di gestione e informazioni usano Angular Material e icone SVG locali. Etichette, segnaposto di caricamento e messaggi sono componenti propri; gli stili dei controlli Material sono in un file unico. Il filtro città è un campo con suggerimenti (deciso dall’utente: il menu di Material non ha la ricerca). I link `.btn` restano invariati (deciso dall’utente).
+**Dove:** `shared/tag/`, `shared/scheletro/`, `shared/messaggio/`, `theme/controls.css`, `theme/tokens.css`, pagine citate, `public/icons/ui/`.
+**Verifica:** 483 test su 29 file, lint e build senza avvisi; pagine confrontate a vista con la versione precedente in tema chiaro e scuro a 1280 px.
+
+### Shell, menu, notifiche e conferme senza PrimeNG
+
+**Perché:** passo 3 di `docs/piani/PLAN-angular-material.md`, mantenendo l’aspetto attuale.
+**Cosa:** barra superiore, navigazione e menu usano Angular Material e icone SVG locali (Material Symbols, Apache-2.0). Le notifiche sono una pila propria, non lo snack bar di Material (deciso dall’utente: un solo messaggio avrebbe coperto conferme ed errori). La conferma di eliminazione è un dialog Material.
+**Dove:** `core/notifiche/`, `core/conferma/`, `core/icone/`, `shared/notifica/`, `shared/notifiche/`, `shared/conferma-dialog/`, `public/icons/ui/`, shell, `sync-status`, `styles.css`, `theme/tokens.css`, `ngsw-config.json` e gli spec collegati.
+**Verifica:** 479 test su 28 file, lint e build senza avvisi (iniziale 740 kB, prima 794); menu, notifiche e dialog confrontati a vista con la versione precedente in tema chiaro e scuro, a 1280 e 360 px.
+**Note:** PrimeNG e PrimeIcons restano nelle pagine fino ai passi 4-7. I link `.btn` non sono ancora pulsanti Material. Le icone hanno nomi senza hash e `nginx.conf` mette in cache gli SVG per un anno: se un’icona cambia va rinominata. Restano 27 vulnerabilità nelle dipendenze di sviluppo (1 critica, 2 alte, con correzione disponibile), 0 in produzione.
+
+### Angular Material e tema a token
+
+**Perché:** passo 2 di `docs/piani/PLAN-angular-material.md`: preparare il tema di Angular Material mantenendo l’aspetto attuale.
+**Cosa:** nuova dipendenza `@angular/material` 21.2.14 (MIT). Colori e 7 temi spostati in token `--app-*`, letti da Material e, tramite un ponte temporaneo, da PrimeNG.
+**Dove:** `src/SagreEventi.Web/src/theme/` (nuovo: `material.scss`, `tokens.css`), `src/styles.css`, CSS di mappa e temi, `angular.json`, `package.json`.
+**Verifica:** 468 test, lint e build senza avvisi (iniziale 794 kB, prima 784); valori del tema identici nei 7 temi; 55 schermate su 56 identiche al pixel, la restante identica a vista.
+
+### Font in copia locale
+
+**Perché:** richiesta di non dipendere da CDN pubbliche; il browser dei visitatori non invia più richieste a Google Fonts. È il passo 1 di `docs/piani/PLAN-angular-material.md`.
+**Cosa:** Bricolage Grotesque e Hanken Grotesk (solo sottoinsieme latin, licenza OFL-1.1) serviti dall'app e precaricati dal service worker.
+**Dove:** `src/SagreEventi.Web/src/fonts.css` e `src/fonts/` (nuovi), `src/index.html`, `angular.json`, `ngsw-config.json`.
+**Verifica:** 468 test, lint e build di produzione senza avvisi; nelle schermate nessuna richiesta esterna e resa invariata.
+**Note:** i caratteri fuori dal sottoinsieme latin (per esempio č, ł) usano il font di riserva.
+
+### Nuovo banner del README
+
+**Perché:** il banner precedente era in inglese e con colori diversi da quelli dell'app.
+**Dove:** `.github/assets/banner.svg` (nuovo, versionato nel repository al posto dell'allegato GitHub), `README.md`.
+**Verifica:** resa del file SVG controllata in Edge; nessun codice modificato, build e test non eseguiti.
+
 ## 2026-11-26
 
 ### Rilascio 1.2.0

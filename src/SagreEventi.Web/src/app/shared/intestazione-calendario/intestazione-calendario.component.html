@@ -1,0 +1,5 @@
+<mat-calendar-header />
+<div class="azioni-calendario">
+    <button type="button" matButton class="app-btn" [disabled]="!oggiAmmesso()" (click)="oggi()">Oggi</button>
+    <button type="button" matButton class="app-btn app-btn-secondario" (click)="pulisci()">Pulisci</button>
+</div>

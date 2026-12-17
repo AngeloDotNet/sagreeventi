@@ -1,15 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { MessageModule } from 'primeng/message';
-import { SelectModule } from 'primeng/select';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { messaggioErroreApi } from '../../../core/admin-utenti/admin-utenti.service';
 import { ChiavePeriodo, PeriodoTema, TemiApiService } from '../../../core/temi-api/temi-api.service';
 import { ThemeService } from '../../../core/theme/theme.service';
+import { MessaggioComponent } from '../../../shared/messaggio/messaggio.component';
 
 /** Order of the periods in the form and in the request: the server reports field errors by position. */
 const ORDINE: readonly ChiavePeriodo[] = ['pasqua', 'ferragosto', 'halloween', 'natale'];
@@ -45,7 +48,17 @@ type CampoPeriodo = 'giornoInizio' | 'meseInizio' | 'giornoFine' | 'meseFine' | 
 /** Form of the seasonal theme periods (Admin only): one card per period, saved together. */
 @Component({
   selector: 'app-temi-admin',
-  imports: [FormsModule, ButtonModule, InputNumberModule, MessageModule, SelectModule, ToggleSwitchModule],
+  imports: [
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatProgressSpinnerModule,
+    MatSelectModule,
+    MatSlideToggleModule,
+    MessaggioComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './temi-admin.component.html',
   styleUrl: './temi-admin.component.css',
@@ -53,7 +66,7 @@ type CampoPeriodo = 'giornoInizio' | 'meseInizio' | 'giornoFine' | 'meseFine' | 
 export class TemiAdminComponent implements OnInit {
   private readonly servizio = inject(TemiApiService);
   private readonly theme = inject(ThemeService);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly nomi = NOMI;
   protected readonly giorni = GIORNI;
@@ -89,6 +102,12 @@ export class TemiAdminComponent implements OnInit {
     this.periodi.update((lista) => lista.map((p, i) => (i === indice ? { ...p, ...modifiche } : p)));
   }
 
+  /** Days around Easter typed by hand: kept within the limits, like the arrows of the field. */
+  impostaGiorni(indice: number, campo: 'giorniPrimaPasqua' | 'giorniDopoPasqua', valore: number | null, massimo: number): void {
+    const giorni = valore === null ? null : Math.min(Math.max(Math.trunc(valore), 0), massimo);
+    this.imposta(indice, { [campo]: giorni });
+  }
+
   /** Saves the four periods. Field errors stay next to their inputs; the saved periods replace the form. */
   async salva(): Promise<void> {
     this.occupato.set(true);
@@ -96,7 +115,7 @@ export class TemiAdminComponent implements OnInit {
     this.erroriCampo.set({});
     try {
       this.periodi.set(ordina(await this.servizio.salvaPeriodi(this.periodi())));
-      this.messaggi.add({ severity: 'success', summary: 'Periodi dei temi salvati', life: 4000 });
+      this.messaggi.mostra({ severity: 'success', summary: 'Periodi dei temi salvati', life: 4000 });
       void this.theme.caricaPeriodi();
     } catch (err) {
       this.gestisciErrore(err);

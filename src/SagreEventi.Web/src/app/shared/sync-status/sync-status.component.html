@@ -9,9 +9,9 @@
   (click)="store.sincronizza()"
 >
   @if (store.online()) {
-    <i class="pi pi-sync" [class.spin]="store.sincronizzando()" aria-hidden="true"></i>
+    <mat-icon svgIcon="sync" [class.spin]="store.sincronizzando()" aria-hidden="true" />
   } @else {
-    <i class="pi pi-wifi sync-senza-rete" aria-hidden="true"></i>
+    <mat-icon svgIcon="wifi_off" aria-hidden="true" />
   }
   @if (store.daInviare() > 0) {
     <span class="sync-badge" aria-hidden="true">{{ store.daInviare() > 99 ? "99+" : store.daInviare() }}</span>

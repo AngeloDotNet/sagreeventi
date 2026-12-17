@@ -1,0 +1,9 @@
+/* ---------- Pagina e contenuto principale ---------- */
+main { min-height: calc(100vh - var(--altezza-topbar)); padding-bottom: 6rem; }
+@media (min-width: 900px) { main { padding-bottom: 3rem; } }
+
+.pagina { padding-top: 2rem; }
+.pagina-stretta { max-width: 760px; }
+.pagina-testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.pagina-intro { color: var(--ink-soft); margin: 0.5rem 0 1.75rem; max-width: 60ch; }
+.pagina-intro.larga { max-width: none; }

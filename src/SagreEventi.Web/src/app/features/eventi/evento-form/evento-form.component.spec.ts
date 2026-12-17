@@ -1,12 +1,18 @@
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { MatInputHarness } from '@angular/material/input/testing';
+import { MatStepperHarness } from '@angular/material/stepper/testing';
+import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { GeocodingService } from '../../../core/geocoding/geocoding.service';
 import { EventoLocale } from '../../../core/models/models';
 import { PermessiService } from '../../../core/permessi/permessi.service';
+import { By } from '@angular/platform-browser';
 import { EventoFormComponent } from './evento-form.component';
+import { PassoDoveComponent } from './passo-dove/passo-dove.component';
 
 const TESTO_AVVISO =
   'La segnalazione sarà visibile a tutti solo dopo la verifica degli amministratori, per evitare spam e contenuti non idonei.';
@@ -36,14 +42,14 @@ describe('EventoFormComponent moderation notice', () => {
   };
 
   const avviso = (el: HTMLElement) =>
-    Array.from(el.querySelectorAll('p-message')).find((m) => m.textContent?.includes('verifica degli amministratori'));
+    Array.from(el.querySelectorAll('app-messaggio')).find((m) => m.textContent?.includes('verifica degli amministratori'));
 
   beforeEach(() => {
     moderatore.set(false);
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => moderatore() } },
         {
           provide: EventiStore,
@@ -124,6 +130,8 @@ describe('EventoFormComponent posizione', () => {
       descrizioneEvento: 'Caldarroste e vino novello',
       ...valori,
     });
+    // The end date is checked against the first day, which reaches the field with change detection
+    fixture.detectChanges();
   };
 
   /** Shows a step of the stepper: messages are rendered inside the panel of their step, and only the last step saves. */
@@ -134,6 +142,10 @@ describe('EventoFormComponent posizione', () => {
 
   const testo = (fixture: ComponentFixture<EventoFormComponent>) => (fixture.nativeElement as HTMLElement).textContent ?? '';
 
+  /** Il secondo passo esiste solo mentre è mostrato: ricerca e spostamento del punto stanno lì. */
+  const dove = (fixture: ComponentFixture<EventoFormComponent>): PassoDoveComponent =>
+    fixture.debugElement.query(By.directive(PassoDoveComponent)).componentInstance as PassoDoveComponent;
+
   /** Servizio di ricerca finto: nessuna chiamata a Nominatim dai test. */
   const geocoding = { cerca: vi.fn() };
 
@@ -141,10 +153,10 @@ describe('EventoFormComponent posizione', () => {
     store.crea.mockClear();
     geocoding.cerca.mockReset();
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         // Il salvataggio naviga alla pagina dell'evento: una rotta generica evita un rifiuto di navigazione non gestito
         provideRouter([{ path: '**', children: [] }]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => true } },
         { provide: EventiStore, useValue: store },
         { provide: GeocodingService, useValue: geocoding },
@@ -159,7 +171,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect(geocoding.cerca).toHaveBeenCalledWith('Piazza Municipio 1, Soriano');
@@ -172,8 +184,9 @@ describe('EventoFormComponent posizione', () => {
       geocoding.cerca.mockResolvedValue(null);
       const fixture = avvia();
       compila(fixture, { indirizzo: '' });
+      vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
 
       expect(geocoding.cerca).toHaveBeenCalledWith('Soriano');
     });
@@ -181,8 +194,9 @@ describe('EventoFormComponent posizione', () => {
     it('does not search without a city', () => {
       const fixture = avvia();
       compila(fixture, { cittaEvento: '   ' });
+      vai(fixture, 2);
 
-      void fixture.componentInstance['trovaSullaMappa']();
+      void dove(fixture)['trovaSullaMappa']();
 
       expect(geocoding.cerca).not.toHaveBeenCalled();
     });
@@ -193,7 +207,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Via che non esiste' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect(testo(fixture)).toContain('Nessun risultato per questo indirizzo');
@@ -206,7 +220,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
       expect(testo(fixture)).toContain('La ricerca non è disponibile adesso');
 
@@ -218,8 +232,9 @@ describe('EventoFormComponent posizione', () => {
 
     it('moves the point to the position touched on the map', () => {
       const fixture = avvia();
+      vai(fixture, 2);
 
-      fixture.componentInstance['sposta']({ latitudine: 41.123457, longitudine: 12.5 });
+      dove(fixture)['sposta']({ latitudine: 41.123457, longitudine: 12.5 });
 
       expect(fixture.componentInstance['form'].controls.latitudine.value).toBe(41.123457);
       expect(fixture.componentInstance['form'].controls.longitudine.value).toBe(12.5);
@@ -231,7 +246,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
@@ -382,14 +397,16 @@ describe('EventoFormComponent passi', () => {
       descrizioneEvento: 'Caldarroste e vino novello',
       ...valori,
     });
+    // The end date is checked against the first day, which reaches the field with change detection
+    fixture.detectChanges();
   };
 
   beforeEach(() => {
     store.crea.mockClear();
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([{ path: '**', children: [] }]),
-        MessageService,
         { provide: PermessiService, useValue: { puoModificare: () => true } },
         { provide: EventiStore, useValue: store },
         { provide: GeocodingService, useValue: { cerca: vi.fn() } },
@@ -521,5 +538,96 @@ describe('EventoFormComponent passi', () => {
 
     expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
     expect(testo(fixture)).toContain(malevolo);
+  });
+});
+
+describe('EventoFormComponent stepper and fields', () => {
+  const store = {
+    citta: signal<string[]>([]),
+    online: signal(true),
+    trova: () => undefined,
+    crea: vi.fn(() => ({ id: 'nuovo' })),
+    aggiorna: vi.fn(),
+    sincronizza: vi.fn(() => Promise.resolve(true)),
+  };
+
+  let fixture: ComponentFixture<EventoFormComponent>;
+  let loader: HarnessLoader;
+
+  beforeEach(() => {
+    store.crea.mockClear();
+    TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: PermessiService, useValue: { puoModificare: () => true } },
+        { provide: EventiStore, useValue: store },
+        { provide: GeocodingService, useValue: { cerca: vi.fn() } },
+      ],
+    });
+    fixture = TestBed.createComponent(EventoFormComponent);
+    loader = TestbedHarnessEnvironment.loader(fixture);
+  });
+
+  const form = () => fixture.componentInstance['form'];
+  const scrivi = async (selettore: string, valore: string): Promise<void> => {
+    const campo = await loader.getHarness(MatInputHarness.with({ selector: selettore }));
+    await campo.setValue(valore);
+    await campo.blur();
+  };
+
+  it('moves the stepper header together with the current step', async () => {
+    form().patchValue({
+      nomeEvento: 'Sagra della castagna',
+      cittaEvento: 'Soriano',
+      dataInizioEvento: new Date(2026, 9, 24),
+      dataFineEvento: new Date(2026, 9, 26),
+    });
+    const stepper = await loader.getHarness(MatStepperHarness);
+
+    fixture.componentInstance['avanti']();
+    await fixture.whenStable();
+
+    const passi = await stepper.getSteps();
+    expect(await passi[1].isSelected()).toBe(true);
+  });
+
+  it('does not open a later step from the header while it is locked', async () => {
+    const stepper = await loader.getHarness(MatStepperHarness);
+    const passi = await stepper.getSteps();
+
+    await passi[2].select();
+
+    expect(await passi[0].isSelected()).toBe(true);
+    expect(fixture.componentInstance['passo']()).toBe(1);
+  });
+
+  it('reads the dates typed as dd/mm/yyyy', async () => {
+    await scrivi('#inizio', '24/10/2026');
+    await scrivi('#fine', '26/10/2026');
+
+    expect(form().controls.dataInizioEvento.value).toEqual(new Date(2026, 9, 24));
+    expect(form().controls.dataFineEvento.value).toEqual(new Date(2026, 9, 26));
+  });
+
+  it('refuses a day that does not exist', async () => {
+    await scrivi('#inizio', '31/02/2026');
+
+    expect(form().controls.dataInizioEvento.value).toBeNull();
+    expect(form().controls.dataInizioEvento.invalid).toBe(true);
+  });
+
+  it('reads coordinates written with the comma and refuses text', async () => {
+    fixture.componentInstance['passo'].set(2);
+    fixture.componentInstance['coordinateAperte'].set(true);
+    await fixture.whenStable();
+
+    await scrivi('#latitudine', '41,5');
+    await scrivi('#longitudine', '12,25abc');
+
+    expect(form().controls.latitudine.value).toBe(41.5);
+    expect(form().controls.longitudine.invalid).toBe(true);
+    const dove = fixture.debugElement.query(By.directive(PassoDoveComponent)).componentInstance as PassoDoveComponent;
+    expect(dove['longitudineMappa']()).toBeNull();
   });
 });

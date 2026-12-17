@@ -5,19 +5,39 @@
   <form class="form" [formGroup]="form" (ngSubmit)="accedi()" novalidate>
     <div class="campo">
       <label for="email">Email</label>
-      <input pInputText id="email" type="email" formControlName="email" autocomplete="username" />
+      <mat-form-field>
+        <input matInput id="email" type="email" formControlName="email" autocomplete="username" />
+      </mat-form-field>
     </div>
     <div class="campo">
       <label for="password">Password</label>
-      <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" autocomplete="current-password" />
+      <mat-form-field>
+        <input matInput id="password" [type]="mostraPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" />
+        <button
+          matSuffix
+          matIconButton
+          type="button"
+          [attr.aria-label]="mostraPassword() ? 'Nascondi password' : 'Mostra password'"
+          (click)="mostraPassword.set(!mostraPassword())"
+        >
+          <mat-icon [svgIcon]="mostraPassword() ? 'visibility_off' : 'visibility'" aria-hidden="true" />
+        </button>
+      </mat-form-field>
     </div>
 
     @if (errore(); as m) {
-      <p-message severity="error" variant="simple" size="small">{{ m }}</p-message>
+      <app-messaggio>{{ m }}</app-messaggio>
     }
 
     <div>
-      <p-button type="submit" label="Accedi" icon="pi pi-sign-in" [loading]="inCorso()" [disabled]="form.invalid" />
+      <button type="submit" matButton="filled" class="app-btn" [disabled]="form.invalid || inCorso()">
+        @if (inCorso()) {
+          <mat-progress-spinner mode="indeterminate" diameter="16" aria-hidden="true" />
+        } @else {
+          <mat-icon svgIcon="login" aria-hidden="true" />
+        }
+        Accedi
+      </button>
     </div>
   </form>
 </div>

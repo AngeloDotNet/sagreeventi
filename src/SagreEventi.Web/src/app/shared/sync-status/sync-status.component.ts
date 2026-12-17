@@ -1,23 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MatIconModule } from '@angular/material/icon';
 import { EventiStore } from '../../core/eventi-store/eventi-store.service';
+import { NotificheService } from '../../core/notifiche/notifiche.service';
 
 /** Icon-only sync button: the state is in the tooltip, and a sync error is also shown to the user as a toast. */
 @Component({
   selector: 'app-sync-status',
+  imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sync-status.component.html',
 })
 export class SyncStatusComponent {
   protected readonly store = inject(EventiStore);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   constructor() {
-
     effect(() => {
       const errore = this.store.erroreSync();
       if (errore) {
-        this.messaggi.add({ severity: 'error', summary: 'Sincronizzazione non riuscita', detail: errore, life: 8000 });
+        this.messaggi.mostra({ severity: 'error', summary: 'Sincronizzazione non riuscita', detail: errore, life: 8000 });
       }
     });
   }

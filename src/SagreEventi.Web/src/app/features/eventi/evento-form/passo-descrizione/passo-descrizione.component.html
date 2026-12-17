@@ -1,0 +1,63 @@
+<div class="form passo-form" [formGroup]="form()">
+    @let r = riepilogo();
+    <section class="riepilogo" aria-labelledby="riepilogo-titolo">
+        <h2 id="riepilogo-titolo">Controlla i dati</h2>
+        <dl>
+            <div>
+                <dt>Evento</dt>
+                <dd>{{ r.nome }}</dd>
+            </div>
+            <div>
+                <dt>Città</dt>
+                <dd>{{ r.citta }}</dd>
+            </div>
+            <div>
+                <dt>Quando</dt>
+                <dd>{{ r.periodo }}</dd>
+            </div>
+            <div>
+                <dt>Indirizzo</dt>
+                <dd>{{ r.indirizzo }}</dd>
+            </div>
+            <div>
+                <dt>Posizione</dt>
+                <dd>{{ r.posizione }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <div class="campo">
+        <label for="descrizione">Descrizione</label>
+        <mat-form-field>
+            <textarea
+                matInput
+                id="descrizione"
+                formControlName="descrizioneEvento"
+                rows="7"
+                maxlength="4000"
+                placeholder="Cosa si mangia, che programma c'è, dove parcheggiare…"
+            ></textarea>
+        </mat-form-field>
+        <small class="contatore">{{ form().controls.descrizioneEvento.value.length }} / 4000</small>
+        @if (errore(); as m) {
+            <app-messaggio>{{ m }}</app-messaggio>
+        }
+    </div>
+
+    @if (daModerare()) {
+        <app-messaggio gravita="info" icona="info" [riquadro]="true">
+            La segnalazione sarà visibile a tutti solo dopo la verifica degli amministratori, per evitare spam e
+            contenuti non idonei.
+        </app-messaggio>
+    }
+
+    <div class="form-azioni">
+        <button type="submit" matButton="filled" class="app-btn">
+            <mat-icon svgIcon="check" aria-hidden="true" />{{ inModifica() ? 'Salva le modifiche' : "Segnala l'evento" }}
+        </button>
+        <button type="button" matButton class="app-btn app-btn-secondario" (click)="indietro.emit()">
+            <mat-icon svgIcon="arrow_back" aria-hidden="true" />Indietro
+        </button>
+        <a [routerLink]="collegamentoAnnulla()" class="btn btn-testo">Annulla</a>
+    </div>
+</div>

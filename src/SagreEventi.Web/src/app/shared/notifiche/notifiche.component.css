@@ -1,0 +1,19 @@
+/* Above the CDK overlay (1000), so a message stays visible while a dialog is open */
+:host {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    display: grid;
+    gap: 1rem;
+    width: 25rem;
+    pointer-events: none;
+}
+@media (max-width: 899px) {
+    :host {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 5rem;
+        width: auto;
+    }
+}

@@ -1,0 +1,244 @@
+/* Design tokens and themes. The theme classes are set on <html> by ThemeService and public/theme-init.js */
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Segoe UI Variable Display', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #57534e;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+
+  /* bandierine */
+  --flag-vino: #99213f;
+  --flag-zafferano: #f5a524;
+  --flag-basilico: #2f7d4f;
+  --flag-ceramica: #2b6cb0;
+
+  --raggio: 16px;
+  --larghezza: 1120px;
+  --altezza-topbar: 64px;
+
+  /* Semantic colors read by the app styles, and by Angular Material */
+  --app-primary: #99213f;
+  --app-primary-contrast: #ffffff;
+  --app-primary-hover: #7f1f39;
+  --app-primary-active: #6c1d35;
+  --app-highlight-bg: #fdf2f4;
+  --app-highlight-color: #99213f;
+  --app-content-bg: #ffffff;
+  --app-field-bg: #ffffff;
+  --app-content-border: #e7e5e4;
+  --app-field-border: #d6d3d1;
+  --app-text-muted: #78716c;
+  --app-danger: #dc2626;
+  --app-danger-button-bg: #ef4444;
+  --app-danger-button-fg: #ffffff;
+  --app-radius: 6px;
+  --app-radius-lg: 8px;
+
+  /* notifications */
+  --app-toast-detail: #44403c;
+  --app-success-bg: color-mix(in srgb, #f0fdf4, transparent 5%);
+  --app-success-border: #bbf7d0;
+  --app-success-fg: #16a34a;
+  --app-info-bg: color-mix(in srgb, #eff6ff, transparent 5%);
+  --app-info-border: #bfdbfe;
+  --app-info-fg: #2563eb;
+  --app-error-bg: color-mix(in srgb, #fef2f2, transparent 5%);
+  --app-error-border: #fecaca;
+  --app-error-fg: #dc2626;
+  /* secondary and danger buttons */
+  --app-secondary-bg: #f5f5f4;
+  --app-secondary-fg: #57534e;
+  --app-secondary-border: #e7e5e4;
+  --app-danger-text: #ef4444;
+  --app-danger-outline: #fecaca;
+
+  /* warnings, tags and loading placeholders */
+  --app-warn-bg: color-mix(in srgb, #fefce8, transparent 5%);
+  --app-warn-border: #fef08a;
+  --app-warn-fg: #ca8a04;
+  --app-tag-secondary-bg: #f5f5f4;
+  --app-tag-secondary-fg: #57534e;
+  --app-tag-success-bg: #dcfce7;
+  --app-tag-success-fg: #15803d;
+  --app-tag-info-bg: #e0f2fe;
+  --app-tag-info-fg: #0369a1;
+  --app-tag-warn-bg: #ffedd5;
+  --app-tag-warn-fg: #c2410c;
+  --app-tag-danger-bg: #fee2e2;
+  --app-tag-danger-fg: #b91c1c;
+  --app-skeleton-bg: #e7e5e4;
+  --app-skeleton-shine: rgb(255 255 255 / 0.4);
+}
+
+.app-dark {
+  --bg: #0f0d0e;
+  --card: #1a1718;
+  --ink: #fafaf9;
+  --ink-soft: #a8a29e;
+  --line: #292524;
+  --line-strong: #44403c;
+  --flag-vino: #c2416a;
+  --flag-ceramica: #4a8fdc;
+  --flag-basilico: #3f9d66;
+
+  --app-primary: #e56f8c;
+  --app-primary-contrast: #0c0a09;
+  --app-primary-hover: #f0a3b5;
+  --app-primary-active: #f7ccd6;
+  --app-highlight-bg: color-mix(in srgb, #e56f8c, transparent 84%);
+  --app-highlight-color: rgba(255, 255, 255, 0.87);
+  --app-content-bg: #1c1917;
+  --app-field-bg: #0c0a09;
+  --app-content-border: #44403c;
+  --app-field-border: #57534e;
+  --app-text-muted: #a8a29e;
+  --app-danger: #ef4444;
+  --app-danger-button-bg: #f87171;
+  --app-danger-button-fg: #450a0a;
+
+  --app-toast-detail: #ffffff;
+  --app-success-bg: color-mix(in srgb, #22c55e, transparent 84%);
+  --app-success-border: color-mix(in srgb, #15803d, transparent 64%);
+  --app-success-fg: #22c55e;
+  --app-info-bg: color-mix(in srgb, #3b82f6, transparent 84%);
+  --app-info-border: color-mix(in srgb, #1d4ed8, transparent 64%);
+  --app-info-fg: #3b82f6;
+  --app-error-bg: color-mix(in srgb, #ef4444, transparent 84%);
+  --app-error-border: color-mix(in srgb, #b91c1c, transparent 64%);
+  --app-error-fg: #ef4444;
+
+  --app-secondary-bg: #292524;
+  --app-secondary-fg: #d6d3d1;
+  --app-secondary-border: #44403c;
+  --app-danger-text: #f87171;
+  --app-danger-outline: #b91c1c;
+
+  --app-warn-bg: color-mix(in srgb, #eab308, transparent 84%);
+  --app-warn-border: color-mix(in srgb, #a16207, transparent 64%);
+  --app-warn-fg: #eab308;
+  --app-tag-secondary-bg: #292524;
+  --app-tag-secondary-fg: #d6d3d1;
+  --app-tag-success-bg: color-mix(in srgb, #22c55e, transparent 84%);
+  --app-tag-success-fg: #86efac;
+  --app-tag-info-bg: color-mix(in srgb, #0ea5e9, transparent 84%);
+  --app-tag-info-fg: #7dd3fc;
+  --app-tag-warn-bg: color-mix(in srgb, #f97316, transparent 84%);
+  --app-tag-warn-fg: #fdba74;
+  --app-tag-danger-bg: color-mix(in srgb, #ef4444, transparent 84%);
+  --app-tag-danger-fg: #fca5a5;
+  --app-skeleton-bg: rgb(255 255 255 / 0.06);
+  --app-skeleton-shine: rgb(255 255 255 / 0.04);
+}
+
+/* Tema Halloween: scuro viola con arancio zucca. `html.` serve a prevalere sui token di base */
+html.app-halloween {
+  --bg: #150d1f;
+  --card: #211530;
+  --ink: #f3e9d2;
+  --ink-soft: #b9a7c9;
+  --line: #33224a;
+  --line-strong: #4a3366;
+  --flag-vino: #ff7a1a;
+  --flag-zafferano: #ffb000;
+  --flag-basilico: #7ddc3c;
+  --flag-ceramica: #9b5de5;
+  --app-primary: #ff7a1a;
+  --app-primary-contrast: #1a0f00;
+  --app-primary-hover: #ff9340;
+  --app-primary-active: #ffab66;
+  --app-highlight-bg: color-mix(in srgb, #ff7a1a 20%, transparent);
+  --app-highlight-color: #ffab66;
+  --app-content-bg: #211530;
+  --app-field-bg: #1a1026;
+}
+
+/* Tema Natale chiaro: rosso, verde abete e oro su carta crema */
+html.app-natale {
+  --bg: #f6f0e4;
+  --card: #fffdf7;
+  --ink: #2b1a18;
+  --ink-soft: #6b5a52;
+  --line: #eadfcb;
+  --line-strong: #d8c6a6;
+  --flag-vino: #b3202a;
+  --flag-zafferano: #d4a017;
+  --flag-basilico: #1f6b43;
+  --app-primary: #b3202a;
+  --app-primary-contrast: #ffffff;
+  --app-primary-hover: #8f1822;
+  --app-primary-active: #6e1119;
+  --app-highlight-bg: #fcebed;
+  --app-highlight-color: #8f1822;
+  --app-content-bg: #fffdf7;
+  --app-field-bg: #fffdf7;
+}
+
+/* Tema Natale scuro: verde abete notte con primario oro */
+html.app-natale-scuro {
+  --bg: #0c1a14;
+  --card: #14271f;
+  --ink: #f6efe0;
+  --ink-soft: #a9bfb2;
+  --line: #213a2e;
+  --line-strong: #2f5242;
+  --flag-vino: #e0454f;
+  --flag-zafferano: #e8b84a;
+  --flag-basilico: #4cae7a;
+  --app-primary: #e8b84a;
+  --app-primary-contrast: #2a1a00;
+  --app-primary-hover: #f0c866;
+  --app-primary-active: #f6d88c;
+  --app-highlight-bg: color-mix(in srgb, #e8b84a 18%, transparent);
+  --app-highlight-color: #f2cd7a;
+  --app-content-bg: #14271f;
+  --app-field-bg: #10211a;
+}
+
+/* Tema Pasqua: pastelli di primavera (lilla, giallo pulcino, verde prato) */
+html.app-pasqua {
+  --bg: #f5f7ee;
+  --card: #fffffa;
+  --ink: #2d3a2a;
+  --ink-soft: #5f6e5a;
+  --line: #e2e9d5;
+  --line-strong: #cbd8b4;
+  --flag-vino: #7048b8;
+  --flag-zafferano: #f4c430;
+  --flag-basilico: #5aa04a;
+  --flag-ceramica: #d9628b;
+  --app-primary: #7048b8;
+  --app-primary-contrast: #ffffff;
+  --app-primary-hover: #5a39a0;
+  --app-primary-active: #472d82;
+  --app-highlight-bg: #efe8fa;
+  --app-highlight-color: #5a39a0;
+  --app-content-bg: #fffffa;
+  --app-field-bg: #fffffa;
+}
+
+/* Tema Ferragosto: mare e sole (turchese, corallo, giallo sole su fondo sabbia chiara) */
+html.app-ferragosto {
+  --bg: #eef7f8;
+  --card: #fffdf8;
+  --ink: #12333a;
+  --ink-soft: #4d6a70;
+  --line: #d6e9ed;
+  --line-strong: #b8d6dc;
+  --flag-vino: #e8590c;
+  --flag-zafferano: #f2b705;
+  --flag-basilico: #1b8a6b;
+  --flag-ceramica: #1c7ed6;
+  --app-primary: #0a7c8c;
+  --app-primary-contrast: #ffffff;
+  --app-primary-hover: #086273;
+  --app-primary-active: #064c59;
+  --app-highlight-bg: #e0f3f6;
+  --app-highlight-color: #0a6270;
+  --app-content-bg: #fffdf8;
+  --app-field-bg: #fffdf8;
+}

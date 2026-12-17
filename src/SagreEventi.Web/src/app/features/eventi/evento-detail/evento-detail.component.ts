@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
+import { NotificheService } from '../../../core/notifiche/notifiche.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { PermessiService } from '../../../core/permessi/permessi.service';
 import {
@@ -18,10 +18,11 @@ import { buildIcs, nomeFileSicuro, scaricaFile } from '../../../core/ics/ics';
 import { primoLink, segmentaTesto } from '../../../core/link-utils/link-utils';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
 import { MappaComponent } from '../../../shared/mappa/mappa.component';
+import { TagComponent } from '../../../shared/tag/tag.component';
 
 @Component({
   selector: 'app-evento-detail',
-  imports: [RouterLink, ButtonModule, TagModule, EmptyStateComponent, MappaComponent],
+  imports: [RouterLink, MatButtonModule, MatIconModule, TagComponent, EmptyStateComponent, MappaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './evento-detail.component.html',
 })
@@ -31,7 +32,7 @@ export class EventoDetailComponent {
 
   protected readonly store = inject(EventiStore);
   protected readonly permessi = inject(PermessiService);
-  private readonly messaggi = inject(MessageService);
+  private readonly messaggi = inject(NotificheService);
 
   protected readonly evento = computed(() => this.store.trova(this.id()));
   protected readonly visual = computed(() => {
@@ -82,7 +83,7 @@ export class EventoDetailComponent {
     const e = this.evento();
     if (!e) return;
     scaricaFile(`${nomeFileSicuro(e.nomeEvento)}.ics`, buildIcs(e), 'text/calendar;charset=utf-8');
-    this.messaggi.add({
+    this.messaggi.mostra({
       severity: 'success',
       summary: 'File del calendario scaricato',
       detail: "Aprilo per aggiungere l'evento.",
@@ -99,7 +100,7 @@ export class EventoDetailComponent {
         await navigator.share({ title: e.nomeEvento, text: testo, url: location.href });
       } else {
         await navigator.clipboard.writeText(`${testo}\n${location.href}`);
-        this.messaggi.add({ severity: 'success', summary: 'Copiato negli appunti', life: 3000 });
+        this.messaggi.mostra({ severity: 'success', summary: 'Copiato negli appunti', life: 3000 });
       }
     } catch {
       // condivisione annullata dall'utente o non consentita

@@ -1,10 +1,16 @@
 ---
 paths:
   - "**/*.{cs,csproj,props}"
+  - "**/appsettings*.json"
+  - "**/NuGet.config"
+  - "**/global.json"
+  - "**/*.sln"
+  - "**/*.slnx"
 ---
 
 # Regole Backend — Messaggistica, Cache ed Eventi (modulo opzionale)
 
+> Versione 1.0 — ultima revisione: 2026-12-02.
 > Richiede `core.md` e `backend.md`. Si importa solo nei progetti con backend che usano RabbitMQ, una cache applicativa (FusionCache, memory cache, eventualmente Redis) o eventi (non si chiede all'avvio: si aggiunge quando serve, vedi `avvio-progetto.md` §4). L'esecuzione su più container resta in `backend.md` §5b.
 
 ## 1. Messaggistica, Cache ed Eventi

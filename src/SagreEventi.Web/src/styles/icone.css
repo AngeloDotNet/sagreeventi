@@ -1,0 +1,4 @@
+/* ---------- Icone ---------- */
+/* Icons follow the text size, like a font icon. Buttons set their own size */
+.nav-link .mat-icon, .btn .mat-icon, .indietro .mat-icon { width: 1.35em; height: 1.35em; font-size: inherit; }
+.ev-pending .mat-icon { width: 1.1rem; height: 1.1rem; vertical-align: -0.2rem; }
