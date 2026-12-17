@@ -6,7 +6,7 @@
 
 [Panoramica](#panoramica) | [Funzionalità](#funzionalità) | [Documentazione](#documentazione) | [Per iniziare](#per-iniziare)
 
-<img width="1000" height="420" alt="sagreeventi-devto-cover" src="https://github.com/user-attachments/assets/60d19983-03f0-4d17-ab83-32194877d1f6" /></div>
+<img width="1000" alt="SagreEventi: sagre ed eventi enogastronomici, segnalati da chi ci va" src=".github/assets/banner.svg" /></div>
 
 ## Panoramica
 
