@@ -9,7 +9,7 @@
 }
 .topbar-inner { display: flex; align-items: center; gap: 1rem; min-height: var(--altezza-topbar); }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--app-primary); }
-.brand-mark { width: 2rem; height: 2rem; }
+.brand-mark { width: 2.6rem; height: 2.4rem; }
 .brand-nome { font: 800 1.2rem/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
 
 .nav-desktop { display: none; gap: 0.25rem; margin-left: 1.5rem; }

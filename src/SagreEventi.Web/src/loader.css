@@ -6,7 +6,7 @@
   --loader-barra-fondo: #ffffff40;
   --loader-bandiera-1: #f5a524;
   --loader-bandiera-2: #fff;
-  --loader-bandiera-3: #2f7d4f;
+  --loader-bandiera-3: #4ca774;
 }
 .app-loader {
   position: fixed;
@@ -20,7 +20,7 @@
   color: var(--loader-testo);
 }
 .app-loader__logo {
-  width: clamp(120px, 34vw, 180px);
+  width: clamp(150px, 44vw, 240px);
   height: auto;
   overflow: visible;
 }
