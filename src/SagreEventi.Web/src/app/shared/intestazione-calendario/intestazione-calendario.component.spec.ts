@@ -1,6 +1,6 @@
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonHarness } from '@angular/material/button/testing';
@@ -14,6 +14,7 @@ import { IntestazioneCalendarioComponent } from './intestazione-calendario.compo
 @Component({
     imports: [ReactiveFormsModule, MatDatepickerModule, MatInputModule],
     providers: [provideDateItaliane()],
+    changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <mat-form-field>
             <input matInput [formControl]="data" [matDatepicker]="calendario" [min]="minima" />
@@ -42,8 +43,8 @@ describe('IntestazioneCalendarioComponent', () => {
         vi.useFakeTimers({ toFake: ['Date'] });
         vi.setSystemTime(new Date(2026, 9, 24, 12));
         // Without animations the calendar is gone as soon as it is closed
-    TestBed.configureTestingModule({ providers: [{ provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }] });
-    fixture = TestBed.createComponent(OspiteComponent);
+        TestBed.configureTestingModule({ providers: [{ provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }] });
+        fixture = TestBed.createComponent(OspiteComponent);
         documento = TestbedHarnessEnvironment.documentRootLoader(fixture);
     });
 

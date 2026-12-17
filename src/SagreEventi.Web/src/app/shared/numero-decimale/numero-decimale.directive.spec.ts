@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NumeroDecimaleDirective } from './numero-decimale.directive';
 
 @Component({
     imports: [ReactiveFormsModule, NumeroDecimaleDirective],
+    changeDetection: ChangeDetectionStrategy.OnPush,
     template: '<input appNumeroDecimale [formControl]="controllo" />',
 })
 class OspiteComponent {
