@@ -1,6 +1,6 @@
 {
   "name": "sagre-eventi-web",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Angular + Angular Material frontend for SagreEventi",
   "scripts": {
