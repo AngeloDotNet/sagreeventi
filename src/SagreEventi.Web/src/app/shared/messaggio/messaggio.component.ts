@@ -7,12 +7,7 @@ export type GravitaMessaggio = 'success' | 'info' | 'warn' | 'error';
 @Component({
     selector: 'app-messaggio',
     imports: [MatIconModule],
-    template: `
-        @if (icona(); as nome) {
-            <mat-icon [svgIcon]="nome" aria-hidden="true" />
-        }
-        <span><ng-content /></span>
-    `,
+    templateUrl: './messaggio.component.html',
     styleUrl: './messaggio.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

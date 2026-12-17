@@ -1,42 +1,42 @@
 :host {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--app-error-fg);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--app-error-fg);
 }
 :host([data-gravita='success']) {
-  color: var(--app-success-fg);
+    color: var(--app-success-fg);
 }
 :host([data-gravita='info']) {
-  color: var(--app-info-fg);
+    color: var(--app-info-fg);
 }
 :host([data-gravita='warn']) {
-  color: var(--app-warn-fg);
+    color: var(--app-warn-fg);
 }
 :host(.riquadro) {
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--app-error-border);
-  border-radius: var(--app-radius);
-  background: var(--app-error-bg);
-  font-size: 1rem;
-  font-weight: 500;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--app-error-border);
+    border-radius: var(--app-radius);
+    background: var(--app-error-bg);
+    font-size: 1rem;
+    font-weight: 500;
 }
 :host(.riquadro[data-gravita='success']) {
-  border-color: var(--app-success-border);
-  background: var(--app-success-bg);
+    border-color: var(--app-success-border);
+    background: var(--app-success-bg);
 }
 :host(.riquadro[data-gravita='info']) {
-  border-color: var(--app-info-border);
-  background: var(--app-info-bg);
+    border-color: var(--app-info-border);
+    background: var(--app-info-bg);
 }
 :host(.riquadro[data-gravita='warn']) {
-  border-color: var(--app-warn-border);
-  background: var(--app-warn-bg);
+    border-color: var(--app-warn-border);
+    background: var(--app-warn-bg);
 }
 mat-icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.1rem;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
 }

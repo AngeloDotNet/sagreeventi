@@ -5,7 +5,7 @@ export type GravitaTag = 'success' | 'info' | 'warn' | 'danger' | 'secondary';
 /** Small rounded label for the state of an event or the role of a user. */
 @Component({
     selector: 'app-tag',
-    template: '{{ testo() }}',
+    templateUrl: './tag.component.html',
     styleUrl: './tag.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: { '[attr.data-gravita]': 'gravita()' },

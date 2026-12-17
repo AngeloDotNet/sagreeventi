@@ -206,3 +206,57 @@
     place-items: center;
     background: color-mix(in srgb, var(--app-content-bg) 60%, transparent);
 }
+
+/* ---------- Stepper: numbered circles joined by a line ---------- */
+.stepper-form.mat-stepper-horizontal {
+  --mat-stepper-container-color: transparent;
+  --mat-stepper-line-color: var(--app-content-border);
+  --mat-stepper-header-label-text-font: var(--font-body);
+  --mat-stepper-header-label-text-size: 1rem;
+  --mat-stepper-header-label-text-weight: 500;
+  --mat-stepper-header-selected-state-label-text-size: 1rem;
+  --mat-stepper-header-selected-state-label-text-weight: 500;
+  --mat-stepper-header-label-text-color: var(--app-text-muted);
+  --mat-stepper-header-selected-state-label-text-color: var(--app-primary);
+  --mat-stepper-header-icon-background-color: var(--app-content-bg);
+  --mat-stepper-header-icon-foreground-color: var(--app-text-muted);
+  --mat-stepper-header-selected-state-icon-background-color: var(--app-content-bg);
+  --mat-stepper-header-selected-state-icon-foreground-color: var(--app-primary);
+  --mat-stepper-header-done-state-icon-background-color: var(--app-content-bg);
+  --mat-stepper-header-done-state-icon-foreground-color: var(--app-text-muted);
+  --mat-stepper-header-edit-state-icon-background-color: var(--app-content-bg);
+  --mat-stepper-header-edit-state-icon-foreground-color: var(--app-text-muted);
+  --mat-stepper-header-height: 3rem;
+  display: block;
+}
+.stepper-form .mat-step-header .mat-step-icon {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--app-content-border);
+  font-weight: 600;
+}
+.stepper-form .mat-step-header {
+  padding-inline: 0.5rem;
+}
+.stepper-form .mat-horizontal-stepper-header-container .mat-stepper-horizontal-line {
+  border-top-width: 2px;
+}
+.stepper-form .mat-horizontal-content-container {
+  padding: 0;
+}
+.stepper-form .passo-bloccato {
+  opacity: 0.6;
+}
+
+/* ---------- Calendar ---------- */
+.mat-datepicker-content {
+  --mat-datepicker-calendar-container-background-color: var(--app-content-bg);
+  --mat-datepicker-calendar-container-shape: var(--app-radius);
+  --mat-datepicker-calendar-text-font: var(--font-body);
+  border: 1px solid var(--app-content-border);
+}
+.mat-datepicker-content .mat-calendar {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}

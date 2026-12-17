@@ -1,3 +1,8 @@
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { MatInputHarness } from '@angular/material/input/testing';
+import { MatStepperHarness } from '@angular/material/stepper/testing';
+import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -35,11 +40,12 @@ describe('EventoFormComponent moderation notice', () => {
   };
 
   const avviso = (el: HTMLElement) =>
-    Array.from(el.querySelectorAll('p-message')).find((m) => m.textContent?.includes('verifica degli amministratori'));
+    Array.from(el.querySelectorAll('app-messaggio')).find((m) => m.textContent?.includes('verifica degli amministratori'));
 
   beforeEach(() => {
     moderatore.set(false);
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([]),
         { provide: PermessiService, useValue: { puoModificare: () => moderatore() } },
@@ -122,6 +128,8 @@ describe('EventoFormComponent posizione', () => {
       descrizioneEvento: 'Caldarroste e vino novello',
       ...valori,
     });
+    // The end date is checked against the first day, which reaches the field with change detection
+    fixture.detectChanges();
   };
 
   /** Shows a step of the stepper: messages are rendered inside the panel of their step, and only the last step saves. */
@@ -139,6 +147,7 @@ describe('EventoFormComponent posizione', () => {
     store.crea.mockClear();
     geocoding.cerca.mockReset();
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         // Il salvataggio naviga alla pagina dell'evento: una rotta generica evita un rifiuto di navigazione non gestito
         provideRouter([{ path: '**', children: [] }]),
@@ -379,11 +388,14 @@ describe('EventoFormComponent passi', () => {
       descrizioneEvento: 'Caldarroste e vino novello',
       ...valori,
     });
+    // The end date is checked against the first day, which reaches the field with change detection
+    fixture.detectChanges();
   };
 
   beforeEach(() => {
     store.crea.mockClear();
     TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
       providers: [
         provideRouter([{ path: '**', children: [] }]),
         { provide: PermessiService, useValue: { puoModificare: () => true } },
@@ -517,5 +529,95 @@ describe('EventoFormComponent passi', () => {
 
     expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
     expect(testo(fixture)).toContain(malevolo);
+  });
+});
+
+describe('EventoFormComponent stepper and fields', () => {
+  const store = {
+    citta: signal<string[]>([]),
+    online: signal(true),
+    trova: () => undefined,
+    crea: vi.fn(() => ({ id: 'nuovo' })),
+    aggiorna: vi.fn(),
+    sincronizza: vi.fn(() => Promise.resolve(true)),
+  };
+
+  let fixture: ComponentFixture<EventoFormComponent>;
+  let loader: HarnessLoader;
+
+  beforeEach(() => {
+    store.crea.mockClear();
+    TestBed.configureTestingModule({
+      imports: [MatIconTestingModule],
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: PermessiService, useValue: { puoModificare: () => true } },
+        { provide: EventiStore, useValue: store },
+        { provide: GeocodingService, useValue: { cerca: vi.fn() } },
+      ],
+    });
+    fixture = TestBed.createComponent(EventoFormComponent);
+    loader = TestbedHarnessEnvironment.loader(fixture);
+  });
+
+  const form = () => fixture.componentInstance['form'];
+  const scrivi = async (selettore: string, valore: string): Promise<void> => {
+    const campo = await loader.getHarness(MatInputHarness.with({ selector: selettore }));
+    await campo.setValue(valore);
+    await campo.blur();
+  };
+
+  it('moves the stepper header together with the current step', async () => {
+    form().patchValue({
+      nomeEvento: 'Sagra della castagna',
+      cittaEvento: 'Soriano',
+      dataInizioEvento: new Date(2026, 9, 24),
+      dataFineEvento: new Date(2026, 9, 26),
+    });
+    const stepper = await loader.getHarness(MatStepperHarness);
+
+    fixture.componentInstance['avanti']();
+    await fixture.whenStable();
+
+    const passi = await stepper.getSteps();
+    expect(await passi[1].isSelected()).toBe(true);
+  });
+
+  it('does not open a later step from the header while it is locked', async () => {
+    const stepper = await loader.getHarness(MatStepperHarness);
+    const passi = await stepper.getSteps();
+
+    await passi[2].select();
+
+    expect(await passi[0].isSelected()).toBe(true);
+    expect(fixture.componentInstance['passo']()).toBe(1);
+  });
+
+  it('reads the dates typed as dd/mm/yyyy', async () => {
+    await scrivi('#inizio', '24/10/2026');
+    await scrivi('#fine', '26/10/2026');
+
+    expect(form().controls.dataInizioEvento.value).toEqual(new Date(2026, 9, 24));
+    expect(form().controls.dataFineEvento.value).toEqual(new Date(2026, 9, 26));
+  });
+
+  it('refuses a day that does not exist', async () => {
+    await scrivi('#inizio', '31/02/2026');
+
+    expect(form().controls.dataInizioEvento.value).toBeNull();
+    expect(form().controls.dataInizioEvento.invalid).toBe(true);
+  });
+
+  it('reads coordinates written with the comma and refuses text', async () => {
+    fixture.componentInstance['passo'].set(2);
+    fixture.componentInstance['coordinateAperte'].set(true);
+    await fixture.whenStable();
+
+    await scrivi('#latitudine', '41,5');
+    await scrivi('#longitudine', '12,25abc');
+
+    expect(form().controls.latitudine.value).toBe(41.5);
+    expect(form().controls.longitudine.invalid).toBe(true);
+    expect(fixture.componentInstance['longitudineMappa']()).toBeNull();
   });
 });

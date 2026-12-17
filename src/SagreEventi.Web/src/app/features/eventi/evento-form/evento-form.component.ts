@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, afterRenderEffect, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { NotificheService } from '../../../core/notifiche/notifiche.service';
-import { ButtonModule } from 'primeng/button';
-import { DatePickerModule } from 'primeng/datepicker';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { StepperModule } from 'primeng/stepper';
-import { TextareaModule } from 'primeng/textarea';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import {
   MAX_INDIRIZZO,
@@ -25,6 +25,10 @@ import { EventoDraft } from '../../../core/models/models';
 import { PermessiService } from '../../../core/permessi/permessi.service';
 import { EmptyStateComponent } from '../../../shared/empty-state/empty-state.component';
 import { MappaComponent } from '../../../shared/mappa/mappa.component';
+import { provideDateItaliane } from '../../../shared/data-italiana/adattatore-data-italiano';
+import { IntestazioneCalendarioComponent } from '../../../shared/intestazione-calendario/intestazione-calendario.component';
+import { MessaggioComponent } from '../../../shared/messaggio/messaggio.component';
+import { NumeroDecimaleDirective } from '../../../shared/numero-decimale/numero-decimale.directive';
 
 type CampoForm =
   'nomeEvento' | 'cittaEvento' | 'indirizzo' | 'dataInizioEvento' | 'dataFineEvento' | 'latitudine' | 'longitudine' | 'descrizioneEvento';
@@ -69,21 +73,28 @@ const gradi =
     return valore === null || gradoValido(valore, limite) ? null : { gradi: true };
   };
 
+/** The map only gets values it can draw: a field being typed or out of range leaves the point out. */
+const gradoPerMappa = (valore: number | null | undefined, limite: number): number | null =>
+  valore != null && gradoValido(valore, limite) ? valore : null;
+
 @Component({
   selector: 'app-evento-form',
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    ButtonModule,
-    DatePickerModule,
-    InputNumberModule,
-    InputTextModule,
-    MessageModule,
-    StepperModule,
-    TextareaModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatProgressSpinnerModule,
+    MatStepperModule,
     EmptyStateComponent,
     MappaComponent,
+    MessaggioComponent,
+    NumeroDecimaleDirective,
   ],
+  providers: [provideDateItaliane()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './evento-form.component.html',
 })
@@ -112,6 +123,9 @@ export class EventoFormComponent implements OnInit {
 
   /** A new report from someone who cannot moderate is published only after review (Admin and Editor publish at once). */
   protected readonly daModerare = computed(() => !this.id() && !this.permessi.puoModificare());
+
+  protected readonly intestazioneCalendario = IntestazioneCalendarioComponent;
+  private readonly stepper = viewChild(MatStepper);
 
   /** Passo mostrato nello stepper. */
   protected readonly passo = signal<PassoForm>(1);
@@ -157,6 +171,15 @@ export class EventoFormComponent implements OnInit {
       posizione: v.latitudine !== null && v.longitudine !== null ? 'Indicata sulla mappa' : 'Non indicata',
     };
   });
+
+  constructor() {
+    // Moved after rendering: the stepper accepts a later step only once the previous ones are marked as completed
+    afterRenderEffect(() => {
+      const stepper = this.stepper();
+      const indice = this.passo() - 1;
+      if (stepper && stepper.selectedIndex !== indice) stepper.selectedIndex = indice;
+    });
+  }
 
   ngOnInit(): void {
     const id = this.id();
@@ -268,8 +291,8 @@ export class EventoFormComponent implements OnInit {
   private readonly longitudineValore = toSignal(this.form.controls.longitudine.valueChanges, {
     initialValue: this.form.controls.longitudine.value,
   });
-  protected readonly latitudineMappa = computed(() => this.latitudineValore() ?? null);
-  protected readonly longitudineMappa = computed(() => this.longitudineValore() ?? null);
+  protected readonly latitudineMappa = computed(() => gradoPerMappa(this.latitudineValore(), 90));
+  protected readonly longitudineMappa = computed(() => gradoPerMappa(this.longitudineValore(), 180));
 
   /** Il punto spostato sulla mappa (tocco o trascinamento) diventa la posizione del form. */
   protected sposta(punto: { latitudine: number; longitudine: number }): void {
