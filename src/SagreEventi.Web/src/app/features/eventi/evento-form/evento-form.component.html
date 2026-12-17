@@ -29,101 +29,12 @@
                 <mat-step [completed]="passoMassimo() > 1">
                     <ng-template matStepLabel><span [class.passo-bloccato]="passoMassimo() < 1">Cosa e quando</span></ng-template>
                     @if (passo() === 1) {
-                        <div class="form passo-form">
-                            <div class="campo">
-                                <label for="nome">Nome dell'evento</label>
-                                <mat-form-field>
-                                    <input
-                                        matInput
-                                        id="nome"
-                                        formControlName="nomeEvento"
-                                        maxlength="200"
-                                        autocomplete="off"
-                                        placeholder="Sagra della castagna di Soriano"
-                                    />
-                                </mat-form-field>
-                                @if (errore('nomeEvento'); as m) {
-                                    <app-messaggio>{{ m }}</app-messaggio>
-                                }
-                            </div>
-
-                            <div class="campo">
-                                <label for="citta">Città</label>
-                                <mat-form-field>
-                                    <input
-                                        matInput
-                                        id="citta"
-                                        formControlName="cittaEvento"
-                                        maxlength="100"
-                                        autocomplete="off"
-                                        list="elenco-citta"
-                                        placeholder="Soriano nel Cimino"
-                                    />
-                                </mat-form-field>
-                                <datalist id="elenco-citta">
-                                    @for (c of store.citta(); track c) {
-                                        <option [value]="c"></option>
-                                    }
-                                </datalist>
-                                @if (errore('cittaEvento'); as m) {
-                                    <app-messaggio>{{ m }}</app-messaggio>
-                                }
-                            </div>
-
-                            <div class="campo-coppia">
-                                <div class="campo">
-                                    <label for="inizio">Primo giorno</label>
-                                    <mat-form-field>
-                                        <input
-                                            matInput
-                                            id="inizio"
-                                            formControlName="dataInizioEvento"
-                                            [matDatepicker]="calendarioInizio"
-                                            autocomplete="off"
-                                            placeholder="gg/mm/aaaa"
-                                        />
-                                        <mat-datepicker-toggle matSuffix [for]="calendarioInizio">
-                                            <mat-icon matDatepickerToggleIcon svgIcon="calendar_today" />
-                                        </mat-datepicker-toggle>
-                                        <mat-datepicker #calendarioInizio [calendarHeaderComponent]="intestazioneCalendario" />
-                                    </mat-form-field>
-                                    @if (errore('dataInizioEvento'); as m) {
-                                        <app-messaggio>{{ m }}</app-messaggio>
-                                    }
-                                </div>
-                                <div class="campo">
-                                    <label for="fine">Ultimo giorno</label>
-                                    <mat-form-field>
-                                        <input
-                                            matInput
-                                            id="fine"
-                                            formControlName="dataFineEvento"
-                                            [matDatepicker]="calendarioFine"
-                                            [min]="inizio()"
-                                            autocomplete="off"
-                                            placeholder="gg/mm/aaaa"
-                                        />
-                                        <mat-datepicker-toggle matSuffix [for]="calendarioFine">
-                                            <mat-icon matDatepickerToggleIcon svgIcon="calendar_today" />
-                                        </mat-datepicker-toggle>
-                                        <mat-datepicker #calendarioFine [calendarHeaderComponent]="intestazioneCalendario" />
-                                    </mat-form-field>
-                                    @if (errore('dataFineEvento'); as m) {
-                                        <app-messaggio>{{ m }}</app-messaggio>
-                                    }
-                                </div>
-                            </div>
-                            @if (form.touched && form.hasError('intervallo')) {
-                                <app-messaggio>L'ultimo giorno non può essere prima del primo.</app-messaggio>
-                            }
-
-                            <div class="form-azioni">
-                                <button type="button" matButton="filled" class="app-btn" (click)="avanti()">
-                                    Avanti<mat-icon svgIcon="arrow_forward" aria-hidden="true" iconPositionEnd />
-                                </button>
-                                <a [routerLink]="id() ? ['/eventi', id()] : '/eventi'" class="btn btn-testo">Annulla</a>
-                            </div>
-                        </div>
+                        <app-passo-quando
+                            [form]="form"
+                            [minimoFine]="inizio()"
+                            [collegamentoAnnulla]="collegamentoAnnulla()"
+                            (avanti)="avanti()"
+                        />
                     }
                 </mat-step>
 
@@ -131,144 +42,14 @@
                 <mat-step [completed]="passoMassimo() > 2">
                     <ng-template matStepLabel><span [class.passo-bloccato]="passoMassimo() < 2">Dove</span></ng-template>
                     @if (passo() === 2) {
-                        <div class="form passo-form">
-                            <div class="campo">
-                                <label for="indirizzo">Indirizzo (facoltativo)</label>
-                                <mat-form-field>
-                                    <input
-                                        matInput
-                                        id="indirizzo"
-                                        formControlName="indirizzo"
-                                        [maxlength]="maxIndirizzo"
-                                        autocomplete="off"
-                                        placeholder="Piazza Municipio 1"
-                                        aria-describedby="indirizzo-aiuto"
-                                    />
-                                </mat-form-field>
-                                <small id="indirizzo-aiuto" class="contatore"
-                                    >Più l'indirizzo è preciso, più la posizione sulla mappa sarà esatta.</small
-                                >
-                                @if (errore('indirizzo'); as m) {
-                                    <app-messaggio>{{ m }}</app-messaggio>
-                                }
-                            </div>
-
-                            <div class="campo">
-                                <app-mappa
-                                    [modificabile]="true"
-                                    etichetta="Posizione dell'evento"
-                                    [latitudine]="latitudineMappa()"
-                                    [longitudine]="longitudineMappa()"
-                                    (sposta)="sposta($event)"
-                                />
-                                <small class="contatore"
-                                    >Tocca la mappa o trascina il segnaposto per indicare il punto, oppure usa «Trova sulla mappa».</small
-                                >
-                                <div>
-                                    <button
-                                        type="button"
-                                        matButton="outlined"
-                                        class="app-btn app-btn-secondario"
-                                        [disabled]="cercando() || !form.controls.cittaEvento.value.trim()"
-                                        (click)="trovaSullaMappa()"
-                                    >
-                                        @if (cercando()) {
-                                            <mat-progress-spinner mode="indeterminate" diameter="16" aria-hidden="true" />
-                                        } @else {
-                                            <mat-icon svgIcon="search" aria-hidden="true" />
-                                        }
-                                        Trova sulla mappa
-                                    </button>
-                                </div>
-                                @if (trovato(); as punto) {
-                                    <app-messaggio gravita="success"
-                                        >Trovato: {{ punto.nome || 'un punto con queste coordinate' }}. Controlla il punto sulla
-                                        mappa.</app-messaggio
-                                    >
-                                }
-                                @if (nessunRisultato()) {
-                                    <app-messaggio gravita="warn"
-                                        >Nessun risultato per questo indirizzo. Prova a scriverlo più preciso, oppure tocca la
-                                        mappa.</app-messaggio
-                                    >
-                                }
-                                @if (erroreRicerca()) {
-                                    <app-messaggio
-                                        >La ricerca non è disponibile adesso. Puoi salvare senza posizione o indicarla sulla
-                                        mappa.</app-messaggio
-                                    >
-                                }
-                            </div>
-
-                            <div class="campo">
-                                <button
-                                    type="button"
-                                    matButton
-                                    class="app-btn app-btn-secondario coordinate-pulsante"
-                                    [attr.aria-expanded]="coordinateAperte()"
-                                    aria-controls="coordinate-manuali"
-                                    (click)="coordinateAperte.set(!coordinateAperte())"
-                                >
-                                    <mat-icon
-                                        [svgIcon]="coordinateAperte() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'"
-                                        aria-hidden="true"
-                                    />
-                                    {{ coordinateAperte() ? 'Nascondi le coordinate' : 'Inserisci le coordinate a mano' }}
-                                </button>
-                                @if (coordinateAperte()) {
-                                    <div id="coordinate-manuali" class="campo-coppia">
-                                        <div class="campo">
-                                            <label for="latitudine">Latitudine (facoltativa)</label>
-                                            <mat-form-field>
-                                                <input
-                                                    matInput
-                                                    appNumeroDecimale
-                                                    id="latitudine"
-                                                    formControlName="latitudine"
-                                                    autocomplete="off"
-                                                    placeholder="41,123456"
-                                                />
-                                            </mat-form-field>
-                                            @if (errore('latitudine'); as m) {
-                                                <app-messaggio>{{ m }}</app-messaggio>
-                                            }
-                                        </div>
-                                        <div class="campo">
-                                            <label for="longitudine">Longitudine (facoltativa)</label>
-                                            <mat-form-field>
-                                                <input
-                                                    matInput
-                                                    appNumeroDecimale
-                                                    id="longitudine"
-                                                    formControlName="longitudine"
-                                                    autocomplete="off"
-                                                    placeholder="12,123456"
-                                                />
-                                            </mat-form-field>
-                                            @if (errore('longitudine'); as m) {
-                                                <app-messaggio>{{ m }}</app-messaggio>
-                                            }
-                                        </div>
-                                    </div>
-                                }
-                                @if (
-                                    (form.controls.latitudine.touched || form.controls.longitudine.touched) &&
-                                    form.hasError('coppiaCoordinate')
-                                ) {
-                                    <app-messaggio>Indica latitudine e longitudine insieme, oppure lasciale entrambe vuote.</app-messaggio>
-                                }
-                            </div>
-
-                            <div class="form-azioni">
-                                <button type="button" matButton="filled" class="app-btn" (click)="avanti()">
-                                    Avanti<mat-icon svgIcon="arrow_forward" aria-hidden="true" iconPositionEnd />
-                                </button>
-                                <button type="button" matButton class="app-btn app-btn-secondario" (click)="indietro()">
-                                    <mat-icon svgIcon="arrow_back" aria-hidden="true" />Indietro
-                                </button>
-                                <a [routerLink]="id() ? ['/eventi', id()] : '/eventi'" class="btn btn-testo">Annulla</a>
-                            </div>
-                        </div>
+                        <app-passo-dove
+                            [form]="form"
+                            [valori]="valoriForm()"
+                            [collegamentoAnnulla]="collegamentoAnnulla()"
+                            [(coordinateAperte)]="coordinateAperte"
+                            (avanti)="avanti()"
+                            (indietro)="indietro()"
+                        />
                     }
                 </mat-step>
 
@@ -276,69 +57,14 @@
                 <mat-step [completed]="passoMassimo() > 3">
                     <ng-template matStepLabel><span [class.passo-bloccato]="passoMassimo() < 3">Descrizione</span></ng-template>
                     @if (passo() === 3) {
-                        <div class="form passo-form">
-                            @let r = riepilogo();
-                            <section class="riepilogo" aria-labelledby="riepilogo-titolo">
-                                <h2 id="riepilogo-titolo">Controlla i dati</h2>
-                                <dl>
-                                    <div>
-                                        <dt>Evento</dt>
-                                        <dd>{{ r.nome }}</dd>
-                                    </div>
-                                    <div>
-                                        <dt>Città</dt>
-                                        <dd>{{ r.citta }}</dd>
-                                    </div>
-                                    <div>
-                                        <dt>Quando</dt>
-                                        <dd>{{ r.periodo }}</dd>
-                                    </div>
-                                    <div>
-                                        <dt>Indirizzo</dt>
-                                        <dd>{{ r.indirizzo }}</dd>
-                                    </div>
-                                    <div>
-                                        <dt>Posizione</dt>
-                                        <dd>{{ r.posizione }}</dd>
-                                    </div>
-                                </dl>
-                            </section>
-
-                            <div class="campo">
-                                <label for="descrizione">Descrizione</label>
-                                <mat-form-field>
-                                    <textarea
-                                        matInput
-                                        id="descrizione"
-                                        formControlName="descrizioneEvento"
-                                        rows="7"
-                                        maxlength="4000"
-                                        placeholder="Cosa si mangia, che programma c'è, dove parcheggiare…"
-                                    ></textarea>
-                                </mat-form-field>
-                                <small class="contatore">{{ form.controls.descrizioneEvento.value.length }} / 4000</small>
-                                @if (errore('descrizioneEvento'); as m) {
-                                    <app-messaggio>{{ m }}</app-messaggio>
-                                }
-                            </div>
-
-                            @if (daModerare()) {
-                                <app-messaggio gravita="info" icona="info" [riquadro]="true">
-                                    La segnalazione sarà visibile a tutti solo dopo la verifica degli amministratori, per evitare spam e
-                                    contenuti non idonei.
-                                </app-messaggio>
-                            }
-
-                            <div class="form-azioni">
-                                <button type="submit" matButton="filled" class="app-btn">
-                                    <mat-icon svgIcon="check" aria-hidden="true" />{{ id() ? 'Salva le modifiche' : "Segnala l'evento" }}
-                                </button>
-                                <button type="button" matButton class="app-btn app-btn-secondario" (click)="indietro()">
-                                    <mat-icon svgIcon="arrow_back" aria-hidden="true" />Indietro
-                                </button>
-                                <a [routerLink]="id() ? ['/eventi', id()] : '/eventi'" class="btn btn-testo">Annulla</a>
-                            </div>
-                        </div>
+                        <app-passo-descrizione
+                            [form]="form"
+                            [valori]="valoriForm()"
+                            [inModifica]="!!id()"
+                            [daModerare]="daModerare()"
+                            [collegamentoAnnulla]="collegamentoAnnulla()"
+                            (indietro)="indietro()"
+                        />
                     }
                 </mat-step>
             </mat-stepper>

@@ -1,0 +1,138 @@
+<div class="form passo-form" [formGroup]="form()">
+    <div class="campo">
+        <label for="indirizzo">Indirizzo (facoltativo)</label>
+        <mat-form-field>
+            <input
+                matInput
+                id="indirizzo"
+                formControlName="indirizzo"
+                [maxlength]="maxIndirizzo"
+                autocomplete="off"
+                placeholder="Piazza Municipio 1"
+                aria-describedby="indirizzo-aiuto"
+            />
+        </mat-form-field>
+        <small id="indirizzo-aiuto" class="contatore"
+            >Più l'indirizzo è preciso, più la posizione sulla mappa sarà esatta.</small
+        >
+        @if (errore('indirizzo'); as m) {
+            <app-messaggio>{{ m }}</app-messaggio>
+        }
+    </div>
+
+    <div class="campo">
+        <app-mappa
+            [modificabile]="true"
+            etichetta="Posizione dell'evento"
+            [latitudine]="latitudineMappa()"
+            [longitudine]="longitudineMappa()"
+            (sposta)="sposta($event)"
+        />
+        <small class="contatore"
+            >Tocca la mappa o trascina il segnaposto per indicare il punto, oppure usa «Trova sulla mappa».</small
+        >
+        <div>
+            <button
+                type="button"
+                matButton="outlined"
+                class="app-btn app-btn-secondario"
+                [disabled]="cercando() || !form().controls.cittaEvento.value.trim()"
+                (click)="trovaSullaMappa()"
+            >
+                @if (cercando()) {
+                    <mat-progress-spinner mode="indeterminate" diameter="16" aria-hidden="true" />
+                } @else {
+                    <mat-icon svgIcon="search" aria-hidden="true" />
+                }
+                Trova sulla mappa
+            </button>
+        </div>
+        @if (trovato(); as punto) {
+            <app-messaggio gravita="success"
+                >Trovato: {{ punto.nome || 'un punto con queste coordinate' }}. Controlla il punto sulla
+                mappa.</app-messaggio
+            >
+        }
+        @if (nessunRisultato()) {
+            <app-messaggio gravita="warn"
+                >Nessun risultato per questo indirizzo. Prova a scriverlo più preciso, oppure tocca la
+                mappa.</app-messaggio
+            >
+        }
+        @if (erroreRicerca()) {
+            <app-messaggio
+                >La ricerca non è disponibile adesso. Puoi salvare senza posizione o indicarla sulla
+                mappa.</app-messaggio
+            >
+        }
+    </div>
+
+    <div class="campo">
+        <button
+            type="button"
+            matButton
+            class="app-btn app-btn-secondario coordinate-pulsante"
+            [attr.aria-expanded]="coordinateAperte()"
+            aria-controls="coordinate-manuali"
+            (click)="coordinateAperte.set(!coordinateAperte())"
+        >
+            <mat-icon
+                [svgIcon]="coordinateAperte() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'"
+                aria-hidden="true"
+            />
+            {{ coordinateAperte() ? 'Nascondi le coordinate' : 'Inserisci le coordinate a mano' }}
+        </button>
+        @if (coordinateAperte()) {
+            <div id="coordinate-manuali" class="campo-coppia">
+                <div class="campo">
+                    <label for="latitudine">Latitudine (facoltativa)</label>
+                    <mat-form-field>
+                        <input
+                            matInput
+                            appNumeroDecimale
+                            id="latitudine"
+                            formControlName="latitudine"
+                            autocomplete="off"
+                            placeholder="41,123456"
+                        />
+                    </mat-form-field>
+                    @if (errore('latitudine'); as m) {
+                        <app-messaggio>{{ m }}</app-messaggio>
+                    }
+                </div>
+                <div class="campo">
+                    <label for="longitudine">Longitudine (facoltativa)</label>
+                    <mat-form-field>
+                        <input
+                            matInput
+                            appNumeroDecimale
+                            id="longitudine"
+                            formControlName="longitudine"
+                            autocomplete="off"
+                            placeholder="12,123456"
+                        />
+                    </mat-form-field>
+                    @if (errore('longitudine'); as m) {
+                        <app-messaggio>{{ m }}</app-messaggio>
+                    }
+                </div>
+            </div>
+        }
+        @if (
+            (form().controls.latitudine.touched || form().controls.longitudine.touched) &&
+            form().hasError('coppiaCoordinate')
+        ) {
+            <app-messaggio>Indica latitudine e longitudine insieme, oppure lasciale entrambe vuote.</app-messaggio>
+        }
+    </div>
+
+    <div class="form-azioni">
+        <button type="button" matButton="filled" class="app-btn" (click)="avanti.emit()">
+            Avanti<mat-icon svgIcon="arrow_forward" aria-hidden="true" iconPositionEnd />
+        </button>
+        <button type="button" matButton class="app-btn app-btn-secondario" (click)="indietro.emit()">
+            <mat-icon svgIcon="arrow_back" aria-hidden="true" />Indietro
+        </button>
+        <a [routerLink]="collegamentoAnnulla()" class="btn btn-testo">Annulla</a>
+    </div>
+</div>

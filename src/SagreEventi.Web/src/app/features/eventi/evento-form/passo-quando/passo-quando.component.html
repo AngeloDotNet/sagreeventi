@@ -1,0 +1,95 @@
+<div class="form passo-form" [formGroup]="form()">
+    <div class="campo">
+        <label for="nome">Nome dell'evento</label>
+        <mat-form-field>
+            <input
+                matInput
+                id="nome"
+                formControlName="nomeEvento"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="Sagra della castagna di Soriano"
+            />
+        </mat-form-field>
+        @if (errore('nomeEvento'); as m) {
+            <app-messaggio>{{ m }}</app-messaggio>
+        }
+    </div>
+
+    <div class="campo">
+        <label for="citta">Città</label>
+        <mat-form-field>
+            <input
+                matInput
+                id="citta"
+                formControlName="cittaEvento"
+                maxlength="100"
+                autocomplete="off"
+                list="elenco-citta"
+                placeholder="Soriano nel Cimino"
+            />
+        </mat-form-field>
+        <datalist id="elenco-citta">
+            @for (c of store.citta(); track c) {
+                <option [value]="c"></option>
+            }
+        </datalist>
+        @if (errore('cittaEvento'); as m) {
+            <app-messaggio>{{ m }}</app-messaggio>
+        }
+    </div>
+
+    <div class="campo-coppia">
+        <div class="campo">
+            <label for="inizio">Primo giorno</label>
+            <mat-form-field>
+                <input
+                    matInput
+                    id="inizio"
+                    formControlName="dataInizioEvento"
+                    [matDatepicker]="calendarioInizio"
+                    autocomplete="off"
+                    placeholder="gg/mm/aaaa"
+                />
+                <mat-datepicker-toggle matSuffix [for]="calendarioInizio">
+                    <mat-icon matDatepickerToggleIcon svgIcon="calendar_today" />
+                </mat-datepicker-toggle>
+                <mat-datepicker #calendarioInizio [calendarHeaderComponent]="intestazioneCalendario" />
+            </mat-form-field>
+            @if (errore('dataInizioEvento'); as m) {
+                <app-messaggio>{{ m }}</app-messaggio>
+            }
+        </div>
+        <div class="campo">
+            <label for="fine">Ultimo giorno</label>
+            <mat-form-field>
+                <input
+                    matInput
+                    id="fine"
+                    formControlName="dataFineEvento"
+                    [matDatepicker]="calendarioFine"
+                    [min]="minimoFine()"
+                    autocomplete="off"
+                    placeholder="gg/mm/aaaa"
+                />
+                <mat-datepicker-toggle matSuffix [for]="calendarioFine">
+                    <mat-icon matDatepickerToggleIcon svgIcon="calendar_today" />
+                </mat-datepicker-toggle>
+                <mat-datepicker #calendarioFine [calendarHeaderComponent]="intestazioneCalendario" />
+            </mat-form-field>
+            @if (errore('dataFineEvento'); as m) {
+                <app-messaggio>{{ m }}</app-messaggio>
+            }
+        </div>
+    </div>
+    @if (form().touched && form().hasError('intervallo')) {
+        <app-messaggio>L'ultimo giorno non può essere prima del primo.</app-messaggio>
+    }
+
+    <div class="form-azioni">
+        <button type="button" matButton="filled" class="app-btn" (click)="avanti.emit()">
+            Avanti<mat-icon svgIcon="arrow_forward" aria-hidden="true" iconPositionEnd />
+        </button>
+        <a [routerLink]="collegamentoAnnulla()" class="btn btn-testo">Annulla</a>
+    </div>
+</div>

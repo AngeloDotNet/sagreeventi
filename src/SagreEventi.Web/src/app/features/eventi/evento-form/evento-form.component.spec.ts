@@ -10,7 +10,9 @@ import { EventiStore } from '../../../core/eventi-store/eventi-store.service';
 import { GeocodingService } from '../../../core/geocoding/geocoding.service';
 import { EventoLocale } from '../../../core/models/models';
 import { PermessiService } from '../../../core/permessi/permessi.service';
+import { By } from '@angular/platform-browser';
 import { EventoFormComponent } from './evento-form.component';
+import { PassoDoveComponent } from './passo-dove/passo-dove.component';
 
 const TESTO_AVVISO =
   'La segnalazione sarà visibile a tutti solo dopo la verifica degli amministratori, per evitare spam e contenuti non idonei.';
@@ -140,6 +142,10 @@ describe('EventoFormComponent posizione', () => {
 
   const testo = (fixture: ComponentFixture<EventoFormComponent>) => (fixture.nativeElement as HTMLElement).textContent ?? '';
 
+  /** Il secondo passo esiste solo mentre è mostrato: ricerca e spostamento del punto stanno lì. */
+  const dove = (fixture: ComponentFixture<EventoFormComponent>): PassoDoveComponent =>
+    fixture.debugElement.query(By.directive(PassoDoveComponent)).componentInstance as PassoDoveComponent;
+
   /** Servizio di ricerca finto: nessuna chiamata a Nominatim dai test. */
   const geocoding = { cerca: vi.fn() };
 
@@ -165,7 +171,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect(geocoding.cerca).toHaveBeenCalledWith('Piazza Municipio 1, Soriano');
@@ -178,8 +184,9 @@ describe('EventoFormComponent posizione', () => {
       geocoding.cerca.mockResolvedValue(null);
       const fixture = avvia();
       compila(fixture, { indirizzo: '' });
+      vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
 
       expect(geocoding.cerca).toHaveBeenCalledWith('Soriano');
     });
@@ -187,8 +194,9 @@ describe('EventoFormComponent posizione', () => {
     it('does not search without a city', () => {
       const fixture = avvia();
       compila(fixture, { cittaEvento: '   ' });
+      vai(fixture, 2);
 
-      void fixture.componentInstance['trovaSullaMappa']();
+      void dove(fixture)['trovaSullaMappa']();
 
       expect(geocoding.cerca).not.toHaveBeenCalled();
     });
@@ -199,7 +207,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Via che non esiste' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect(testo(fixture)).toContain('Nessun risultato per questo indirizzo');
@@ -212,7 +220,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
       expect(testo(fixture)).toContain('La ricerca non è disponibile adesso');
 
@@ -224,8 +232,9 @@ describe('EventoFormComponent posizione', () => {
 
     it('moves the point to the position touched on the map', () => {
       const fixture = avvia();
+      vai(fixture, 2);
 
-      fixture.componentInstance['sposta']({ latitudine: 41.123457, longitudine: 12.5 });
+      dove(fixture)['sposta']({ latitudine: 41.123457, longitudine: 12.5 });
 
       expect(fixture.componentInstance['form'].controls.latitudine.value).toBe(41.123457);
       expect(fixture.componentInstance['form'].controls.longitudine.value).toBe(12.5);
@@ -237,7 +246,7 @@ describe('EventoFormComponent posizione', () => {
       compila(fixture, { indirizzo: 'Piazza Municipio 1' });
       vai(fixture, 2);
 
-      await fixture.componentInstance['trovaSullaMappa']();
+      await dove(fixture)['trovaSullaMappa']();
       fixture.detectChanges();
 
       expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
@@ -618,6 +627,7 @@ describe('EventoFormComponent stepper and fields', () => {
 
     expect(form().controls.latitudine.value).toBe(41.5);
     expect(form().controls.longitudine.invalid).toBe(true);
-    expect(fixture.componentInstance['longitudineMappa']()).toBeNull();
+    const dove = fixture.debugElement.query(By.directive(PassoDoveComponent)).componentInstance as PassoDoveComponent;
+    expect(dove['longitudineMappa']()).toBeNull();
   });
 });
