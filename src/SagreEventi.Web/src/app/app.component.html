@@ -1,91 +1,11 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a routerLink="/" class="brand" aria-label="Sagre e Eventi, home">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M3 9h34" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
-        <path d="M5 10h10l-5 17z" fill="#f5a524" />
-        <path d="M15 10h10l-5 17z" fill="currentColor" />
-        <path d="M25 10h10l-5 17z" fill="#2f7d4f" />
-      </svg>
-      <span class="brand-nome">Sagre &amp; Eventi</span>
-    </a>
-
-    <nav class="nav-desktop" aria-label="Principale">
-      @for (l of link(); track l.path) {
-        <a [routerLink]="l.path" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: l.esatto }" class="nav-link">
-          <mat-icon [svgIcon]="l.icona" aria-hidden="true" />{{ l.etichetta }}
-        </a>
-      }
-    </nav>
-
-    <div class="topbar-azioni">
-      <a routerLink="/eventi/nuovo" class="btn btn-primario cta-desktop"><mat-icon svgIcon="add" aria-hidden="true" />Segnala</a>
-      <app-sync-status />
-      @if (aggiornamento.disponibile()) {
-        <button
-          type="button"
-          class="aggiornamento"
-          aria-label="Aggiornamento disponibile: clicca per aggiornare"
-          title="Aggiornamento disponibile: clicca per aggiornare"
-          (click)="aggiornamento.aggiorna()"
-        >
-          <mat-icon svgIcon="download" aria-hidden="true" />
-        </button>
-      }
-      <span class="topbar-sep" aria-hidden="true"></span>
-      <button
-        type="button"
-        matIconButton
-        class="tema-azioni"
-        [attr.aria-label]="'Cambia tema (attuale: ' + temaCorrente().etichetta + ')'"
-        [matMenuTriggerFor]="menuTema"
-      >
-        <mat-icon [svgIcon]="temaCorrente().icona" aria-hidden="true" />
-      </button>
-      <mat-menu #menuTema="matMenu" class="app-menu">
-        @for (t of vociTema(); track t.tema) {
-          <button type="button" mat-menu-item [class.voce-attiva]="t.attivo" (click)="theme.imposta(t.tema)">
-            <mat-icon [svgIcon]="t.icona" aria-hidden="true" /><span>{{ t.etichetta }}</span>
-          </button>
-        }
-      </mat-menu>
-      <span class="menu-con-badge">
-        <button type="button" matIconButton class="menu-azioni" [attr.aria-label]="etichettaMenu()" [matMenuTriggerFor]="menu">
-          <mat-icon svgIcon="more_vert" aria-hidden="true" />
-        </button>
-        @if (daModerare() > 0) {
-          <span class="menu-badge" aria-hidden="true">{{ daModerare() }}</span>
-        }
-      </span>
-      <mat-menu #menu="matMenu" class="app-menu">
-        @for (v of voci(); track v.etichetta) {
-          @if (v.path) {
-            <a mat-menu-item [routerLink]="v.path" [class.solo-mobile]="v.soloMobile">
-              <mat-icon [svgIcon]="v.icona" aria-hidden="true" /><span>{{ v.etichetta }}</span>
-            </a>
-          } @else {
-            <button type="button" mat-menu-item (click)="v.azione?.()">
-              <mat-icon [svgIcon]="v.icona" aria-hidden="true" /><span>{{ v.etichetta }}</span>
-            </button>
-          }
-        }
-      </mat-menu>
-    </div>
-  </div>
-</header>
+<app-barra-superiore />
 
 <main id="contenuto">
   <router-outlet />
 </main>
 
-<nav class="nav-mobile" aria-label="Principale">
-  @for (l of linkMobile; track l.path) {
-    <a [routerLink]="l.path" routerLinkActive="attivo" [routerLinkActiveOptions]="{ exact: l.esatto }" [class.nav-mobile-plus]="l.evidenzia" [attr.aria-label]="l.ariaLabel ?? null">
-      <mat-icon [svgIcon]="l.icona" aria-hidden="true" /><span>{{ l.etichetta }}</span>
-    </a>
-  }
-</nav>
+<app-navigazione-mobile />
 
 <app-notifiche />

@@ -12,6 +12,7 @@ import { PermessiService } from './core/permessi/permessi.service';
 import { RevisioneService } from './core/revisione/revisione.service';
 import { ThemeService } from './core/theme/theme.service';
 import { SyncStatusComponent } from './shared/sync-status/sync-status.component';
+import { BarraSuperioreComponent } from './shared/barra-superiore/barra-superiore.component';
 
 @Component({ selector: 'app-sync-status', template: '', changeDetection: ChangeDetectionStrategy.OnPush })
 class SyncStatusStubComponent {}
@@ -52,7 +53,7 @@ describe('AppComponent navigation', () => {
         { provide: RevisioneService, useValue: { inAttesa, azzera: () => undefined, aggiornaConteggio: () => Promise.resolve() } },
       ],
     });
-    TestBed.overrideComponent(AppComponent, { remove: { imports: [SyncStatusComponent] }, add: { imports: [SyncStatusStubComponent] } });
+    TestBed.overrideComponent(BarraSuperioreComponent, { remove: { imports: [SyncStatusComponent] }, add: { imports: [SyncStatusStubComponent] } });
   });
 
   const vociMobile = (el: HTMLElement) =>
