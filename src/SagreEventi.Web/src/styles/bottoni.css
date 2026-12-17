@@ -1,0 +1,27 @@
+/* ---------- Bottoni (link di navigazione che sembrano bottoni) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: 600 0.95rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-primario { background: var(--app-primary); color: var(--app-primary-contrast); }
+.btn-primario:hover:not(:disabled) { background: var(--app-primary-hover); }
+.btn-contorno { border-color: var(--line-strong); }
+.btn-contorno:hover:not(:disabled) { border-color: var(--app-primary); color: var(--app-primary); }
+.btn-testo:hover { background: var(--line); }
+.btn-grande { padding: 0.8rem 1.5rem; font-size: 1.02rem; }
+.btn-pieno { width: 100%; }
+
+.link-forte { font-weight: 600; color: var(--app-primary); text-underline-offset: 3px; }
+.link-bottone { background: none; border: 0; padding: 0; font-family: inherit; font-size: inherit; cursor: pointer; margin-left: 0.75rem; }

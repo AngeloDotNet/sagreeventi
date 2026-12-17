@@ -1,0 +1,122 @@
+/* ---------- Barra superiore ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { display: flex; align-items: center; gap: 1rem; min-height: var(--altezza-topbar); }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--app-primary); }
+.brand-mark { width: 2rem; height: 2rem; }
+.brand-nome { font: 800 1.2rem/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+
+.nav-desktop { display: none; gap: 0.25rem; margin-left: 1.5rem; }
+.nav-link {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+/* Counter on the "⋮" button: reports waiting for review (moderators only). It is decorative: the button name announces it */
+.menu-con-badge { position: relative; display: inline-flex; }
+.menu-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
+  font: 700 0.68rem/1 var(--font-body);
+  pointer-events: none;
+}
+.nav-link:hover { color: var(--ink); background: var(--line); }
+.nav-link.attivo { color: var(--app-primary); background: var(--app-highlight-bg); }
+
+.topbar-azioni { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.cta-desktop, .topbar-sep { display: none; }
+.cta-desktop { margin-right: 0.75rem; }
+.menu-azioni { margin-left: 0.25rem; }
+.topbar-sep { width: 1px; height: 1.5rem; margin-inline: 0.75rem 0; background: var(--line-strong); }
+
+.sync {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font: 600 0.85rem/1 var(--font-body);
+  cursor: pointer;
+}
+.sync:hover:not(:disabled) { border-color: var(--app-primary); color: var(--app-primary); }
+.sync.is-offline { color: #b45309; border-color: #f5a524; }
+.sync.has-error { color: #b91c1c; border-color: #ef4444; }
+.sync:disabled { cursor: progress; }
+.sync .mat-icon { width: 1.3rem; height: 1.3rem; }
+.app-dark .sync.is-offline { color: #f5a524; }
+/* Icona «aggiornamento disponibile»: stessa forma del sync, ma piena nel colore principale */
+.aggiornamento {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
+  cursor: pointer;
+}
+.aggiornamento:hover { background: var(--app-primary-hover); }
+.aggiornamento .mat-icon { width: 1.35rem; height: 1.35rem; }
+.sync-badge {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
+  font: 700 0.65rem/1.1rem var(--font-body);
+  text-align: center;
+}
+.spin { animation: gira 0.9s linear infinite; }
+@keyframes gira { to { transform: rotate(-360deg); } }
+
+@media (min-width: 900px) {
+  .nav-desktop { display: flex; }
+  .cta-desktop { display: inline-flex; }
+  .topbar-sep { display: block; }
+}
+
+/* Su schermi stretti: titolo su una riga */
+.brand-nome { white-space: nowrap; }
+@media (max-width: 899px) {
+  .topbar-inner { gap: 0.5rem; }
+  .topbar-azioni { gap: 0.25rem; }
+}
+@media (max-width: 420px) {
+  .brand { gap: 0.4rem; }
+  .brand-nome { font-size: 1.05rem; }
+}

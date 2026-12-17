@@ -18,7 +18,7 @@
             "tsConfig": "tsconfig.app.json",
             "webWorkerTsConfig": "tsconfig.worker.json",
             "assets": [{ "glob": "**/*", "input": "public" }],
-            "styles": ["src/fonts.css", "node_modules/leaflet/dist/leaflet.css", "src/theme/material.scss", "src/theme/tokens.css", "src/theme/controls.css", "src/styles.css", "src/loader.css"],
+            "styles": ["src/fonts.css", "node_modules/leaflet/dist/leaflet.css", "src/theme/material.scss", "src/theme/tokens.css", "src/theme/controls.css", "src/styles/base.css", "src/styles/bottoni.css", "src/styles/barra-superiore.css", "src/styles/navigazione-mobile.css", "src/styles/home.css", "src/styles/pagina.css", "src/styles/eventi.css", "src/styles/form.css", "src/styles/agenda.css", "src/styles/icone.css", "src/styles/componenti-material.css", "src/loader.css"],
             "allowedCommonJsDependencies": ["leaflet"]
           },
           "configurations": {
